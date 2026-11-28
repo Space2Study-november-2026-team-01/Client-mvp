@@ -1,8 +1,10 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
+import { useEffect } from 'react'
 
 import useForm from '~/hooks/use-form'
+import useConfirm from '~/hooks/use-confirm'
 
 import studentImg from '~/assets/img/signup-dialog/student.svg'
 import tutorImg from '~/assets/img/signup-dialog/tutor.svg'
@@ -28,6 +30,7 @@ const roleImages = {
 
 const SignupDialog = ({ type }) => {
   const { t } = useTranslation()
+  const { setNeedConfirmation } = useConfirm()
 
   const {
     handleSubmit,
@@ -54,6 +57,25 @@ const SignupDialog = ({ type }) => {
       agree
     }
   })
+
+  useEffect(() => {
+    setNeedConfirmation(
+      Boolean(
+        data.firstName.trim() ||
+        data.lastName.trim() ||
+        data.email.trim() ||
+        data.password.trim() ||
+        data.confirmPassword.trim()
+      )
+    )
+  }, [
+    data.firstName,
+    data.lastName,
+    data.email,
+    data.password,
+    data.confirmPassword,
+    setNeedConfirmation
+  ])
 
   return (
     <Box sx={styles.root}>
