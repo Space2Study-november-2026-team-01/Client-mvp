@@ -19,7 +19,7 @@ const StudentHome = () => {
         component: <UserStepsWrapper userRole={userRole} />,
         paperProps: {
           sx: {
-            maxHeight: { sm: '652px' },
+            maxHeight: { sm: '673px' },
             height: '100%',
             maxWidth: '1130px',
             width: '100%'

@@ -22,7 +22,15 @@ const DragAndDrop = ({
       onDrop={dragDrop}
       sx={style.root}
     >
-      <Box sx={[style.uploadBox, isDrag && style.activeDrag]}>{children}</Box>
+      <Box
+        sx={[
+          style.uploadBox,
+          initialState.length > 0 && style.uploadedPhoto,
+          isDrag && style.activeDrag
+        ]}
+      >
+        {children}
+      </Box>
     </Box>
   )
 }

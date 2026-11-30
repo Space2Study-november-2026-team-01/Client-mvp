@@ -32,9 +32,13 @@ interface FileUploaderProps {
   sx?: {
     root?: SxProps
     button?: SxProps
+    fileSize?: SxProps
+    filesList?: SxProps
+    fileListItem?: SxProps
   }
   variant?: ButtonVariantEnum
   icon?: ReactElement
+  endAdornment?: ReactElement
 }
 
 const FileUploader: FC<FileUploaderProps> = ({
@@ -46,7 +50,8 @@ const FileUploader: FC<FileUploaderProps> = ({
   isImages = false,
   sx = {},
   variant,
-  icon
+  icon,
+  endAdornment
 }) => {
   const { t } = useTranslation()
 
@@ -57,7 +62,10 @@ const FileUploader: FC<FileUploaderProps> = ({
   })
 
   const filesList = initialState.map((item: File) => (
-    <ListItem key={`${item.name}-${item.lastModified}`} sx={styles.listItem}>
+    <ListItem
+      key={`${item.name}-${item.lastModified}`}
+      sx={[styles.listItem, sx.fileListItem]}
+    >
       <Typography sx={styles.fileName}>{item.name}</Typography>
       <IconButton
         data-testid='delete-file'
@@ -74,7 +82,13 @@ const FileUploader: FC<FileUploaderProps> = ({
       {isImages && <CloudUploadIcon sx={styles.icon} />}
       {buttonText}
       {icon}
-      <input hidden multiple onChange={addFiles} type={InputEnum.File} />
+      <input
+        accept={isImages ? validationData.filesTypes.join(',') : undefined}
+        hidden
+        multiple={validationData.maxQuantityFiles > 1}
+        onChange={addFiles}
+        type={InputEnum.File}
+      />
     </Button>
   )
 
@@ -82,14 +96,23 @@ const FileUploader: FC<FileUploaderProps> = ({
     <>
       <Box sx={sx.root}>
         {initialState.length && isImages ? (
-          <List sx={styles.filesList}>{filesList}</List>
+          <List
+            sx={[
+              styles.filesList,
+              sx.filesList,
+              endAdornment && { width: 'calc(100% - 43px)', flexShrink: 0 }
+            ]}
+          >
+            {filesList}
+          </List>
         ) : (
           uploadButton
         )}
+        {initialState.length > 0 && endAdornment}
       </Box>
       {isImages && (
         <>
-          <Typography sx={styles.fileSize}>
+          <Typography sx={sx.fileSize ?? styles.fileSize}>
             {`${t('errorMessages.fileSize', { size: '10' })} ${t(
               'common.megabytes'
             )}`}

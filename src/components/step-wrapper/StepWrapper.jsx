@@ -18,6 +18,7 @@ const StepWrapper = ({ children, steps }) => {
     })
   const { next, back, setActiveStep, handleSubmit } = stepOperation
   const { t } = useTranslation()
+  const isPhotoStep = steps[activeStep] === 'photo'
 
   const stepLabels = steps.map((step, index) => (
     <Box
@@ -65,9 +66,11 @@ const StepWrapper = ({ children, steps }) => {
   )
 
   return (
-    <Container sx={styles.root}>
-      <Box sx={styles.steps}>{stepLabels}</Box>
-      <Box sx={styles.stepContent}>
+    <Container sx={[styles.root, isPhotoStep && styles.photoRoot]}>
+      <Box sx={[styles.steps, isPhotoStep && styles.photoSteps]}>
+        {stepLabels}
+      </Box>
+      <Box sx={[styles.stepContent, isPhotoStep && styles.photoStepContent]}>
         {cloneElement(children[activeStep], {
           btnsBox,
           stepLabel: steps[activeStep]
