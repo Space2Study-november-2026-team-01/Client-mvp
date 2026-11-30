@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { FC, ReactNode, useEffect, useState } from 'react'
 import { Box, Typography } from '@mui/material'
 import DoneRoundedIcon from '@mui/icons-material/DoneRounded'
 import { useTranslation } from 'react-i18next'
@@ -10,14 +10,23 @@ import { ButtonVariantEnum } from '~/types'
 
 import { style } from '~/containers/tutor-home-page/add-photo-step/AddPhotoStep.style'
 
-const AddPhotoStep = ({ btnsBox }) => {
+interface AddPhotoStepProps {
+  btnsBox?: ReactNode
+}
+
+interface PhotoUploadResult {
+  files: File[]
+  error?: string
+}
+
+const AddPhotoStep: FC<AddPhotoStepProps> = ({ btnsBox }) => {
   const { t } = useTranslation()
-  const [files, setFiles] = useState([])
+  const [files, setFiles] = useState<File[]>([])
   const [fileError, setFileError] = useState('')
   const [previewUrl, setPreviewUrl] = useState('')
 
-  const handleUpload = ({ files: nextFiles, error }) => {
-    setFiles(nextFiles || [])
+  const handleUpload = ({ files: nextFiles, error }: PhotoUploadResult) => {
+    setFiles(nextFiles)
     setFileError(error || '')
   }
 

@@ -8,7 +8,8 @@ import ListItem from '@mui/material/ListItem'
 import List from '@mui/material/List'
 import CloudUploadIcon from '@mui/icons-material/CloudUpload'
 import CloseIcon from '@mui/icons-material/Close'
-import { SxProps } from '@mui/material'
+import { Theme } from '@mui/material'
+import { SystemStyleObject } from '@mui/system/styleFunctionSx'
 
 import useUpload from '~/hooks/use-upload'
 
@@ -17,24 +18,26 @@ import {
   AddDocuments,
   ButtonVariantEnum,
   ComponentEnum,
-  Emitter,
   InputEnum,
   SizeEnum
 } from '~/types'
+import { UploadResult } from '~/hooks/use-upload'
+
+type UploadEmitter = (result: UploadResult) => void
 
 interface FileUploaderProps {
   buttonText: string
-  emitter: ({ files, error }: Emitter) => void
+  emitter: UploadEmitter
   initialState: File[]
   initialError: string
   validationData: AddDocuments
   isImages?: boolean
   sx?: {
-    root?: SxProps
-    button?: SxProps
-    fileSize?: SxProps
-    filesList?: SxProps
-    fileListItem?: SxProps
+    root?: SystemStyleObject<Theme>
+    button?: SystemStyleObject<Theme>
+    fileSize?: SystemStyleObject<Theme>
+    filesList?: SystemStyleObject<Theme>
+    fileListItem?: SystemStyleObject<Theme>
   }
   variant?: ButtonVariantEnum
   icon?: ReactElement
@@ -64,7 +67,7 @@ const FileUploader: FC<FileUploaderProps> = ({
   const filesList = initialState.map((item: File) => (
     <ListItem
       key={`${item.name}-${item.lastModified}`}
-      sx={[styles.listItem, sx.fileListItem]}
+      sx={{ ...styles.listItem, ...sx.fileListItem }}
     >
       <Typography sx={styles.fileName}>{item.name}</Typography>
       <IconButton
@@ -97,11 +100,13 @@ const FileUploader: FC<FileUploaderProps> = ({
       <Box sx={sx.root}>
         {initialState.length && isImages ? (
           <List
-            sx={[
-              styles.filesList,
-              sx.filesList,
-              endAdornment && { width: 'calc(100% - 43px)', flexShrink: 0 }
-            ]}
+            sx={{
+              ...styles.filesList,
+              ...sx.filesList,
+              ...(endAdornment
+                ? { width: 'calc(100% - 43px)', flexShrink: 0 }
+                : {})
+            }}
           >
             {filesList}
           </List>
