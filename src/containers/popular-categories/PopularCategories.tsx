@@ -5,7 +5,6 @@ import AccountBalanceIcon from '@mui/icons-material/AccountBalance'
 import BiotechIcon from '@mui/icons-material/Biotech'
 import ComputerIcon from '@mui/icons-material/Computer'
 import DesignServicesIcon from '@mui/icons-material/DesignServices'
-import FunctionsIcon from '@mui/icons-material/Functions'
 import LanguageIcon from '@mui/icons-material/Language'
 import MusicNoteIcon from '@mui/icons-material/MusicNote'
 import PaletteIcon from '@mui/icons-material/Palette'
@@ -13,6 +12,7 @@ import PublicIcon from '@mui/icons-material/Public'
 import ScienceIcon from '@mui/icons-material/Science'
 import ShowChartIcon from '@mui/icons-material/ShowChart'
 import StarIcon from '@mui/icons-material/Star'
+import TagIcon from '@mui/icons-material/Tag'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
@@ -32,7 +32,7 @@ const categories = [
   },
   {
     name: 'Mathematics',
-    icon: <FunctionsIcon />,
+    icon: <TagIcon />,
     color: '#f2b900',
     background: '#fff4d2'
   },

@@ -1,21 +1,22 @@
 import {
   commonHoverShadow,
-  commonShadow
+  mainShadow
 } from '~/styles/app-theme/custom-shadows'
 
 export const styles = {
   container: {
-    mt: '48px',
-    mb: '64px'
+    mt: '80px',
+    mb: '80px'
   },
   title: {
     wrapper: {
-      mb: '32px',
+      mb: '40px',
       textAlign: 'center'
     },
     title: {
       typography: { xs: 'h5', sm: 'h4' },
-      color: 'primary.900'
+      color: 'primary.900',
+      mb: '8px'
     },
     description: {
       typography: { xs: 'body2', sm: 'body1' },
@@ -70,10 +71,12 @@ export const styles = {
   },
   viewMoreButton: {
     display: 'block',
+    px: '32px',
+    py: '16px',
     minWidth: '180px',
     mx: 'auto',
-    mt: '32px',
-    boxShadow: commonShadow,
+    mt: '64px',
+    boxShadow: mainShadow,
     transition: 'box-shadow 200ms ease-in-out',
     '&:hover': {
       boxShadow: commonHoverShadow
