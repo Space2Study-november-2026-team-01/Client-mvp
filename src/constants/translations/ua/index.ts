@@ -26,6 +26,7 @@ import step from './step.json'
 import userTable from './user-table.json'
 import cookiePolicyPage from './cookie-policy-page.json'
 import guestHomePage from './guest-home-page.json'
+import studentHomePage from './student-home-page.json'
 import table from './table.json'
 import subjectsPage from './subjects-page.json'
 import becomeTutor from './become-tutor.json'
@@ -60,6 +61,7 @@ const ua = {
     userTable,
     cookiePolicyPage,
     guestHomePage,
+    studentHomePage,
     table,
     subjectsPage,
     becomeTutor
