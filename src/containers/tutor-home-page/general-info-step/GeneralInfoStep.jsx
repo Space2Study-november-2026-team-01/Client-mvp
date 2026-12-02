@@ -4,7 +4,10 @@ import TextField from '@mui/material/TextField'
 import MenuItem from '@mui/material/MenuItem'
 import { useEffect } from 'react'
 import useAxios from '~/hooks/use-axios'
-import locationService from '~/services/location-service'
+//import locationService from '~/services/location-service'
+
+import { countries, getCitiesByCountry } from '~/services/location-mock'
+
 import { styles } from '~/containers/tutor-home-page/general-info-step/GeneralInfoStep.styles'
 import { useAppSelector } from '~/hooks/use-redux'
 import { useStepContext } from '~/context/step-context'
@@ -21,6 +24,7 @@ const GeneralInfoStep = ({
   const { stepData, handleStepData } = useStepContext()
   const country = stepData.generalInfo.data.country
   const city = stepData.generalInfo.data.city
+  const availableCities = getCitiesByCountry(country)
   const professionalSummary = stepData.generalInfo.data.professionalSummary
 
   const { response: user, fetchData: fetchUser } = useAxios({
@@ -66,10 +70,10 @@ const GeneralInfoStep = ({
     stepLabel
   ])
 
-  const { response: countries, loading: countriesLoading } = useAxios({
-    service: locationService.getCountries,
-    defaultResponse: []
-  })
+  //const { response: countries, loading: countriesLoading } = useAxios({
+  //service: locationService.getCountries,
+  // defaultResponse: []
+  //})
 
   return (
     <Box sx={styles.container}>
@@ -117,7 +121,6 @@ const GeneralInfoStep = ({
                     ? countries.find((item) => item.iso2 === selected)?.name
                     : ''
               }}
-              disabled={countriesLoading}
               fullWidth
               label='Country'
               onChange={(event) => {
@@ -162,7 +165,11 @@ const GeneralInfoStep = ({
               select
               value={city}
             >
-              {/* Cities will be loaded from Backend later */}
+              {availableCities.map((city) => (
+                <MenuItem key={city} value={city}>
+                  {city}
+                </MenuItem>
+              ))}
             </TextField>
           </Box>
 
