@@ -51,6 +51,7 @@ const Subjects = () => {
   const { openModal } = useModalContext()
   const [searchParams, setSearchParams] = useSearchParams()
   const categoryId = searchParams.get('categoryId') ?? ''
+  const requestedCategoryName = searchParams.get('categoryName') ?? ''
 
   const cardsLimit = getScreenBasedLimit(breakpoints, itemsLoadLimit)
 
@@ -124,8 +125,22 @@ const Subjects = () => {
   }
 
   const onResponseCategory = (response: CategoryNameInterface[]) => {
-    const category = response.find((option) => option._id === categoryId)
+    const category = response.find(
+      (option) =>
+        option._id === categoryId ||
+        (!categoryId &&
+          option.name.toLocaleLowerCase() ===
+            requestedCategoryName.toLocaleLowerCase())
+    )
+
     setCategoryName(category?.name ?? '')
+
+    if (category && !categoryId) {
+      const params = new URLSearchParams(searchParams)
+      params.set('categoryId', category._id)
+      params.delete('categoryName')
+      setSearchParams(params)
+    }
   }
 
   const autoCompleteCategories = (
