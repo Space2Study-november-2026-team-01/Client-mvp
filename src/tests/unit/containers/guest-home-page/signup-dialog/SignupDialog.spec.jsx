@@ -23,8 +23,32 @@ vi.mock('~/containers/guest-home-page/google-login/GoogleLogin', () => ({
   default: () => <button type='button'>Google signup</button>
 }))
 
+const submitSignup = (role) => {
+  renderWithProviders(<SignupDialog type={role} />)
+
+  fireEvent.change(screen.getByLabelText(/common.labels.firstName/i), {
+    target: { value: 'Jane' }
+  })
+  fireEvent.change(screen.getByLabelText(/common.labels.lastName/i), {
+    target: { value: 'Doe' }
+  })
+  fireEvent.change(screen.getByLabelText(/common.labels.email/i), {
+    target: { value: 'jane.doe@example.com' }
+  })
+  fireEvent.change(screen.getByLabelText(/common.labels.password/i), {
+    target: { value: 'Password1' }
+  })
+  fireEvent.change(screen.getByLabelText(/common.labels.confirmPassword/i), {
+    target: { value: 'Password1' }
+  })
+  fireEvent.click(screen.getByRole('checkbox'))
+  fireEvent.click(screen.getByRole('button', { name: 'common.labels.signup' }))
+}
+
 describe('SignupDialog', () => {
   beforeEach(() => {
+    signUp.mockClear()
+    unwrap.mockReset()
     unwrap.mockResolvedValue({
       userId: 'user-id',
       userEmail: 'jane.doe@example.com'
@@ -33,27 +57,7 @@ describe('SignupDialog', () => {
   })
 
   it('submits backend fields and opens the informational email modal', async () => {
-    renderWithProviders(<SignupDialog type={UserRoleEnum.Student} />)
-
-    fireEvent.change(screen.getByLabelText(/common.labels.firstName/i), {
-      target: { value: 'Jane' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.lastName/i), {
-      target: { value: 'Doe' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.email/i), {
-      target: { value: 'jane.doe@example.com' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.password/i), {
-      target: { value: 'Password1' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.confirmPassword/i), {
-      target: { value: 'Password1' }
-    })
-    fireEvent.click(screen.getByRole('checkbox'))
-    fireEvent.click(
-      screen.getByRole('button', { name: 'common.labels.signup' })
-    )
+    submitSignup(UserRoleEnum.Student)
 
     await waitFor(() => {
       expect(signUp).toHaveBeenCalledWith({
@@ -80,30 +84,30 @@ describe('SignupDialog', () => {
 
   it('shows an error when signup fails', async () => {
     unwrap.mockRejectedValue({ data: { code: 'ALREADY_REGISTERED' } })
-    renderWithProviders(<SignupDialog type={UserRoleEnum.Tutor} />)
-
-    fireEvent.change(screen.getByLabelText(/common.labels.firstName/i), {
-      target: { value: 'Jane' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.lastName/i), {
-      target: { value: 'Doe' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.email/i), {
-      target: { value: 'jane.doe@example.com' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.password/i), {
-      target: { value: 'Password1' }
-    })
-    fireEvent.change(screen.getByLabelText(/common.labels.confirmPassword/i), {
-      target: { value: 'Password1' }
-    })
-    fireEvent.click(screen.getByRole('checkbox'))
-    fireEvent.click(
-      screen.getByRole('button', { name: 'common.labels.signup' })
-    )
+    submitSignup(UserRoleEnum.Tutor)
 
     expect(
       await screen.findByText('errors.ALREADY_REGISTERED')
     ).toBeInTheDocument()
+    expect(signUp).toHaveBeenCalledWith(
+      expect.objectContaining({ role: UserRoleEnum.Tutor })
+    )
+  })
+
+  it('shows a fallback error when the response has no error code', async () => {
+    unwrap.mockRejectedValue({})
+    submitSignup(UserRoleEnum.Student)
+
+    expect(await screen.findByText('errors.UNKNOWN_ERROR')).toBeInTheDocument()
+  })
+
+  it('does not call signup when the form is invalid', () => {
+    renderWithProviders(<SignupDialog type={UserRoleEnum.Student} />)
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'common.labels.signup' })
+    )
+
+    expect(signUp).not.toHaveBeenCalled()
   })
 })
