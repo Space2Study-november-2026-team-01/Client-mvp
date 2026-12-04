@@ -32,6 +32,15 @@ const roleImages = {
   tutor: tutorImg
 }
 
+const validations = {
+  firstName,
+  lastName,
+  email,
+  password,
+  confirmPassword,
+  agree
+}
+
 const SignupDialog = ({ type }) => {
   const { t } = useTranslation()
   const { openModal, closeModal } = useModalContext()
@@ -54,14 +63,7 @@ const SignupDialog = ({ type }) => {
       confirmPassword: '',
       agree: false
     },
-    validations: {
-      firstName,
-      lastName,
-      email,
-      password,
-      confirmPassword,
-      agree
-    },
+    validations,
     submitWithData: true,
     onSubmit: async (formData) => {
       try {
@@ -102,6 +104,9 @@ const SignupDialog = ({ type }) => {
       }
     }
   })
+  const isFormValid = Object.entries(validations).every(
+    ([field, validate]) => !validate(data[field], data)
+  )
 
   return (
     <Box sx={styles.root}>
@@ -130,6 +135,7 @@ const SignupDialog = ({ type }) => {
             handleBlur={handleBlur}
             handleChange={handleInputChange}
             handleSubmit={handleSubmit}
+            isFormValid={isFormValid}
             loading={isLoading}
           />
           <GoogleLogin buttonWidth='100%' role={type} type='signup' />
