@@ -1,8 +1,10 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
+import { useEffect } from 'react'
 
 import useForm from '~/hooks/use-form'
+import useConfirm from '~/hooks/use-confirm'
 import { useSignUpMutation } from '~/services/auth-service'
 import { useModalContext } from '~/context/modal-context'
 import { useSnackBarContext } from '~/context/snackbar-context'
@@ -43,6 +45,7 @@ const validations = {
 
 const SignupDialog = ({ type }) => {
   const { t } = useTranslation()
+  const { setNeedConfirmation } = useConfirm()
   const { openModal, closeModal } = useModalContext()
   const { setAlert } = useSnackBarContext()
   const [signUp, { isLoading }] = useSignUpMutation()
@@ -107,6 +110,25 @@ const SignupDialog = ({ type }) => {
   const isFormValid = Object.entries(validations).every(
     ([field, validate]) => !validate(data[field], data)
   )
+
+  useEffect(() => {
+    setNeedConfirmation(
+      Boolean(
+        data.firstName.trim() ||
+        data.lastName.trim() ||
+        data.email.trim() ||
+        data.password.trim() ||
+        data.confirmPassword.trim()
+      )
+    )
+  }, [
+    data.firstName,
+    data.lastName,
+    data.email,
+    data.password,
+    data.confirmPassword,
+    setNeedConfirmation
+  ])
 
   return (
     <Box sx={styles.root}>

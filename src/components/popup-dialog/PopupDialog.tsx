@@ -6,6 +6,7 @@ import CloseIcon from '@mui/icons-material/Close'
 import { PaperProps } from '@mui/material'
 
 import useBreakpoints from '~/hooks/use-breakpoints'
+import useConfirm from '~/hooks/use-confirm'
 import { styles } from '~/components/popup-dialog/PopupDialog.styles'
 
 interface PopupDialogProps {
@@ -24,9 +25,18 @@ const PopupDialog: FC<PopupDialogProps> = ({
   closeModalAfterDelay
 }) => {
   const { isMobile } = useBreakpoints()
+  const { checkConfirmation } = useConfirm()
 
   const handleMouseOver = () => timerId && clearTimeout(timerId)
   const handleMouseLeave = () => timerId && closeModalAfterDelay()
+  const handleClose = async () => {
+    const confirmed = await checkConfirmation({
+      message: 'questions.unsavedChanges',
+      title: 'titles.confirmTitle'
+    })
+
+    if (confirmed) closeModal()
+  }
 
   return (
     <Dialog
@@ -45,7 +55,7 @@ const PopupDialog: FC<PopupDialogProps> = ({
       >
         <IconButton
           aria-label='Close dialog'
-          onClick={closeModal}
+          onClick={() => void handleClose()}
           sx={styles.icon}
         >
           <CloseIcon />
