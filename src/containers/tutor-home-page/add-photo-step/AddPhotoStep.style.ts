@@ -25,6 +25,13 @@ export const style = {
       gap: '32px',
       height: '100%'
     },
+    '@media (min-width:600px) and (max-width:1023.98px)': {
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      gridTemplateRows: 'auto minmax(0, 1fr) auto',
+      height: '100%',
+      minHeight: 0,
+      gap: '16px'
+    },
     width: '100%',
     mx: 'auto',
     ...fadeAnimation
@@ -49,6 +56,10 @@ export const style = {
     '@media (min-width:1024px) and (max-width:1199.98px)': {
       flex: '0 0 440px'
     },
+    '@media (min-width:600px) and (max-width:1023.98px)': {
+      height: '100%',
+      minHeight: 0
+    },
     pb: '0px'
   },
   uploadBox: {
@@ -62,7 +73,11 @@ export const style = {
     borderColor: 'primary.200',
     borderRadius: '16px',
     mt: '0px',
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
+    '@media (min-width:600px) and (max-width:1023.98px)': {
+      height: '100%',
+      aspectRatio: 'auto'
+    }
   },
   uploadedPhoto: {
     border: 'none'

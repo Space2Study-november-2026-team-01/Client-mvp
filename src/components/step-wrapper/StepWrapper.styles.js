@@ -19,6 +19,15 @@ export const styles = {
       lg: '673px'
     },
     p: { xs: '52px 15px 28px', sm: '24px 32px', lg: '50px 90px' },
+    '@media (min-width:600px) and (max-width:1023.98px)': {
+      '&.MuiContainer-root': {
+        width: '552px',
+        maxWidth: 'calc(100vw - 64px)'
+      },
+      height: 'min(622px, calc(100vh - 64px))',
+      p: '40px 60px',
+      boxSizing: 'border-box'
+    },
     '@media (min-width:1024px) and (max-width:1199.98px)': {
       height: '673px',
       p: '40px 32px'
@@ -26,6 +35,16 @@ export const styles = {
   },
   photoSteps: {
     justifyContent: { sm: 'center', lg: 'end' },
+    '@media (min-width:600px) and (max-width:1023.98px)': {
+      width: '100%',
+      flexWrap: 'nowrap',
+      columnGap: 0,
+      '& > *': {
+        width: '25%',
+        boxSizing: 'border-box',
+        flexShrink: 0
+      }
+    },
     '@media (min-width:1024px) and (max-width:1199.98px)': {
       justifyContent: 'end'
     }
@@ -64,7 +83,11 @@ export const styles = {
     mt: { xs: '24px', sm: '30px' }
   },
   photoStepContent: {
-    mt: { sm: '30px', lg: '30px' }
+    mt: { sm: '30px', lg: '30px' },
+    '@media (min-width:600px) and (max-width:1023.98px)': {
+      display: 'flex',
+      minHeight: 0
+    }
   },
   btnWrapper: {
     display: 'flex',
