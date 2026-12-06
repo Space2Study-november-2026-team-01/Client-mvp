@@ -11,7 +11,13 @@ export const styles = {
     display: { xs: 'flex' },
     flexDirection: { xs: 'column' },
     height: { xs: '100vh', sm: 'auto', lg: '673px' },
-    p: { lg: '50px 90px', sm: '40px 50px', xs: '40px 15px' }
+    p: { lg: '50px 90px', sm: '40px 50px', xs: '40px 16px' },
+    '@media (min-width:600px) and (max-width:1023.98px)': {
+      width: '552px',
+      maxWidth: '552px',
+      height: '622px',
+      p: '40px 60px'
+    }
   },
   defaultTab: {
     display: 'flex',
