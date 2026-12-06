@@ -19,7 +19,7 @@ export const styles = {
     gridTemplateColumns: { xs: 'minmax(0, 100%)', sm: 'none' },
     gridAutoRows: { xs: 'max-content', sm: 'auto' },
     gridTemplateAreas: {
-      xs: '"description" "image" "fields" "buttons"',
+      xs: '"description" "image" "fields" "subject" "buttons"',
       sm: 'none'
     },
     gap: { xs: '16px', sm: '32px', md: '48px', lg: '122px' },
@@ -121,10 +121,13 @@ export const styles = {
     display: { xs: 'contents', sm: 'flex', md: 'flex', lg: 'flex' },
     flexDirection: 'column',
     gap: { xs: '16px', sm: '20px', md: '20px', lg: '20px' },
-    width: '100%',
-    '& > :not(:first-of-type)': {
-      gridArea: { xs: 'fields', sm: 'auto' }
-    }
+    width: '100%'
+  },
+  categoryAutocomplete: {
+    gridArea: { xs: 'fields', sm: 'auto' }
+  },
+  subjectAutocomplete: {
+    gridArea: { xs: 'subject', sm: 'auto' }
   },
   description: {
     gridArea: { xs: 'description', sm: 'auto' },

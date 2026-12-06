@@ -10,9 +10,24 @@ import { getMockSubjects } from '~/mocks/tutoringCategories'
 import { styles } from '~/containers/tutor-home-page/subjects-step/SubjectsStep.styles'
 
 const SubjectsStep = ({ btnsBox }) => {
+  const [categoryOption, setCategoryOption] = useState(null)
   const [subject, setSubject] = useState(null)
   const { t } = useTranslation()
   const { isMobile } = useBreakpoints()
+  const listboxProps = {
+    style: { maxHeight: isMobile ? 176 : 128 }
+  }
+
+  const renderSubjectOption = (props, option) => (
+    <Box component='li' sx={styles.subjectOption} {...props}>
+      <Box component='span'>{option.name}</Box>
+      <Box component='span' sx={styles.subjectOptionCategory}>
+        {t('becomeTutor.categories.categoryLabel', {
+          category: option.category.name
+        })}
+      </Box>
+    </Box>
+  )
 
   return (
     <Box sx={styles.container}>
@@ -26,25 +41,30 @@ const SubjectsStep = ({ btnsBox }) => {
             {t('becomeTutor.categories.title')}
           </Typography>
           <AsyncAutocomplete
-            ListboxProps={{
-              style: { maxHeight: isMobile ? 176 : 128 }
-            }}
+            ListboxProps={listboxProps}
             fetchOnFocus
             getOptionLabel={(option) => option.category.name}
-            onChange={(_, value) => setSubject(value)}
-            renderOption={(props, option) => (
-              <Box component='li' sx={styles.subjectOption} {...props}>
-                <Box component='span'>{option.name}</Box>
-                <Box component='span' sx={styles.subjectOptionCategory}>
-                  {t('becomeTutor.categories.categoryLabel', {
-                    category: option.category.name
-                  })}
-                </Box>
-              </Box>
-            )}
+            onChange={(_, value) => setCategoryOption(value)}
+            renderOption={renderSubjectOption}
             service={getMockSubjects}
+            sx={styles.categoryAutocomplete}
             textFieldProps={{
               placeholder: t('becomeTutor.categories.mainSubjectsLabel'),
+              sx: styles.autocompleteTextField
+            }}
+            value={categoryOption?._id ?? null}
+            valueField='_id'
+          />
+          <AsyncAutocomplete
+            ListboxProps={listboxProps}
+            fetchOnFocus
+            labelField='name'
+            onChange={(_, value) => setSubject(value)}
+            renderOption={renderSubjectOption}
+            service={getMockSubjects}
+            sx={styles.subjectAutocomplete}
+            textFieldProps={{
+              placeholder: t('becomeTutor.categories.subjectLabel'),
               sx: styles.autocompleteTextField
             }}
             value={subject?._id ?? null}
