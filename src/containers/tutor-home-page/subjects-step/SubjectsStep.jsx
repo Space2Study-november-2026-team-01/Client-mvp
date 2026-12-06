@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next'
 
 import AsyncAutocomplete from '~/components/async-autocomlete/AsyncAutocomplete'
 import img from '~/assets/img/tutor-home-page/become-tutor/study-category.svg'
-import { getMockCategories } from '~/mocks/tutoringCategories'
+import { getMockSubjects } from '~/mocks/tutoringCategories'
 import { styles } from '~/containers/tutor-home-page/subjects-step/SubjectsStep.styles'
 
 const SubjectsStep = ({ btnsBox }) => {
-  const [category, setCategory] = useState(null)
+  const [subject, setSubject] = useState(null)
   const { t } = useTranslation()
 
   return (
@@ -24,15 +24,26 @@ const SubjectsStep = ({ btnsBox }) => {
             {t('becomeTutor.categories.title')}
           </Typography>
           <AsyncAutocomplete
+            ListboxProps={{ style: { maxHeight: 128 } }}
             fetchOnFocus
             labelField='name'
-            onChange={(_, value) => setCategory(value)}
-            service={getMockCategories}
+            onChange={(_, value) => setSubject(value)}
+            renderOption={(props, option) => (
+              <Box component='li' sx={styles.subjectOption} {...props}>
+                <Box component='span'>{option.name}</Box>
+                <Box component='span' sx={styles.subjectOptionCategory}>
+                  {t('becomeTutor.categories.categoryLabel', {
+                    category: option.category.name
+                  })}
+                </Box>
+              </Box>
+            )}
+            service={getMockSubjects}
             textFieldProps={{
               placeholder: t('becomeTutor.categories.mainSubjectsLabel'),
               sx: styles.autocompleteTextField
             }}
-            value={category?._id ?? null}
+            value={subject?._id ?? null}
             valueField='_id'
           />
         </Box>

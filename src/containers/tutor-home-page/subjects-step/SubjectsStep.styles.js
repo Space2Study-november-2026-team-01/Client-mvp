@@ -154,5 +154,31 @@ export const styles = {
       lineHeight: '100%',
       letterSpacing: '0.0025em'
     }
+  },
+  subjectOption: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: { xs: '6px', sm: '8px' },
+    width: '100%',
+    minWidth: 0,
+    boxSizing: 'border-box',
+    whiteSpace: 'nowrap',
+    fontSize: { xs: '12px', sm: '14px' },
+    lineHeight: '20px',
+    '& > span': {
+      minWidth: 0,
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      whiteSpace: 'nowrap'
+    },
+    '& > span:first-of-type': {
+      flex: '1 1 auto'
+    },
+    '& > span:last-of-type': {
+      flex: '0 1 auto'
+    }
+  },
+  subjectOptionCategory: {
+    color: 'primary.500'
   }
 }
