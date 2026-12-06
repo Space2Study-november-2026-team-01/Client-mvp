@@ -172,7 +172,7 @@ export const styles = {
       whiteSpace: 'nowrap'
     },
     '& > span:first-of-type': {
-      flex: '1 1 auto'
+      flex: '0 1 auto'
     },
     '& > span:last-of-type': {
       flex: '0 1 auto'

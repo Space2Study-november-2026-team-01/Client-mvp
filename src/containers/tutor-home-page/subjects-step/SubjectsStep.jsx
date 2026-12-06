@@ -4,6 +4,7 @@ import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
 
 import AsyncAutocomplete from '~/components/async-autocomlete/AsyncAutocomplete'
+import useBreakpoints from '~/hooks/use-breakpoints'
 import img from '~/assets/img/tutor-home-page/become-tutor/study-category.svg'
 import { getMockSubjects } from '~/mocks/tutoringCategories'
 import { styles } from '~/containers/tutor-home-page/subjects-step/SubjectsStep.styles'
@@ -11,6 +12,7 @@ import { styles } from '~/containers/tutor-home-page/subjects-step/SubjectsStep.
 const SubjectsStep = ({ btnsBox }) => {
   const [subject, setSubject] = useState(null)
   const { t } = useTranslation()
+  const { isMobile } = useBreakpoints()
 
   return (
     <Box sx={styles.container}>
@@ -24,9 +26,11 @@ const SubjectsStep = ({ btnsBox }) => {
             {t('becomeTutor.categories.title')}
           </Typography>
           <AsyncAutocomplete
-            ListboxProps={{ style: { maxHeight: 128 } }}
+            ListboxProps={{
+              style: { maxHeight: isMobile ? 176 : 128 }
+            }}
             fetchOnFocus
-            labelField='name'
+            getOptionLabel={(option) => option.category.name}
             onChange={(_, value) => setSubject(value)}
             renderOption={(props, option) => (
               <Box component='li' sx={styles.subjectOption} {...props}>
