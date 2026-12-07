@@ -86,6 +86,6 @@ describe('UserStepsWrapper', () => {
 
     expect(preview).toHaveAttribute('src', 'blob:profile-photo')
     expect(previewStyle.height).toBe('100%')
-    expect(previewStyle.objectFit).toBe('cover')
+    expect(previewStyle.objectFit).toBe('contain')
   })
 })
