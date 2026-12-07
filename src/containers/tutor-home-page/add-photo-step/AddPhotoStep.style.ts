@@ -39,7 +39,7 @@ export const style = {
   img: {
     width: { xs: '100%', lg: '100%' },
     height: '100%',
-    objectFit: 'cover',
+    objectFit: 'contain',
     borderRadius: '16px',
     position: 'relative',
     zIndex: 0

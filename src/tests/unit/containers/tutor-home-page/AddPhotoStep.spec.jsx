@@ -34,10 +34,9 @@ describe('AddPhotoStep', () => {
 
     fireEvent.change(fileInput, { target: { files: [imageFile] } })
 
-    expect(await screen.findByAltText('Photo preview')).toHaveAttribute(
-      'src',
-      'blob:profile-photo'
-    )
+    const preview = await screen.findByAltText('Photo preview')
+    expect(preview).toHaveAttribute('src', 'blob:profile-photo')
+    expect(preview).toHaveStyle({ objectFit: 'contain' })
     expect(screen.getByTestId('DoneRoundedIcon')).toBeInTheDocument()
     expect(screen.getByRole('list')).toHaveStyle({ borderTopWidth: '1px' })
     expect(screen.getByAltText('Photo preview').parentElement).toHaveStyle({
