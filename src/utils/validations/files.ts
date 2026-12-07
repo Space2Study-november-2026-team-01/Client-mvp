@@ -4,17 +4,15 @@ export const filesValidation = (
   files: File[],
   validationData: AddDocuments
 ): string | undefined => {
-  let error: string | undefined
-
   if (files.some((file) => file.size > validationData.maxFileSize)) {
-    error = validationData.fileSizeError
+    return validationData.fileSizeError
   }
 
   if (
     files.reduce((total, file) => total + file.size, 0) >
     validationData.maxAllFilesSize
   ) {
-    error = validationData.allFilesSizeError
+    return validationData.allFilesSizeError
   }
 
   if (
@@ -23,8 +21,6 @@ export const filesValidation = (
       validationData.filesTypes.some((type) => file.type === type)
     )
   ) {
-    error = validationData.typeError
+    return validationData.typeError
   }
-
-  return error
 }

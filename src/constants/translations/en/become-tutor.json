@@ -25,8 +25,8 @@
     "button": "Upload your profile photo",
     "placeholder": "Photo Preview",
     "description": "Please upload a photo that represents you and helps others recognize you.",
-    "typeError": "Wrong file type. Only .png/.jpg/.jpeg files are allowed.",
-    "fileSizeError": "Size for one file cannot be more than 10MB."
+    "typeError": "Wrong file type. Only PNG/JPG/JPEG files are allowed.",
+    "fileSizeError": "File size cannot exceed 10 MB."
   },
   "successMessage": "Success! Your data were added."
 }

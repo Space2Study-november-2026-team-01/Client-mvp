@@ -36,6 +36,7 @@ interface FileUploaderProps {
     root?: SystemStyleObject<Theme>
     button?: SystemStyleObject<Theme>
     fileSize?: SystemStyleObject<Theme>
+    error?: SystemStyleObject<Theme>
     filesList?: SystemStyleObject<Theme>
     fileListItem?: SystemStyleObject<Theme>
   }
@@ -123,7 +124,9 @@ const FileUploader: FC<FileUploaderProps> = ({
             )}`}
           </Typography>
           {initialError && (
-            <Typography sx={styles.error}>{t(initialError)}</Typography>
+            <Typography sx={sx.error ?? styles.error}>
+              {t(initialError)}
+            </Typography>
           )}
         </>
       )}
