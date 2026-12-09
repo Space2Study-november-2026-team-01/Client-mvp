@@ -3,6 +3,7 @@
   "description": "Досліджуйте категорії, якими ви захоплюєтеся.",
   "showAllOffers": "Показати всі пропозиції",
   "searchLabel": "Чого б ви хотіли навчитися?",
+  "searchHint": "Не знайшли те, що шукали? Запросіть нову <category>категорію</category> або <subject>предмет!</subject>",
   "viewMore": "Переглянути більше",
   "offers": "пропозиції",
   "newSubject": {

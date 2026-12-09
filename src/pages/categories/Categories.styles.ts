@@ -148,5 +148,15 @@ export const styles = {
         color: 'common.white'
       }
     }
+  },
+  searchHint: {
+    display: { xs: 'none', sm: 'block' },
+    typography: 'body2',
+    color: 'primary.900',
+    textAlign: 'center'
+  },
+  searchHintEmphasis: {
+    fontWeight: 500,
+    textDecoration: 'underline'
   }
 }

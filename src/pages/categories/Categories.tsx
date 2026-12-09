@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 
 import AppToolbar from '~/components/app-toolbar/AppToolbar'
 import DirectionLink from '~/components/direction-link/DirectionLink'
@@ -41,6 +42,15 @@ const Categories = () => {
             }}
           />
         </AppToolbar>
+        <Typography sx={styles.searchHint}>
+          <Trans
+            components={{
+              category: <Box component='span' sx={styles.searchHintEmphasis} />,
+              subject: <Box component='span' sx={styles.searchHintEmphasis} />
+            }}
+            i18nKey='categoriesPage.searchHint'
+          />
+        </Typography>
       </Box>
     </PageWrapper>
   )
