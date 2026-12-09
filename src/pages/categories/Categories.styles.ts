@@ -86,7 +86,14 @@ export const styles = {
       gap: { xs: '6px', sm: '12px', md: '20px' }
     },
     '& .MuiFormControl-root': {
-      bottom: 0
+      bottom: 0,
+      height: '100%',
+      justifyContent: 'center'
+    },
+    '&& .MuiAutocomplete-root': {
+      height: '100%',
+      display: 'flex',
+      alignItems: 'center'
     },
     '&& .MuiInputBase-root': {
       height: { xs: '32px', sm: '48px' },
