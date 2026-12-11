@@ -20,11 +20,12 @@ describe('Categories search', () => {
     const input = screen.getByRole('combobox')
 
     await user.type(input, 'math')
-    await user.click(screen.getByRole('button', { name: 'common.search' }))
-
     expect(
       await screen.findByRole('option', { name: 'Mathematics' })
     ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'common.search' }))
+
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
     expect(screen.queryByText('Languages')).not.toBeInTheDocument()
   })
 
@@ -33,12 +34,28 @@ describe('Categories search', () => {
     const input = screen.getByRole('combobox')
 
     await user.type(input, 'design')
+    expect(
+      await screen.findByRole('option', { name: 'Design' })
+    ).toBeInTheDocument()
     await user.keyboard('{Enter}')
 
     await waitFor(() => {
-      expect(screen.getByRole('option', { name: 'Design' })).toBeInTheDocument()
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
     })
     expect(screen.queryByText('Languages')).not.toBeInTheDocument()
+  })
+
+  it('fills the input without searching when a suggestion is selected', async () => {
+    const user = userEvent.setup()
+    const input = screen.getByRole('combobox')
+
+    await user.type(input, 'biology')
+    await user.click(await screen.findByRole('option', { name: 'Biology' }))
+
+    expect(input).toHaveValue('Biology')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+    expect(screen.getByText('Biology')).toBeInTheDocument()
+    expect(screen.getByText('Languages')).toBeInTheDocument()
   })
 
   it('renders unique category cards and expands the list with View more', async () => {

@@ -33,13 +33,15 @@ const Categories = () => {
   const handleSearchSubmit = (value: string) => {
     const query = value.trim()
     setSubmittedSearch(query)
-    setIsResultsOpen(Boolean(query))
+    setIsResultsOpen(false)
     setIsExpanded(false)
   }
 
   const handleSearchInputChange = (value: string) => {
-    if (value.trim() !== submittedSearch) {
-      setIsResultsOpen(false)
+    const query = value.trim()
+    setIsResultsOpen(Boolean(query))
+
+    if (query !== submittedSearch) {
       setSubmittedSearch('')
       setIsExpanded(false)
     }
