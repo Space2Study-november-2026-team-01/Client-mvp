@@ -15,6 +15,7 @@ export const URLs = {
   users: {
     get: '/users',
     update: '/users',
+    photo: '/users/photo',
     delete: '/users/delete',
     myProfile: '/users/myProfile'
   },

@@ -7,6 +7,7 @@ import DragAndDrop from '~/components/drag-and-drop/DragAndDrop'
 import FileUploader from '~/components/file-uploader/FileUploader'
 import { validationData } from '~/containers/tutor-home-page/add-photo-step/constants'
 import { useStepContext } from '~/context/step-context'
+import { userService } from '~/services/user-service'
 import { ButtonVariantEnum } from '~/types'
 
 import { style } from '~/containers/tutor-home-page/add-photo-step/AddPhotoStep.style'
@@ -33,13 +34,29 @@ const AddPhotoStep: FC<AddPhotoStepProps> = ({ btnsBox, stepLabel }) => {
   const [fileError, setFileError] = useState('')
   const [previewUrl, setPreviewUrl] = useState('')
 
+  const savePhoto = async (file: File) => {
+    try {
+      const { data } = await userService.uploadPhoto(file)
+      stepContext?.handleStepData(stepLabel, [data.photo])
+    } catch {
+      setFiles([])
+      setFileError('becomeTutor.photo.uploadError')
+      stepContext?.handleStepData(stepLabel, [])
+    }
+  }
+
   const handleUpload = ({ files: nextFiles, error }: PhotoUploadResult) => {
     setFiles(nextFiles)
     setFileError(error || '')
 
-    if (stepLabel) {
-      stepContext?.handleStepData(stepLabel, nextFiles)
+    if (!stepLabel) return
+
+    if (error || !nextFiles[0]) {
+      stepContext?.handleStepData(stepLabel, [])
+      return
     }
+
+    void savePhoto(nextFiles[0])
   }
 
   useEffect(() => {

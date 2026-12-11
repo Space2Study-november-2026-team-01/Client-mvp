@@ -27,7 +27,8 @@
     "placeholder": "Photo Preview",
     "description": "Please upload a photo that represents you and helps others recognize you.",
     "typeError": "Wrong file type. Only PNG/JPG/JPEG files are allowed.",
-    "fileSizeError": "File size cannot exceed 10 MB."
+    "fileSizeError": "File size cannot exceed 10 MB.",
+    "uploadError": "The photo could not be saved. Try again."
   },
   "successMessage": "Success! Your data were added."
 }

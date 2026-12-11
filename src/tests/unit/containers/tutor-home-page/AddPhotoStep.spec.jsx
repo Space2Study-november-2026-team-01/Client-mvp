@@ -10,6 +10,18 @@ import { vi } from 'vitest'
 import AddPhotoStep from '~/containers/tutor-home-page/add-photo-step/AddPhotoStep'
 import { StepProvider, useStepContext } from '~/context/step-context'
 
+vi.mock('~/services/user-service', () => ({
+  userService: {
+    uploadPhoto: vi.fn(() =>
+      Promise.resolve({
+        data: {
+          photo: 'https://res.cloudinary.com/demo/image/upload/profile.png'
+        }
+      })
+    )
+  }
+}))
+
 const imageFile = new File(['photo'], 'profile.png', { type: 'image/png' })
 const invalidFile = new File(['document'], 'document.pdf', {
   type: 'application/pdf'
@@ -155,9 +167,7 @@ describe('AddPhotoStep', () => {
   it('keeps the selected photo for the finish request', async () => {
     const PhotoProbe = () => {
       const { stepData } = useStepContext()
-      return (
-        <div data-testid='stored-photo'>{stepData.photo[0]?.name ?? ''}</div>
-      )
+      return <div data-testid='stored-photo'>{stepData.photo[0] ?? ''}</div>
     }
 
     render(
@@ -175,7 +185,7 @@ describe('AddPhotoStep', () => {
     })
 
     expect(await screen.findByTestId('stored-photo')).toHaveTextContent(
-      'profile.png'
+      'https://res.cloudinary.com/demo/image/upload/profile.png'
     )
 
     fireEvent.click(screen.getByTestId('delete-file'))
