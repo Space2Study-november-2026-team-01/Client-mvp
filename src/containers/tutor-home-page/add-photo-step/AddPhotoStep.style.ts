@@ -4,7 +4,7 @@ export const style = {
   root: {
     display: { xs: 'grid', lg: 'flex' },
     flexDirection: { xs: 'column', lg: 'row' },
-    justifyContent: { xs: 'center', lg: 'flex-start' },
+    justifyContent: { xs: 'center', lg: 'space-between' },
     alignItems: { xs: 'start', lg: 'stretch' },
     gridTemplateColumns: {
       xs: 'minmax(0, min(343px, 100%))',
@@ -20,7 +20,7 @@ export const style = {
     '@media (min-width:1024px) and (max-width:1199.98px)': {
       display: 'flex',
       flexDirection: 'row',
-      justifyContent: 'flex-start',
+      justifyContent: 'space-between',
       alignItems: 'stretch',
       gap: '32px',
       height: '100%'

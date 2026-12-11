@@ -8,6 +8,7 @@ import {
 import { vi } from 'vitest'
 
 import AddPhotoStep from '~/containers/tutor-home-page/add-photo-step/AddPhotoStep'
+import { StepProvider, useStepContext } from '~/context/step-context'
 
 const imageFile = new File(['photo'], 'profile.png', { type: 'image/png' })
 const invalidFile = new File(['document'], 'document.pdf', {
@@ -35,26 +36,28 @@ describe('AddPhotoStep', () => {
   it('opens the image picker and shows a selected photo in the preview', async () => {
     render(<AddPhotoStep btnsBox={null} />)
 
-    const fileInput = screen.getByLabelText('Upload your profile photo')
+    const fileInput = screen.getByLabelText('becomeTutor.photo.button')
     expect(fileInput).toHaveAttribute('accept', 'image/jpeg,image/png')
     expect(fileInput).not.toHaveAttribute('multiple')
     expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
 
     fireEvent.change(fileInput, { target: { files: [imageFile] } })
 
-    const preview = await screen.findByAltText('Photo preview')
+    const preview = await screen.findByAltText('becomeTutor.photo.imageAlt')
     expect(preview).toHaveAttribute('src', 'blob:profile-photo')
     expect(preview).toHaveStyle({ objectFit: 'contain' })
     expect(screen.getByTestId('DoneRoundedIcon')).toBeInTheDocument()
     expect(screen.getByRole('list')).toHaveStyle({ borderTopWidth: '1px' })
-    expect(screen.getByAltText('Photo preview').parentElement).toHaveStyle({
+    expect(
+      screen.getByAltText('becomeTutor.photo.imageAlt').parentElement
+    ).toHaveStyle({
       borderTopStyle: 'none'
     })
   })
 
   it('hides the check icon when the photo is removed', async () => {
     render(<AddPhotoStep btnsBox={null} />)
-    fireEvent.change(screen.getByLabelText('Upload your profile photo'), {
+    fireEvent.change(screen.getByLabelText('becomeTutor.photo.button'), {
       target: { files: [imageFile] }
     })
 
@@ -62,71 +65,84 @@ describe('AddPhotoStep', () => {
     fireEvent.click(screen.getByTestId('delete-file'))
 
     expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
-    expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+    expect(
+      screen.getByText('becomeTutor.photo.placeholder')
+    ).toBeInTheDocument()
   })
 
   it('shows a type error and rejects an invalid file selected from the picker', async () => {
     render(<AddPhotoStep btnsBox={null} />)
 
-    fireEvent.change(screen.getByLabelText('Upload your profile photo'), {
+    fireEvent.change(screen.getByLabelText('becomeTutor.photo.button'), {
       target: { files: [invalidFile] }
     })
 
     expect(
       await screen.findByText('becomeTutor.photo.typeError')
     ).toBeInTheDocument()
-    expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+    expect(
+      screen.getByText('becomeTutor.photo.placeholder')
+    ).toBeInTheDocument()
     expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
   })
 
   it('shows a type error and rejects an invalid file dropped on the preview', async () => {
     render(<AddPhotoStep btnsBox={null} />)
 
-    fireEvent.drop(screen.getByText('Photo Preview').parentElement, {
-      dataTransfer: { files: [invalidFile] }
-    })
+    fireEvent.drop(
+      screen.getByText('becomeTutor.photo.placeholder').parentElement,
+      {
+        dataTransfer: { files: [invalidFile] }
+      }
+    )
 
     expect(
       await screen.findByText('becomeTutor.photo.typeError')
     ).toBeInTheDocument()
-    expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+    expect(
+      screen.getByText('becomeTutor.photo.placeholder')
+    ).toBeInTheDocument()
     expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
   })
 
   it('shows a size error and rejects an image larger than 10 MB', async () => {
     render(<AddPhotoStep btnsBox={null} />)
 
-    fireEvent.change(screen.getByLabelText('Upload your profile photo'), {
+    fireEvent.change(screen.getByLabelText('becomeTutor.photo.button'), {
       target: { files: [oversizedImageFile] }
     })
 
     expect(
       await screen.findByText('becomeTutor.photo.fileSizeError')
     ).toBeInTheDocument()
-    expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+    expect(
+      screen.getByText('becomeTutor.photo.placeholder')
+    ).toBeInTheDocument()
     expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
   })
 
   it('shows a dropped photo in the preview', async () => {
     render(<AddPhotoStep btnsBox={null} />)
 
-    fireEvent.drop(screen.getByText('Photo Preview').parentElement, {
-      dataTransfer: { files: [imageFile] }
-    })
-
-    expect(await screen.findByAltText('Photo preview')).toHaveAttribute(
-      'src',
-      'blob:profile-photo'
+    fireEvent.drop(
+      screen.getByText('becomeTutor.photo.placeholder').parentElement,
+      {
+        dataTransfer: { files: [imageFile] }
+      }
     )
+
+    expect(
+      await screen.findByAltText('becomeTutor.photo.imageAlt')
+    ).toHaveAttribute('src', 'blob:profile-photo')
   })
 
   it('releases the preview URL when the component unmounts', async () => {
     const { unmount } = render(<AddPhotoStep btnsBox={null} />)
-    fireEvent.change(screen.getByLabelText('Upload your profile photo'), {
+    fireEvent.change(screen.getByLabelText('becomeTutor.photo.button'), {
       target: { files: [imageFile] }
     })
 
-    await screen.findByAltText('Photo preview')
+    await screen.findByAltText('becomeTutor.photo.imageAlt')
     const { revokeObjectURL } = URL
 
     unmount()
@@ -134,5 +150,36 @@ describe('AddPhotoStep', () => {
     await waitFor(() =>
       expect(revokeObjectURL).toHaveBeenCalledWith('blob:profile-photo')
     )
+  })
+
+  it('keeps the selected photo for the finish request', async () => {
+    const PhotoProbe = () => {
+      const { stepData } = useStepContext()
+      return (
+        <div data-testid='stored-photo'>{stepData.photo[0]?.name ?? ''}</div>
+      )
+    }
+
+    render(
+      <StepProvider
+        initialValues={{}}
+        stepLabels={['generalInfo', 'interests', 'language', 'photo']}
+      >
+        <AddPhotoStep btnsBox={null} stepLabel='photo' />
+        <PhotoProbe />
+      </StepProvider>
+    )
+
+    fireEvent.change(screen.getByLabelText('becomeTutor.photo.button'), {
+      target: { files: [imageFile] }
+    })
+
+    expect(await screen.findByTestId('stored-photo')).toHaveTextContent(
+      'profile.png'
+    )
+
+    fireEvent.click(screen.getByTestId('delete-file'))
+
+    expect(screen.getByTestId('stored-photo')).toHaveTextContent('')
   })
 })
