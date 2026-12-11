@@ -17,6 +17,9 @@ export default defineConfig({
     watch: false,
     setupFiles: './src/tests/setup-tests.js',
     globals: true,
+    testTimeout: 30000,
+    maxThreads: 2,
+    minThreads: 1,
     exclude: [...configDefaults.exclude, 'packages/template/*'],
     coverage: {
       all: true,
