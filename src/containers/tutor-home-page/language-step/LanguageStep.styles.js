@@ -4,7 +4,7 @@ export const styles = {
   container: {
     display: 'flex',
     flexDirection: { xs: 'column', sm: 'row' },
-    justifyContent: 'flex-start',
+    justifyContent: { xs: 'flex-start', sm: 'space-between' },
     gap: { xs: 0, sm: '40px' },
     height: { sm: '485px' },
     width: '100%',
