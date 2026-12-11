@@ -161,6 +161,14 @@ export const style = {
       lineHeight: { xs: '14px', sm: '100%' },
       letterSpacing: '0.03px'
     },
+    error: {
+      mt: '6px',
+      ml: 0,
+      color: 'error.500',
+      fontSize: '12px',
+      fontWeight: 400,
+      lineHeight: '14px'
+    },
     button: {
       width: 'calc(100% - 43px)',
       flexShrink: 1,

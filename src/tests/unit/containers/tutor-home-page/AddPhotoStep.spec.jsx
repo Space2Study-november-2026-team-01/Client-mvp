@@ -10,6 +10,14 @@ import { vi } from 'vitest'
 import AddPhotoStep from '~/containers/tutor-home-page/add-photo-step/AddPhotoStep'
 
 const imageFile = new File(['photo'], 'profile.png', { type: 'image/png' })
+const invalidFile = new File(['document'], 'document.pdf', {
+  type: 'application/pdf'
+})
+const oversizedImageFile = new File(
+  [new Uint8Array(10_000_001)],
+  'large-photo.png',
+  { type: 'image/png' }
+)
 
 describe('AddPhotoStep', () => {
   beforeEach(() => {
@@ -55,6 +63,48 @@ describe('AddPhotoStep', () => {
 
     expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
     expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+  })
+
+  it('shows a type error and rejects an invalid file selected from the picker', async () => {
+    render(<AddPhotoStep btnsBox={null} />)
+
+    fireEvent.change(screen.getByLabelText('Upload your profile photo'), {
+      target: { files: [invalidFile] }
+    })
+
+    expect(
+      await screen.findByText('becomeTutor.photo.typeError')
+    ).toBeInTheDocument()
+    expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+    expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
+  })
+
+  it('shows a type error and rejects an invalid file dropped on the preview', async () => {
+    render(<AddPhotoStep btnsBox={null} />)
+
+    fireEvent.drop(screen.getByText('Photo Preview').parentElement, {
+      dataTransfer: { files: [invalidFile] }
+    })
+
+    expect(
+      await screen.findByText('becomeTutor.photo.typeError')
+    ).toBeInTheDocument()
+    expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+    expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
+  })
+
+  it('shows a size error and rejects an image larger than 10 MB', async () => {
+    render(<AddPhotoStep btnsBox={null} />)
+
+    fireEvent.change(screen.getByLabelText('Upload your profile photo'), {
+      target: { files: [oversizedImageFile] }
+    })
+
+    expect(
+      await screen.findByText('becomeTutor.photo.fileSizeError')
+    ).toBeInTheDocument()
+    expect(screen.getByText('Photo Preview')).toBeInTheDocument()
+    expect(screen.queryByTestId('DoneRoundedIcon')).not.toBeInTheDocument()
   })
 
   it('shows a dropped photo in the preview', async () => {
