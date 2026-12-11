@@ -6,6 +6,8 @@ export const styles = {
     backgroundColor: 'basic.grey'
   },
   icon: {
+    width: '24px',
+    height: '24px',
     my: 'auto',
     mr: 1,
     color: 'primary.700'
