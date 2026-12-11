@@ -8,8 +8,11 @@ const StepProvider = ({ children, initialValues, stepLabels }) => {
     errors: {}
   })
   const [subject, setSubject] = useState([])
+  const [subjectCategory, setSubjectCategory] = useState(null)
   const [language, setLanguage] = useState(null)
   const [photo, setPhoto] = useState([])
+  const [validationAttempt, setValidationAttempt] = useState(0)
+  const [generalInfoActive, setGeneralInfoActive] = useState(false)
   const [generalLabel, subjectLabel, languageLabel, photoLabel] = stepLabels
 
   const stepData = {
@@ -41,8 +44,23 @@ const StepProvider = ({ children, initialValues, stepLabels }) => {
     [generalLabel, subjectLabel, languageLabel, photoLabel]
   )
 
+  const requestValidation = useCallback(() => {
+    setValidationAttempt((attempt) => attempt + 1)
+  }, [])
+
   return (
-    <StepContext.Provider value={{ stepData, handleStepData }}>
+    <StepContext.Provider
+      value={{
+        stepData,
+        handleStepData,
+        subjectCategory,
+        setSubjectCategory,
+        validationAttempt,
+        requestValidation,
+        generalInfoActive,
+        setGeneralInfoActive
+      }}
+    >
       {children}
     </StepContext.Provider>
   )
