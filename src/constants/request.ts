@@ -27,6 +27,9 @@ export const URLs = {
     get: '/subjects',
     getNames: '/subjects/names'
   },
+  locations: {
+    countries: '/locations/countries'
+  },
   resources: {
     questions: {
       get: '/questions',

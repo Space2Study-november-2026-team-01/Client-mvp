@@ -8,18 +8,19 @@
   "generalInfo": {
     "title": "Будь ласка, заповніть реєстраційну форму, щоб отримати найкращий досвід користування.",
     "textFieldLabel": "Коротко опишіть свій професійний статус",
-    "helperText": "Поля зі знаком * є обов'язковими"
+    "helperText": "Поля зі знаком * є обов'язковими",
+    "loadError": "Не вдалося завантажити список. Спробуйте ще раз."
   },
   "experience": {
     "title": "Опишіть свій професійний досвід. Максимум 70 символів.",
     "textFieldLabel": "Текст тут"
   },
   "language": {
-    "title": "Velit officia consequat duis enim velit mollit. Other categories you can add in your account settings later.",
+    "title": "Будь ласка, виберіть мову, якою ви б хотіли навчатися та співпрацювати.",
     "autocompleteLabel": "Твоя рідна мова"
   },
   "categories": {
-    "title": "Velit officia consequat duis enim velit mollit. Other categories you can add in your account settings later.",
+    "title": "Будь ласка, виберіть основні предмети на основі категорії. Ви можете додати інші пізніше.",
     "mainSubjectsLabel": "Основна категорія предмету",
     "subjectLabel": "Предмет",
     "btnText": "Додайте ще один предмет",
