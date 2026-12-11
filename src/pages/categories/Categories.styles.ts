@@ -1,7 +1,7 @@
 export const styles = {
   section: {
     width: '100%',
-    maxWidth: { xs: '100%', sm: '693px', md: '1128px' },
+    maxWidth: { xs: '100%', sm: '696px', md: '1128px' },
     boxSizing: 'border-box',
     mx: 'auto',
     px: 0,
@@ -64,7 +64,7 @@ export const styles = {
     boxSizing: 'border-box',
     borderRadius: '70px',
     backgroundColor: 'common.white',
-    mb: 0,
+    mb: { xs: 0, sm: '40px', md: 0 },
     p: { xs: '18px 14px', sm: '10px 24px', md: '10px 45px' },
     boxShadow:
       '0px 3px 16px 2px rgba(144, 164, 174, 0.12), 0px 5px 6px -3px rgba(144, 164, 174, 0.20)',
@@ -153,10 +153,117 @@ export const styles = {
     display: { xs: 'none', sm: 'block' },
     typography: 'body2',
     color: 'primary.900',
-    textAlign: 'center'
+    textAlign: 'center',
+    mb: 0
   },
   searchHintEmphasis: {
     fontWeight: 500,
     textDecoration: 'underline'
+  },
+  categoriesGrid: {
+    display: 'grid',
+    width: '100%',
+    gridTemplateColumns: {
+      xs: 'minmax(0, 1fr)',
+      sm: 'repeat(2, minmax(0, 1fr))',
+      md: 'repeat(3, minmax(0, 1fr))'
+    },
+    gridAutoRows: 'minmax(102px, auto)',
+    gap: '24px'
+  },
+  categoryCard: {
+    display: 'flex',
+    minWidth: 0,
+    minHeight: { xs: '102px', sm: '112px' },
+    boxSizing: 'border-box',
+    alignItems: 'center',
+    gap: '24px',
+    borderRadius: '6px',
+    backgroundColor: 'common.white',
+    boxShadow: '0px 3px 16px 2px rgba(144, 164, 174, 0.12)',
+    transition: 'box-shadow 0.2s ease',
+    '&:hover': {
+      boxShadow: '0px 3px 16px 2px rgba(144, 164, 174, 0.56)'
+    },
+    p: { xs: '20px 30px', sm: '25px 33px 25px 32px' }
+  },
+  categoryIcon: {
+    display: 'flex',
+    flex: '0 0 62px',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '62px',
+    height: '62px',
+    boxSizing: 'border-box',
+    borderRadius: '6px',
+    p: '15px',
+    '& svg': {
+      fontSize: '32px',
+      width: '32px',
+      height: '32px'
+    }
+  },
+  categoryDetails: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    minWidth: 0
+  },
+  categoryName: {
+    overflow: { xs: 'visible', sm: 'hidden' },
+    color: '#263238',
+    typography: 'subtitle2',
+    fontSize: '20px',
+    fontWeight: 500,
+    lineHeight: '28px',
+    letterSpacing: '0.15px',
+    textOverflow: { xs: 'clip', sm: 'ellipsis' },
+    whiteSpace: { xs: 'normal', sm: 'nowrap' }
+  },
+  categoryOffers: {
+    color: '#607D8B',
+    typography: 'caption',
+    fontSize: '14px',
+    fontWeight: 400,
+    lineHeight: '20px',
+    letterSpacing: '0.0025em'
+  },
+  viewMoreButton: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    width: 'fit-content',
+    minWidth: '154px',
+    height: { xs: '48px', sm: '56px' },
+    mx: 'auto',
+    mt: '32px',
+    px: '32px',
+    py: '16px',
+    boxSizing: 'border-box',
+    borderRadius: '4px',
+    backgroundColor: '#ECEFF1',
+    color: '#263238',
+    fontFamily: '"Poppins", sans-serif',
+    fontSize: '16px',
+    fontWeight: 500,
+    lineHeight: 1,
+    letterSpacing: '0.5px',
+    textTransform: 'none',
+    boxShadow: {
+      xs: 'none',
+      sm: '0px 3px 16px 2px rgba(144, 164, 174, 0.12), 0px 5px 6px -3px rgba(144, 164, 174, 0.20)'
+    },
+    '&:hover': {
+      backgroundColor: '#E1E7EA',
+      boxShadow: {
+        xs: 'none',
+        sm: '0px 3px 16px 2px rgba(144, 164, 174, 0.12), 0px 5px 6px -3px rgba(144, 164, 174, 0.20)'
+      }
+    }
+  },
+  noCategories: {
+    color: 'primary.900',
+    textAlign: 'center'
   }
 }

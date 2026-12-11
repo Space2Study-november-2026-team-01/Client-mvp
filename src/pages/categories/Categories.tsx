@@ -5,17 +5,49 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
+import AppButton from '~/components/app-button/AppButton'
+import AppCard from '~/components/app-card/AppCard'
 import AppToolbar from '~/components/app-toolbar/AppToolbar'
 import DirectionLink from '~/components/direction-link/DirectionLink'
 import PageWrapper from '~/components/page-wrapper/PageWrapper'
 import SearchAutocomplete from '~/components/search-autocomplete/SearchAutocomplete'
 import TitleWithDescription from '~/components/title-with-description/TitleWithDescription'
+import { ButtonVariantEnum, SizeEnum } from '~/types'
+import {
+  categoriesPageSize,
+  mockCategoryCards
+} from '~/pages/categories/Categories.constants'
 import { authRoutes } from '~/router/constants/authRoutes'
 import { styles } from '~/pages/categories/Categories.styles'
 
 const Categories = () => {
   const [search, setSearch] = useState('')
+  const [submittedSearch, setSubmittedSearch] = useState('')
+  const [isResultsOpen, setIsResultsOpen] = useState(false)
+  const [isExpanded, setIsExpanded] = useState(false)
   const { t } = useTranslation()
+  const matchingCategories = mockCategoryCards.filter((category) =>
+    category.name.toLowerCase().includes(submittedSearch.toLowerCase())
+  )
+
+  const handleSearchSubmit = (value: string) => {
+    const query = value.trim()
+    setSubmittedSearch(query)
+    setIsResultsOpen(Boolean(query))
+    setIsExpanded(false)
+  }
+
+  const handleSearchInputChange = (value: string) => {
+    if (value.trim() !== submittedSearch) {
+      setIsResultsOpen(false)
+      setSubmittedSearch('')
+      setIsExpanded(false)
+    }
+  }
+
+  const visibleCategories = isExpanded
+    ? matchingCategories
+    : matchingCategories.slice(0, categoriesPageSize)
 
   return (
     <PageWrapper>
@@ -34,7 +66,15 @@ const Categories = () => {
         </Box>
         <AppToolbar sx={styles.searchToolbar}>
           <SearchAutocomplete
-            options={[]}
+            onClose={(_, reason) => {
+              if (reason === 'escape' || reason === 'selectOption') {
+                setIsResultsOpen(false)
+              }
+            }}
+            onSearchInputChange={handleSearchInputChange}
+            onSearchSubmit={handleSearchSubmit}
+            open={isResultsOpen}
+            options={matchingCategories.map((category) => category.name)}
             search={search}
             setSearch={setSearch}
             textFieldProps={{
@@ -51,6 +91,55 @@ const Categories = () => {
             i18nKey='categoriesPage.searchHint'
           />
         </Typography>
+        {matchingCategories.length ? (
+          <>
+            <Box sx={styles.categoriesGrid}>
+              {visibleCategories.map((category) => (
+                <AppCard
+                  key={category.id}
+                  link={`${authRoutes.subjects.path}?categoryId=${category.id}`}
+                  sx={styles.categoryCard}
+                >
+                  <Box
+                    sx={{
+                      ...styles.categoryIcon,
+                      backgroundColor: category.backgroundColor,
+                      color: category.color
+                    }}
+                  >
+                    {category.icon}
+                  </Box>
+                  <Box sx={styles.categoryDetails}>
+                    <Typography sx={styles.categoryName}>
+                      {category.name}
+                    </Typography>
+                    <Typography sx={styles.categoryOffers}>
+                      234 {t('categoriesPage.offers')}
+                    </Typography>
+                  </Box>
+                </AppCard>
+              ))}
+            </Box>
+            {matchingCategories.length > categoriesPageSize && (
+              <AppButton
+                onClick={() => setIsExpanded((expanded) => !expanded)}
+                size={SizeEnum.ExtraLarge}
+                sx={styles.viewMoreButton}
+                variant={ButtonVariantEnum.Tonal}
+              >
+                {t(
+                  isExpanded
+                    ? 'categoriesPage.viewLess'
+                    : 'categoriesPage.viewMore'
+                )}
+              </AppButton>
+            )}
+          </>
+        ) : (
+          <Typography sx={styles.noCategories}>
+            {t('categoriesPage.noSearchResults')}
+          </Typography>
+        )}
       </Box>
     </PageWrapper>
   )
