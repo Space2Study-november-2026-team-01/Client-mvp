@@ -1,4 +1,5 @@
 import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 import { useTranslation } from 'react-i18next'
 
 import { styles } from '~/containers/tutor-home-page/language-step/LanguageStep.styles'
@@ -14,21 +15,29 @@ const LanguageStep = ({ btnsBox, stepLabel }) => {
   return (
     <Box sx={styles.container}>
       <Box sx={styles.imgContainer}>
-        <Box component='img' src={img} sx={styles.img} />
+        <Box alt='' component='img' src={img} sx={styles.img} />
       </Box>
       <Box sx={styles.rigthBox}>
-        <AppAutoComplete
-          getOptionLabel={(language) =>
-            t(`common.languages.${language.toLowerCase()}`)
-          }
-          onChange={(_, value) => handleStepData(stepLabel, value)}
-          options={Object.values(LanguagesEnum)}
-          textFieldProps={{
-            label: t('becomeTutor.language.autocompleteLabel')
-          }}
-          value={stepData[stepLabel] ?? null}
-        />
-        {btnsBox}
+        <Box sx={styles.fields}>
+          <Typography sx={styles.title}>
+            {t('becomeTutor.language.title')}
+          </Typography>
+          <AppAutoComplete
+            fullWidth
+            getOptionLabel={(language) =>
+              t(`common.languages.${language.toLowerCase()}`)
+            }
+            onChange={(_, value) => handleStepData(stepLabel, value)}
+            options={Object.values(LanguagesEnum)}
+            sx={styles.select}
+            textFieldProps={{
+              fullWidth: true,
+              label: t('becomeTutor.language.autocompleteLabel')
+            }}
+            value={stepData[stepLabel] ?? null}
+          />
+        </Box>
+        <Box sx={styles.buttons}>{btnsBox}</Box>
       </Box>
     </Box>
   )
