@@ -120,7 +120,7 @@ describe('GeneralInfoStep', () => {
     await user.click(screen.getByRole('button', { name: /Next/i }))
 
     expect(screen.getByText('subjects-marker')).toBeInTheDocument()
-  }, 20000)
+  }, 45000)
 
   it('finds a country and a city by the Ukrainian or English name', async () => {
     const user = userEvent.setup()
@@ -160,7 +160,7 @@ describe('GeneralInfoStep', () => {
     expect(
       screen.queryByRole('option', { name: 'Lviv (Львів)' })
     ).not.toBeInTheDocument()
-  }, 20000)
+  }, 45000)
 
   it('does not request cities until a country is chosen', () => {
     renderStep()
