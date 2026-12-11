@@ -41,7 +41,11 @@ describe('LanguageStep', () => {
     await user.click(screen.getByText(/Next/i))
     await user.click(screen.getByText(/Next/i))
 
-    const languageInput = screen.getByRole('combobox')
+    expect(screen.getByText('becomeTutor.language.title')).toBeInTheDocument()
+
+    const languageInput = screen.getByRole('combobox', {
+      name: 'becomeTutor.language.autocompleteLabel'
+    })
     await user.click(languageInput)
     await user.click(
       screen.getByRole('option', { name: 'common.languages.english' })
