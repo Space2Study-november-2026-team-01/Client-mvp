@@ -2,7 +2,8 @@
   "generalInfo": {
     "title": "Please complete the registration form for the best possible experience.",
     "textFieldLabel": "Describe in short your professional status",
-    "helperText": "Inputs with the * sign are required"
+    "helperText": "Inputs with the * sign are required",
+    "loadError": "Could not load the list. Try again."
   },
   "experience": {
     "title": "Describe your professional experience. Maximum 70 characters.",
