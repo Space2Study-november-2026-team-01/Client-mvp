@@ -29,6 +29,11 @@ export const userService = {
   ): Promise<AxiosResponse<null>> => {
     return axiosClient.patch(createUrlPath(URLs.users.update, userId), params)
   },
+  uploadPhoto: (file: File): Promise<AxiosResponse<{ photo: string }>> => {
+    const body = new FormData()
+    body.append('file', file)
+    return axiosClient.post(URLs.users.photo, body)
+  },
   deleteUser: (userId: string): Promise<AxiosResponse<null>> => {
     return axiosClient.delete(createUrlPath(URLs.users.get, userId))
   },

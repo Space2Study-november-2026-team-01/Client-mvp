@@ -4,7 +4,7 @@ export const style = {
   root: {
     display: { xs: 'grid', lg: 'flex' },
     flexDirection: { xs: 'column', lg: 'row' },
-    justifyContent: { xs: 'center', lg: 'flex-start' },
+    justifyContent: { xs: 'center', lg: 'space-between' },
     alignItems: { xs: 'start', lg: 'stretch' },
     gridTemplateColumns: {
       xs: 'minmax(0, min(343px, 100%))',
@@ -20,7 +20,7 @@ export const style = {
     '@media (min-width:1024px) and (max-width:1199.98px)': {
       display: 'flex',
       flexDirection: 'row',
-      justifyContent: 'flex-start',
+      justifyContent: 'space-between',
       alignItems: 'stretch',
       gap: '32px',
       height: '100%'
@@ -160,6 +160,14 @@ export const style = {
       fontWeight: 400,
       lineHeight: { xs: '14px', sm: '100%' },
       letterSpacing: '0.03px'
+    },
+    error: {
+      mt: '6px',
+      ml: 0,
+      color: 'error.500',
+      fontSize: '12px',
+      fontWeight: 400,
+      lineHeight: '14px'
     },
     button: {
       width: 'calc(100% - 43px)',

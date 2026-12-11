@@ -66,6 +66,12 @@ const StepProvider = ({ children, initialValues, stepLabels }) => {
   )
 }
 
+/**
+ * @returns {{
+ *   stepData: Record<string, unknown>,
+ *   handleStepData: (stepLabel: string, data: unknown, errors?: unknown) => void
+ * } | undefined}
+ */
 const useStepContext = () => useContext(StepContext)
 
 export { StepProvider, useStepContext }

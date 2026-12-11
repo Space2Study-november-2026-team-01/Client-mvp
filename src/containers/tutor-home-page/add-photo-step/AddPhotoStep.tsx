@@ -6,12 +6,15 @@ import { useTranslation } from 'react-i18next'
 import DragAndDrop from '~/components/drag-and-drop/DragAndDrop'
 import FileUploader from '~/components/file-uploader/FileUploader'
 import { validationData } from '~/containers/tutor-home-page/add-photo-step/constants'
+import { useStepContext } from '~/context/step-context'
+import { userService } from '~/services/user-service'
 import { ButtonVariantEnum } from '~/types'
 
 import { style } from '~/containers/tutor-home-page/add-photo-step/AddPhotoStep.style'
 
 interface AddPhotoStepProps {
   btnsBox?: ReactNode
+  stepLabel?: string
 }
 
 interface PhotoUploadResult {
@@ -19,15 +22,41 @@ interface PhotoUploadResult {
   error?: string
 }
 
-const AddPhotoStep: FC<AddPhotoStepProps> = ({ btnsBox }) => {
+const AddPhotoStep: FC<AddPhotoStepProps> = ({ btnsBox, stepLabel }) => {
   const { t } = useTranslation()
-  const [files, setFiles] = useState<File[]>([])
+  const stepContext = useStepContext()
+  const storedPhoto = stepLabel ? stepContext?.stepData?.[stepLabel] : undefined
+  const [files, setFiles] = useState<File[]>(() =>
+    Array.isArray(storedPhoto)
+      ? storedPhoto.filter((item): item is File => item instanceof File)
+      : []
+  )
   const [fileError, setFileError] = useState('')
   const [previewUrl, setPreviewUrl] = useState('')
+
+  const savePhoto = async (file: File) => {
+    try {
+      const { data } = await userService.uploadPhoto(file)
+      stepContext?.handleStepData(stepLabel, [data.photo])
+    } catch {
+      setFiles([])
+      setFileError('becomeTutor.photo.uploadError')
+      stepContext?.handleStepData(stepLabel, [])
+    }
+  }
 
   const handleUpload = ({ files: nextFiles, error }: PhotoUploadResult) => {
     setFiles(nextFiles)
     setFileError(error || '')
+
+    if (!stepLabel) return
+
+    if (error || !nextFiles[0]) {
+      stepContext?.handleStepData(stepLabel, [])
+      return
+    }
+
+    void savePhoto(nextFiles[0])
   }
 
   useEffect(() => {
@@ -59,13 +88,15 @@ const AddPhotoStep: FC<AddPhotoStepProps> = ({ btnsBox }) => {
         >
           {previewUrl ? (
             <Box
-              alt='Photo preview'
+              alt={t('becomeTutor.photo.imageAlt')}
               component='img'
               src={previewUrl}
               sx={style.img}
             />
           ) : (
-            <Typography sx={style.placeholder}>Photo Preview</Typography>
+            <Typography sx={style.placeholder}>
+              {t('becomeTutor.photo.placeholder')}
+            </Typography>
           )}
         </DragAndDrop>
       </Box>
@@ -76,7 +107,7 @@ const AddPhotoStep: FC<AddPhotoStepProps> = ({ btnsBox }) => {
             {t('becomeTutor.photo.description')}
           </Typography>
           <FileUploader
-            buttonText='Upload your profile photo'
+            buttonText={t('becomeTutor.photo.button')}
             emitter={handleUpload}
             endAdornment={
               <DoneRoundedIcon sx={style.fileUploader.endAdornment} />
