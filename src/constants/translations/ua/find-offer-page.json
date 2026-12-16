@@ -15,6 +15,11 @@
   "searchToolbar": {
     "label": "Пошук за іменем репетитора"
   },
+  "viewSwitcher": {
+    "label": "Вигляд пропозицій",
+    "list": "Список",
+    "grid": "Сітка"
+  },
   "topMenu": {
     "tutorsOffers": "Пропозиції репетитора",
     "studentsRequests": "Запити студентів"
