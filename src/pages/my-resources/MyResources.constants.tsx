@@ -8,6 +8,7 @@ import { ButtonProps } from '@mui/material/Button'
 
 import QuestionsContainer from '~/containers/my-resources/questions-container/QuestionsContainer'
 import CategoriesContainer from '~/containers/my-resources/categories-container/CategoriesContainer'
+import LessonContainer from '~/containers/my-resources/lesson-container/LessonContainer'
 
 export interface MyResoursesTabsData {
   [key: string]: {
@@ -20,7 +21,7 @@ export interface MyResoursesTabsData {
 export const tabsData: MyResoursesTabsData = {
   lessons: {
     title: 'myResourcesPage.tabs.lessons',
-    content: <h4>Lessons</h4>,
+    content: <LessonContainer />,
     icon: <ArticleOutlinedIcon />
   },
   quizzes: {

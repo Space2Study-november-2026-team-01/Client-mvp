@@ -35,7 +35,6 @@ import {
   removeColumnRules
 } from '~/containers/add-resources/AddAttachments.constants'
 import { styles } from '~/pages/create-or-edit-lesson/CreateOrEditLesson.styles'
-import { authRoutes } from '~/router/constants/authRoutes'
 import {
   ButtonTypeEnum,
   ButtonVariantEnum,
@@ -65,7 +64,7 @@ const CreateOrEditLesson = () => {
         ? t(`errors.${error.code}`, {
             message: getErrorMessage(error.message)
           })
-        : ''
+        : t('errors.UNKNOWN_ERROR')
     })
   }
 
@@ -76,7 +75,7 @@ const CreateOrEditLesson = () => {
         ? t('lesson.successEditedLesson')
         : t('lesson.successAddedLesson')
     })
-    navigate(authRoutes.myResources.root.path)
+    navigate(myResourcesPath)
   }
 
   const handleAddAttachments = (attachments: Attachment[]) => {
@@ -127,10 +126,10 @@ const CreateOrEditLesson = () => {
     return ResourceService.editLesson(data, id)
   }
 
-  const { fetchData: fetchEditedLesson } = useAxios<null, LessonData>({
+  const { fetchData: fetchEditedLesson } = useAxios<Lesson, LessonData>({
     service: editLesson,
     fetchOnMount: false,
-    defaultResponse: null,
+    defaultResponse,
     onResponse: handleResponse,
     onResponseError: handleResponseError
   })
@@ -155,22 +154,26 @@ const CreateOrEditLesson = () => {
     submitWithData: true
   })
 
-  const getLesson = (id?: string): Promise<AxiosResponse<LessonData>> => {
-    return ResourceService.getLesson(id)
-  }
-
-  const handleResponseLesson = (lesson: LessonData) => {
+  const handleResponseLesson = ({
+    category,
+    ...lesson
+  }: LessonData | Lesson) => {
+    const formValues: LessonData = {
+      ...lesson,
+      category:
+        typeof category === 'string' ? category : (category?._id ?? null)
+    }
     for (const key in data) {
       const validKey = key as keyof LessonData
-      handleNonInputValueChange(validKey, lesson[validKey])
+      handleNonInputValueChange(validKey, formValues[validKey])
     }
   }
 
   const { loading: getLessonLoading, fetchData: fetchDataLesson } = useAxios<
-    LessonData,
+    LessonData | Lesson,
     string
   >({
-    service: getLesson,
+    service: ResourceService.getLesson,
     fetchOnMount: false,
     defaultResponse,
     onResponse: handleResponseLesson,

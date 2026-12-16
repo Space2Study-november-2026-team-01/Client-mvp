@@ -1,5 +1,6 @@
 import { emptyField } from '~/utils/validations/common'
 import { Lesson, LessonData } from '~/types'
+import { authRoutes } from '~/router/constants/authRoutes'
 
 export const validations = {
   title: (value: string | null) =>
@@ -28,4 +29,4 @@ export const defaultResponse: Lesson = {
   category: null
 }
 
-export const myResourcesPath = '/my-resources'
+export const myResourcesPath = authRoutes.myResources.lessons.path

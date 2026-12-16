@@ -1,0 +1,13 @@
+{
+  "labels": {
+    "title": "Title",
+    "description": "Description",
+    "attachments": "Add attachments"
+  },
+  "errorMessages": {
+    "title": "Enter a title",
+    "description": "Enter a description"
+  },
+  "successEditedLesson": "Lesson was edited successfully",
+  "successAddedLesson": "Lesson was added successfully"
+}

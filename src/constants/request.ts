@@ -41,7 +41,8 @@ export const URLs = {
     lessons: {
       get: '/lessons',
       post: '/lessons',
-      patch: '/lessons'
+      patch: '/lessons',
+      delete: '/lessons'
     },
     quizzes: {
       get: '/quizzes',

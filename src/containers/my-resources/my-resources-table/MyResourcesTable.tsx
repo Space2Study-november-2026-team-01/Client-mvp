@@ -55,7 +55,7 @@ const MyResourcesTable = <T extends TableItem>({
   const onDeleteError = (error: ErrorResponse) => {
     setAlert({
       severity: snackbarVariants.error,
-      message: error ? `errors.${error.code}` : ''
+      message: `errors.${error?.code || 'UNKNOWN_ERROR'}`
     })
   }
 
@@ -64,9 +64,10 @@ const MyResourcesTable = <T extends TableItem>({
       severity: snackbarVariants.success,
       message: `myResourcesPage.${resource}.successDeletion`
     })
+    void getData()
   }
 
-  const { error, fetchData: deleteItem } = useAxios({
+  const { fetchData: deleteItem } = useAxios({
     service: services.deleteService,
     fetchOnMount: false,
     defaultResponse: null,
@@ -77,7 +78,6 @@ const MyResourcesTable = <T extends TableItem>({
   const handleDelete = async (id: string, isConfirmed: boolean) => {
     if (isConfirmed) {
       await deleteItem(id)
-      if (!error) await getData()
     }
   }
 

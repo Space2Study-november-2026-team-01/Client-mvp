@@ -1,0 +1,13 @@
+{
+  "labels": {
+    "title": "Назва",
+    "description": "Опис",
+    "attachments": "Додати вкладення"
+  },
+  "errorMessages": {
+    "title": "Введіть назву",
+    "description": "Введіть опис"
+  },
+  "successEditedLesson": "Урок успішно відредаговано",
+  "successAddedLesson": "Урок успішно додано"
+}

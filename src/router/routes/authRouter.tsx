@@ -10,6 +10,8 @@ import {
   userProfile,
   newQuestion,
   editQuestion,
+  newLesson,
+  editLesson,
   findOffers
 } from '~/router/constants/crumbs'
 import PrivateRoute from '~/router/helpers/PrivateRoute'
@@ -24,6 +26,9 @@ const MyResources = lazy(() => import('~/pages/my-resources/MyResources'))
 
 const CreateOrEditQuestion = lazy(
   () => import('~/pages/create-or-edit-question/CreateOrEditQuestion')
+)
+const CreateOrEditLesson = lazy(
+  () => import('~/pages/create-or-edit-lesson/CreateOrEditLesson')
 )
 
 export const authRouter = (
@@ -60,6 +65,21 @@ export const authRouter = (
       element={<MyResources />}
       handle={{ crumb: myResources }}
       path={authRoutes.myResources.root.route}
+    />
+    <Route
+      element={<MyResources />}
+      handle={{ crumb: myResources }}
+      path={authRoutes.myResources.lessons.route}
+    />
+    <Route
+      element={<CreateOrEditLesson />}
+      handle={{ crumb: [myResources, newLesson] }}
+      path={authRoutes.myResources.newLesson.route}
+    />
+    <Route
+      element={<CreateOrEditLesson />}
+      handle={{ crumb: [myResources, editLesson] }}
+      path={authRoutes.myResources.editLesson.route}
     />
     <Route
       element={<CreateOrEditQuestion />}

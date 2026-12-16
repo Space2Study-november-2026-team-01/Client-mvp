@@ -6,6 +6,13 @@
     "attachments": "Вкладення",
     "categories": "Категорії"
   },
+  "lessons": {
+    "title": "Назва",
+    "lastUpdates": "Останні оновлення",
+    "emptyItems": "У вас ще немає уроків",
+    "confirmDeletionTitle": "Підтверджуєте видалення уроку?",
+    "successDeletion": "Урок успішно видалено"
+  },
   "questions": {
     "addBtn": "Нове запитання",
     "add": "Додати Питання",

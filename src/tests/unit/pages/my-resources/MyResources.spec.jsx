@@ -1,16 +1,22 @@
-import { screen, waitFor } from '@testing-library/react'
-import { renderWithProviders } from '~tests/test-utils'
+import { screen } from '@testing-library/react'
+import { mockAxiosClient, renderWithProviders } from '~tests/test-utils'
 
+import { URLs } from '~/constants/request'
 import MyResources from '~/pages/my-resources/MyResources'
 
 describe('MyResources', () => {
-  beforeEach(async () => {
-    await waitFor(() => renderWithProviders(<MyResources />))
-  })
+  afterEach(() => mockAxiosClient.reset())
 
-  it('renders the component with tabs', () => {
-    const tab1 = screen.getByText('myResourcesPage.tabs.quizzes')
+  it('renders the lessons container as the initial tab', async () => {
+    mockAxiosClient
+      .onGet(URLs.resources.lessons.get)
+      .reply(200, { count: 1, items: [] })
+    renderWithProviders(<MyResources />)
 
-    expect(tab1).toBeInTheDocument()
+    expect(
+      await screen.findByText('myResourcesPage.lessons.emptyItems')
+    ).toBeVisible()
+    expect(screen.getByRole('link', { name: 'button.newLesson' })).toBeVisible()
+    expect(screen.getByText('myResourcesPage.tabs.quizzes')).toBeVisible()
   })
 })
