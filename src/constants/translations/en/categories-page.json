@@ -6,7 +6,8 @@
   "searchHint": "Can't find what you're looking for? Request a new <category>category</category> or <subject>subject!</subject>",
   "viewMore": "View more",
   "viewLess": "View less",
-  "noSearchResults": "No categories found",
+  "noResultsDescription": "We couldn't find what you were searching for. Please try again or suggest a new category that you were looking for.",
+  "requestNewCategory": "Request a new category",
   "offers": "offers",
   "newSubject": {
     "successMessage": "Request send successfully",

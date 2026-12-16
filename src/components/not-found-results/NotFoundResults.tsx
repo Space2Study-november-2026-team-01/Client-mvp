@@ -6,8 +6,8 @@ import Box from '@mui/material/Box'
 import AppButton from '~/components/app-button/AppButton'
 import ImgTitleDescription from '~/components/img-title-description/ImgTitleDescription'
 
-import { ButtonVariantEnum } from '~/types'
-import howItWorksStudentSecond from '~/assets/img/find-offer/search_icon.svg'
+import { ButtonVariantEnum, SizeEnum } from '~/types'
+import noResultsIcon from '~/assets/img/search-no-results.svg'
 import { styles } from '~/components/not-found-results/NotFoundResults.styles'
 
 interface NotFoundResultsProps {
@@ -27,13 +27,14 @@ const NotFoundResults: FC<NotFoundResultsProps> = ({
     <Box sx={styles.container}>
       <ImgTitleDescription
         description={description}
-        img={howItWorksStudentSecond}
+        img={noResultsIcon}
         style={styles.imgTitleDescription}
         title={t('errorMessages.resultsNotFound')}
       />
       {buttonText && (
         <AppButton
           onClick={onClick}
+          size={SizeEnum.Medium}
           sx={styles.button}
           variant={ButtonVariantEnum.Tonal}
         >

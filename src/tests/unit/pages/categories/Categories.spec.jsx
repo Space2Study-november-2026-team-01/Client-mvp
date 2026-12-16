@@ -45,6 +45,22 @@ describe('Categories search', () => {
     expect(screen.queryByText('Languages')).not.toBeInTheDocument()
   })
 
+  it('shows the shared no-results block when no categories match', async () => {
+    const user = userEvent.setup()
+    const input = screen.getByRole('combobox')
+
+    await user.type(input, 'unknown category')
+    await user.click(screen.getByRole('button', { name: 'common.search' }))
+
+    expect(
+      screen.getByText('categoriesPage.noResultsDescription')
+    ).toBeInTheDocument()
+    const requestButton = screen.getByRole('button', {
+      name: 'categoriesPage.requestNewCategory'
+    })
+    expect(requestButton).toBeInTheDocument()
+  })
+
   it('fills the input without searching when a suggestion is selected', async () => {
     const user = userEvent.setup()
     const input = screen.getByRole('combobox')

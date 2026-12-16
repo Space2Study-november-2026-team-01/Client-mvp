@@ -9,6 +9,7 @@ import AppButton from '~/components/app-button/AppButton'
 import AppCard from '~/components/app-card/AppCard'
 import AppToolbar from '~/components/app-toolbar/AppToolbar'
 import DirectionLink from '~/components/direction-link/DirectionLink'
+import NotFoundResults from '~/components/not-found-results/NotFoundResults'
 import PageWrapper from '~/components/page-wrapper/PageWrapper'
 import SearchAutocomplete from '~/components/search-autocomplete/SearchAutocomplete'
 import TitleWithDescription from '~/components/title-with-description/TitleWithDescription'
@@ -138,9 +139,10 @@ const Categories = () => {
             )}
           </>
         ) : (
-          <Typography sx={styles.noCategories}>
-            {t('categoriesPage.noSearchResults')}
-          </Typography>
+          <NotFoundResults
+            buttonText={t('categoriesPage.requestNewCategory')}
+            description={t('categoriesPage.noResultsDescription')}
+          />
         )}
       </Box>
     </PageWrapper>

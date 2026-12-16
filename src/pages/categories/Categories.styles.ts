@@ -261,9 +261,5 @@ export const styles = {
         sm: '0px 3px 16px 2px rgba(144, 164, 174, 0.12), 0px 5px 6px -3px rgba(144, 164, 174, 0.20)'
       }
     }
-  },
-  noCategories: {
-    color: 'primary.900',
-    textAlign: 'center'
   }
 }
