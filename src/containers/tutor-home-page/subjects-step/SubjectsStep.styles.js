@@ -124,10 +124,12 @@ export const styles = {
     width: '100%'
   },
   categoryAutocomplete: {
-    gridArea: { xs: 'fields', sm: 'auto' }
+    gridArea: { xs: 'fields', sm: 'auto' },
+    width: '100%'
   },
   subjectAutocomplete: {
-    gridArea: { xs: 'subject', sm: 'auto' }
+    gridArea: { xs: 'subject', sm: 'auto' },
+    width: '100%'
   },
   description: {
     gridArea: { xs: 'description', sm: 'auto' },
@@ -136,7 +138,7 @@ export const styles = {
     fontWeight: 400,
     lineHeight: { xs: '20px', sm: '24px', md: '24px', lg: '24px' },
     letterSpacing: { xs: '0.0025em', sm: 'normal' },
-    height: { xs: '60px', sm: 'auto' },
+    minHeight: { xs: '60px', sm: 'auto' },
     m: 0,
     p: 0
   },
@@ -146,7 +148,8 @@ export const styles = {
       fontSize: { xs: '14px', sm: '14px', md: '14px', lg: '14px' },
       fontWeight: 400,
       lineHeight: '100%',
-      letterSpacing: '0.0025em'
+      letterSpacing: '0.0025em',
+      textOverflow: 'clip'
     },
     '& .MuiInputBase-input::placeholder': {
       color: 'primary.300',
@@ -155,33 +158,8 @@ export const styles = {
       fontSize: { xs: '14px', sm: '14px', md: '14px', lg: '14px' },
       fontWeight: 400,
       lineHeight: '100%',
-      letterSpacing: '0.0025em'
+      letterSpacing: '0.0025em',
+      textOverflow: 'clip'
     }
-  },
-  subjectOption: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: { xs: '6px', sm: '8px' },
-    width: '100%',
-    minWidth: 0,
-    boxSizing: 'border-box',
-    whiteSpace: 'nowrap',
-    fontSize: { xs: '12px', sm: '14px' },
-    lineHeight: '20px',
-    '& > span': {
-      minWidth: 0,
-      overflow: 'hidden',
-      textOverflow: 'ellipsis',
-      whiteSpace: 'nowrap'
-    },
-    '& > span:first-of-type': {
-      flex: '0 1 auto'
-    },
-    '& > span:last-of-type': {
-      flex: '0 1 auto'
-    }
-  },
-  subjectOptionCategory: {
-    color: 'primary.500'
   }
 }
