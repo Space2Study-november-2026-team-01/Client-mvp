@@ -6,13 +6,18 @@ import { useAppSelector } from '~/hooks/use-redux'
 import { useModalContext } from '~/context/modal-context'
 import { useStepContext } from '~/context/step-context'
 import { useSnackBarContext } from '~/context/snackbar-context'
+import {
+  buildGeneralInfoErrors,
+  hasGeneralInfoErrors
+} from '~/containers/tutor-home-page/general-info-step/general-info-validation'
 import { userService } from '~/services/user-service'
 import { snackbarVariants } from '~/constants'
 
 const useSteps = ({ steps }) => {
   const [activeStep, setActiveStep] = useState(0)
   const { closeModal } = useModalContext()
-  const { stepData } = useStepContext()
+  const { stepData, handleStepData, requestValidation, generalInfoActive } =
+    useStepContext()
   const { setAlert } = useSnackBarContext()
   const { userId } = useAppSelector((state) => state.appMain)
 
@@ -49,7 +54,30 @@ const useSteps = ({ steps }) => {
       data && data.errors && Object.values(data.errors).find((error) => error)
   )
 
+  const revealGeneralInfoErrors = () => {
+    const generalStep = steps[0]
+    const data = stepData[generalStep]?.data
+
+    if (data) {
+      handleStepData(generalStep, data, buildGeneralInfoErrors(data))
+    }
+
+    requestValidation?.()
+  }
+
   const next = () => {
+    const onGeneralInfo = generalInfoActive && steps[activeStep] === steps[0]
+
+    if (onGeneralInfo && hasGeneralInfoErrors(stepData[steps[0]]?.data)) {
+      revealGeneralInfoErrors()
+      return
+    }
+
+    if (stepErrors[activeStep]) {
+      requestValidation?.()
+      return
+    }
+
     setActiveStep((prev) => prev + 1)
   }
 
@@ -60,7 +88,14 @@ const useSteps = ({ steps }) => {
   const isLastStep = activeStep === steps.length - 1
 
   const handleSubmit = () => {
-    const hasErrors = stepErrors.find((error) => error)
+    const hasErrors =
+      hasGeneralInfoErrors(stepData[steps[0]]?.data) ||
+      stepErrors.find((error) => error)
+
+    if (hasErrors) {
+      revealGeneralInfoErrors()
+      return
+    }
 
     const { firstName, lastName, country, city, professionalSummary } =
       stepData.generalInfo.data
@@ -78,7 +113,7 @@ const useSteps = ({ steps }) => {
       nativeLanguage: stepData.language ?? ''
     }
 
-    !hasErrors && fetchData(data)
+    fetchData(data)
   }
 
   const stepOperation = {

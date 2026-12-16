@@ -1,18 +1,32 @@
-import { useState } from 'react'
+import { ChangeEvent, DragEvent, useState } from 'react'
+import { AddDocuments } from '~/types'
 import { filesValidation } from '~/utils/validations/files'
 
-const useUpload = ({ files, validationData, emitter }) => {
+export interface UploadResult {
+  files: File[]
+  error?: string
+}
+
+interface UseUploadParams {
+  files: File[]
+  validationData: AddDocuments
+  emitter: (result: UploadResult) => void
+}
+
+const useUpload = ({ files, validationData, emitter }: UseUploadParams) => {
   const [isDrag, setIsDrag] = useState(false)
 
-  const dragStart = (e) => {
+  const dragStart = (e: DragEvent<HTMLElement>) => {
     e.preventDefault()
     setIsDrag(true)
   }
-  const dragLeave = (e) => {
+
+  const dragLeave = (e: DragEvent<HTMLElement>) => {
     e.preventDefault()
     setIsDrag(false)
   }
-  const dragDrop = (e) => {
+
+  const dragDrop = (e: DragEvent<HTMLElement>) => {
     e.preventDefault()
     const newFiles = [...files, ...e.dataTransfer.files].slice(
       0,
@@ -20,22 +34,20 @@ const useUpload = ({ files, validationData, emitter }) => {
     )
     const error = filesValidation(newFiles, validationData)
     setIsDrag(false)
-    const filesForEmitter = error ? files : newFiles
-    emitter({ files: filesForEmitter, error })
+    emitter({ files: error ? files : newFiles, error })
   }
 
-  const addFiles = (e) => {
+  const addFiles = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault()
-    const newFiles = [...files, ...e.target.files].slice(
+    const newFiles = [...files, ...Array.from(e.target.files ?? [])].slice(
       0,
       validationData.maxQuantityFiles
     )
     const error = filesValidation(newFiles, validationData)
-    const filesForEmitter = error ? files : newFiles
-    emitter({ files: filesForEmitter, error })
+    emitter({ files: error ? files : newFiles, error })
   }
 
-  const deleteFile = (file) => {
+  const deleteFile = (file: File) => {
     const newFiles = files.filter((item) => item !== file)
     emitter({
       files: newFiles,

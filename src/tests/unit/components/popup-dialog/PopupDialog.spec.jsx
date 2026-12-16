@@ -6,6 +6,7 @@ import PopupDialog from '~/components/popup-dialog/PopupDialog'
 const closeModal = vi.fn()
 const closeModalAfterDelay = vi.fn()
 const setFullScreen = vi.fn()
+const mockCheckConfirmation = vi.hoisted(() => vi.fn())
 
 const props = {
   content: 'test',
@@ -18,13 +19,14 @@ const props = {
 
 vi.mock('~/hooks/use-confirm', () => {
   return {
-    default: () => ({ checkConfirmation: () => true })
+    default: () => ({ checkConfirmation: mockCheckConfirmation })
   }
 })
 
 describe('Popup dialog test', () => {
   beforeEach(() => {
-    closeModal.mockClear()
+    vi.clearAllMocks()
+    mockCheckConfirmation.mockResolvedValue(true)
     render(<PopupDialog {...props} />)
   })
 
@@ -34,16 +36,31 @@ describe('Popup dialog test', () => {
     expect(content).toBeInTheDocument()
   })
 
-  it('should close popup when close button is clicked', () => {
-    fireEvent.click(screen.getByTestId('closeButton'))
+  it('should check confirmation and close when the close button is clicked', async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Close dialog' }))
 
-    expect(closeModal).toHaveBeenCalledTimes(1)
+    expect(mockCheckConfirmation).toHaveBeenCalledWith({
+      message: 'questions.unsavedChanges',
+      title: 'titles.confirmTitle'
+    })
+    await waitFor(() => expect(closeModal).toHaveBeenCalled())
   })
 
-  it('should not close popup when clicking on the backdrop', () => {
-    const backdrop = document.querySelector('.MuiBackdrop-root')
-    fireEvent.click(backdrop)
+  it('should keep the popup open when closing is not confirmed', async () => {
+    mockCheckConfirmation.mockResolvedValue(false)
 
+    fireEvent.click(screen.getByRole('button', { name: 'Close dialog' }))
+    await waitFor(() => expect(mockCheckConfirmation).toHaveBeenCalled())
+    expect(closeModal).not.toHaveBeenCalled()
+  })
+
+  it('should keep the popup open when clicking outside the dialog', () => {
+    const outsideDialog = screen.getByRole('dialog').parentElement
+
+    fireEvent.mouseDown(outsideDialog)
+    fireEvent.click(outsideDialog)
+
+    expect(mockCheckConfirmation).not.toHaveBeenCalled()
     expect(closeModal).not.toHaveBeenCalled()
   })
 })
@@ -51,6 +68,8 @@ describe('Popup dialog test', () => {
 describe('Popup dialog test with timerId', () => {
   const propsWithTimerId = { ...props, timerId: 21 }
   beforeEach(() => {
+    vi.clearAllMocks()
+    mockCheckConfirmation.mockResolvedValue(true)
     render(<PopupDialog {...propsWithTimerId} />)
   })
 
