@@ -29,15 +29,13 @@ const PopupDialog: FC<PopupDialogProps> = ({
 
   const handleMouseOver = () => timerId && clearTimeout(timerId)
   const handleMouseLeave = () => timerId && closeModalAfterDelay()
-
   const handleClose = async () => {
-    const confirmed = checkConfirmation({
+    const confirmed = await checkConfirmation({
       message: 'questions.unsavedChanges',
       title: 'titles.confirmTitle'
     })
-    if (await confirmed) {
-      closeModal()
-    }
+
+    if (confirmed) closeModal()
   }
 
   return (
@@ -55,7 +53,11 @@ const PopupDialog: FC<PopupDialogProps> = ({
         onMouseOver={handleMouseOver}
         sx={styles.box}
       >
-        <IconButton onClick={() => void handleClose()} sx={styles.icon}>
+        <IconButton
+          aria-label='Close dialog'
+          onClick={() => void handleClose()}
+          sx={styles.icon}
+        >
           <CloseIcon />
         </IconButton>
         <Box sx={styles.contentWraper}>{content}</Box>
