@@ -45,6 +45,24 @@
     "priceDesc": "Ціною від високої до низької",
     "name": "Ім'ям"
   },
+  "popularCategories": {
+    "viewAll": "Переглянути всі категорії",
+    "offerCount_one": "{{count}} пропозиція",
+    "offerCount_few": "{{count}} пропозиції",
+    "offerCount_many": "{{count}} пропозицій",
+    "offerCount_other": "{{count}} пропозиції",
+    "names": {
+      "languages": "Мови",
+      "mathematics": "Математика",
+      "computerScience": "Комп’ютерні науки",
+      "music": "Музика",
+      "design": "Дизайн",
+      "history": "Історія",
+      "biology": "Біологія",
+      "painting": "Живопис",
+      "finances": "Фінанси"
+    }
+  },
   "otherOffers": {
     "title": "Інші пропозиції"
   }

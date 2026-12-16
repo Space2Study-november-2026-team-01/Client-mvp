@@ -47,6 +47,22 @@
   "notFound": {
     "description": "We couldn’t find what you were searching for."
   },
+  "popularCategories": {
+    "viewAll": "View all categories",
+    "offerCount_one": "{{count}} offer",
+    "offerCount_other": "{{count}} offers",
+    "names": {
+      "languages": "Languages",
+      "mathematics": "Mathematics",
+      "computerScience": "Computer science",
+      "music": "Music",
+      "design": "Design",
+      "history": "History",
+      "biology": "Biology",
+      "painting": "Painting",
+      "finances": "Finances"
+    }
+  },
   "otherOffers": {
     "title": "Other offers"
   }
