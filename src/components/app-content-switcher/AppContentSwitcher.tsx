@@ -10,6 +10,8 @@ import { SwitchContent, SwitchOptions } from '~/types'
 
 interface SwitcherProps {
   active: boolean
+  ariaLabel?: string
+  checkedSide?: 'left' | 'right'
   onChange: () => void
   switchOptions: SwitchOptions
   typographyVariant: TypographyProps['variant']
@@ -18,6 +20,8 @@ interface SwitcherProps {
 
 const AppContentSwitcher: FC<SwitcherProps> = ({
   active,
+  ariaLabel,
+  checkedSide = 'left',
   onChange,
   switchOptions,
   typographyVariant,
@@ -27,6 +31,7 @@ const AppContentSwitcher: FC<SwitcherProps> = ({
     options && (
       <Tooltip arrow title={options.tooltip}>
         <Typography
+          data-active={active}
           sx={active ? defaultStyles.colorActive : {}}
           variant={typographyVariant}
         >
@@ -35,16 +40,19 @@ const AppContentSwitcher: FC<SwitcherProps> = ({
       </Tooltip>
     )
 
+  const leftSelected = checkedSide === 'left' ? active : !active
+
   return (
     <Stack sx={{ ...defaultStyles.stack, ...styles } as SxProps}>
-      {renderBlock(switchOptions.left, active)}
+      {renderBlock(switchOptions.left, leftSelected)}
       <Switch
         checked={active}
         data-testid='switch'
+        inputProps={{ 'aria-label': ariaLabel }}
         onChange={onChange}
         sx={defaultStyles.switch}
       />
-      {renderBlock(switchOptions.right, !active)}
+      {renderBlock(switchOptions.right, !leftSelected)}
     </Stack>
   )
 }

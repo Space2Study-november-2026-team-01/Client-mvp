@@ -15,6 +15,15 @@
   "searchToolbar": {
     "label": "Search by tutor name"
   },
+  "viewSwitcher": {
+    "label": "Offer layout",
+    "list": "List view",
+    "grid": "Grid view"
+  },
+  "squareCard": {
+    "bookmark": "Bookmark offer",
+    "messagingUnavailable": "Messaging is unavailable"
+  },
   "topMenu": {
     "tutorsOffers": "Tutors’ offers",
     "studentsRequests": "Students’ requests"
