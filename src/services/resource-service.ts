@@ -67,12 +67,18 @@ export const ResourceService = {
   ): Promise<AxiosResponse<ItemsWithCount<Attachment>>> => {
     return axiosClient.get(URLs.resources.attachments.get, { params })
   },
-  getLesson: (id?: string): Promise<AxiosResponse<LessonData>> =>
+  getLessons: (
+    params?: GetResourcesParams
+  ): Promise<AxiosResponse<ItemsWithCount<Lesson>>> =>
+    axiosClient.get(URLs.resources.lessons.get, { params }),
+  getLesson: (id?: string): Promise<AxiosResponse<LessonData | Lesson>> =>
     axiosClient.get(createUrlPath(URLs.resources.lessons.get, id)),
   addLesson: (data: LessonData): Promise<AxiosResponse<Lesson>> =>
     axiosClient.post(URLs.resources.lessons.post, data),
   editLesson: (data: LessonData, id?: string): Promise<AxiosResponse<Lesson>> =>
     axiosClient.patch(createUrlPath(URLs.resources.lessons.patch, id), data),
+  deleteLesson: (id?: string): Promise<AxiosResponse> =>
+    axiosClient.delete(createUrlPath(URLs.resources.lessons.delete, id)),
   getQuiz: (id?: string): Promise<AxiosResponse<Quiz>> =>
     axiosClient.get(createUrlPath(URLs.resources.quizzes.get, id)),
   addQuiz: (data?: CreateQuizParams): Promise<AxiosResponse<Quiz>> =>

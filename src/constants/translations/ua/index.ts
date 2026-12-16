@@ -21,6 +21,7 @@ import offerDetailsPage from './offer-details-page.json'
 import cooperationsPage from './cooperations-page.json'
 import myResourcesPage from './my-resources-page.json'
 import questionPage from './question-page.json'
+import lesson from './lesson.json'
 import footer from './footer.json'
 import step from './step.json'
 import userTable from './user-table.json'
@@ -55,6 +56,7 @@ const ua = {
     cooperationsPage,
     myResourcesPage,
     questionPage,
+    lesson,
     footer,
     step,
     userTable,
