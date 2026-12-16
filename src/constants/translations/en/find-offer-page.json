@@ -1,11 +1,11 @@
 {
   "offerRequestBlock": {
     "title": {
-      "tutor": "Student for private lessons",
-      "student": "Tutor for private lessons"
+      "tutor": "Students for private lessons",
+      "student": "Tutors for private lessons"
     },
-    "description": "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-    "button": "Create request"
+    "description": "Share what you want to learn or teach in a private lesson.",
+    "catalogError": "Could not load the categories or subjects."
   },
   "titleWithDescription": {
     "title": "Explore Offers",

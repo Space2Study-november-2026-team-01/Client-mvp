@@ -1,4 +1,7 @@
 export const URLs = {
+  offers: {
+    post: '/offers'
+  },
   example: {
     get: '/example'
   },
