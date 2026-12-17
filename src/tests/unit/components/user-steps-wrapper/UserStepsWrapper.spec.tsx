@@ -38,4 +38,12 @@ describe('UserStepsWrapper', () => {
 
     expect(screen.getByText('Subjects tab')).toBeInTheDocument()
   })
+
+  it('should render the shared subjects step for a student Interests step', async () => {
+    renderWithProviders(<UserStepsWrapper userRole='student' />)
+
+    await userEvent.click(screen.getByText('step.stepLabels.interests'))
+
+    expect(screen.getByText('Subjects tab')).toBeInTheDocument()
+  })
 })

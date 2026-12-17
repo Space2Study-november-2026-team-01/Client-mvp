@@ -31,8 +31,9 @@ export const styles = {
     }
   },
   paperProps: {
-    maxWidth: '410px',
-    mr: '15px',
+    width: { xs: 'min(343px, calc(100vw - 32px))', sm: 'auto' },
+    maxWidth: { xs: 'min(343px, calc(100vw - 32px))', sm: '410px' },
+    mr: { xs: 0, sm: '15px' },
     boxShadow: commonHoverShadow
   }
 }
