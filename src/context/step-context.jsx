@@ -9,6 +9,7 @@ const StepProvider = ({ children, initialValues, stepLabels }) => {
   })
   const [subject, setSubject] = useState([])
   const [subjectCategory, setSubjectCategory] = useState(null)
+  const [subjectOptions, setSubjectOptions] = useState([])
   const [language, setLanguage] = useState(null)
   const [photo, setPhoto] = useState([])
   const [validationAttempt, setValidationAttempt] = useState(0)
@@ -55,6 +56,8 @@ const StepProvider = ({ children, initialValues, stepLabels }) => {
         handleStepData,
         subjectCategory,
         setSubjectCategory,
+        subjectOptions,
+        setSubjectOptions,
         validationAttempt,
         requestValidation,
         generalInfoActive,

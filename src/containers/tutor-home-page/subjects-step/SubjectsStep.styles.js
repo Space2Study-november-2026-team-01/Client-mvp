@@ -19,7 +19,7 @@ export const styles = {
     gridTemplateColumns: { xs: 'minmax(0, 100%)', sm: 'none' },
     gridAutoRows: { xs: 'max-content', sm: 'auto' },
     gridTemplateAreas: {
-      xs: '"description" "image" "fields" "subject" "buttons"',
+      xs: '"description" "image" "fields" "subject" "addSubject" "chips" "buttons"',
       sm: 'none'
     },
     gap: { xs: '16px', sm: '32px', md: '48px', lg: '122px' },

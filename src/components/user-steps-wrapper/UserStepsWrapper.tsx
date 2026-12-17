@@ -29,6 +29,8 @@ const UserStepsWrapper: FC<UserStepsWrapperProps> = ({ userRole }) => {
     dispatch(markFirstLoginComplete())
   }, [dispatch])
 
+  const stepLabels = userRole === student ? studentStepLabels : tutorStepLabels
+
   const childrenArr = [
     <GeneralInfoStep
       isUserFetched={isUserFetched}
@@ -39,8 +41,6 @@ const UserStepsWrapper: FC<UserStepsWrapperProps> = ({ userRole }) => {
     <LanguageStep key='3' />,
     <AddPhotoStep key='4' />
   ]
-
-  const stepLabels = userRole === student ? studentStepLabels : tutorStepLabels
 
   return (
     <StepProvider initialValues={initialValues} stepLabels={stepLabels}>

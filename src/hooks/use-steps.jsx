@@ -15,6 +15,9 @@ import { snackbarVariants } from '~/constants'
 
 const useSteps = ({ steps }) => {
   const [activeStep, setActiveStep] = useState(0)
+  const subjectStepLabel = steps.includes('interests')
+    ? 'interests'
+    : 'subjects'
   const { closeModal } = useModalContext()
   const { stepData, handleStepData, requestValidation, generalInfoActive } =
     useStepContext()
@@ -109,7 +112,7 @@ const useSteps = ({ steps }) => {
         city: city ?? ''
       },
       professionalSummary: professionalSummary,
-      mainSubjects: stepData.subjects,
+      mainSubjects: stepData[subjectStepLabel] ?? [],
       nativeLanguage: stepData.language ?? ''
     }
 

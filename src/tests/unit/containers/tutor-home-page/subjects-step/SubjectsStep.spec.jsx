@@ -1,48 +1,43 @@
-import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import SubjectsStep from '~/containers/tutor-home-page/subjects-step/SubjectsStep'
 import { StepProvider, useStepContext } from '~/context/step-context'
-import { URLs } from '~/constants/request'
-import { mockAxiosClient, renderWithProviders } from '~tests/test-utils'
+import { mockSubjectCategories } from '~/mocks/subjectSelection'
+import { renderWithProviders } from '~tests/test-utils'
 
 const categoryIds = {
-  mathematics: 'math-category-id',
-  science: 'science-category-id'
+  science: mockSubjectCategories.find((category) => category.name === 'Science')
+    ._id,
+  mathematics: mockSubjectCategories.find(
+    (category) => category.name === 'Mathematics'
+  )._id
 }
 
-const categories = [
-  { _id: categoryIds.mathematics, name: 'Mathematics' },
-  { _id: categoryIds.science, name: 'Science' }
-]
-
-const subjects = {
-  [categoryIds.mathematics]: [
-    { _id: 'algebra-id', name: 'Algebra' },
-    { _id: 'geometry-id', name: 'Geometry' }
-  ],
-  [categoryIds.science]: [{ _id: 'physics-id', name: 'Physics' }]
+const subjectIds = {
+  botany: 'mock-subject-botany',
+  biochemistry: 'mock-subject-biochemistry',
+  genetics: 'mock-subject-genetics'
 }
 
-const subjectUrl = (categoryId) =>
-  `${URLs.categories.get}/${categoryId}${URLs.subjects.getNames}`
+const addSubjectButtonText = 'becomeTutor.categories.btnText'
 
-const StepDataProbe = () => {
+const StepDataProbe = ({ stepLabel }) => {
   const { stepData, subjectCategory } = useStepContext()
 
   return (
     <>
       <output data-testid='selected-category'>{subjectCategory ?? ''}</output>
       <output data-testid='selected-subjects'>
-        {JSON.stringify(stepData.subjects)}
+        {JSON.stringify(stepData[stepLabel])}
       </output>
     </>
   )
 }
 
-const StepNavigationHarness = () => {
+const StepNavigationHarness = ({ stepLabel }) => {
   const [isOnSubjectsStep, setIsOnSubjectsStep] = useState(true)
 
   return (
@@ -56,32 +51,24 @@ const StepNavigationHarness = () => {
           Return to SubjectsStep
         </button>
       )}
-      {isOnSubjectsStep && <SubjectsStep stepLabel='subjects' />}
-      <StepDataProbe />
+      {isOnSubjectsStep && <SubjectsStep stepLabel={stepLabel} />}
     </>
   )
 }
 
-const renderSubjectsStep = () =>
+const renderSubjectsStep = ({
+  stepLabel = 'subjects',
+  children = <SubjectsStep stepLabel={stepLabel} />
+} = {}) =>
   renderWithProviders(
     <StepProvider
       initialValues={{}}
-      stepLabels={['generalInfo', 'subjects', 'language', 'photo']}
+      stepLabels={['generalInfo', stepLabel, 'language', 'photo']}
     >
       <>
-        <SubjectsStep stepLabel='subjects' />
-        <StepDataProbe />
+        {children}
+        <StepDataProbe stepLabel={stepLabel} />
       </>
-    </StepProvider>
-  )
-
-const renderSubjectsStepWithNavigation = () =>
-  renderWithProviders(
-    <StepProvider
-      initialValues={{}}
-      stepLabels={['generalInfo', 'subjects', 'language', 'photo']}
-    >
-      <StepNavigationHarness />
     </StepProvider>
   )
 
@@ -96,135 +83,181 @@ const getAutocompleteClearButton = (input) => {
   return within(autocomplete).getByTitle('Clear')
 }
 
+const chooseCategory = async (name = 'Science') => {
+  const categoryInput = screen.getAllByRole('combobox')[0]
+  await selectOption(categoryInput, name)
+  return screen.getAllByRole('combobox')[1]
+}
+
+const changeCategory = async (name) => {
+  const categoryInput = screen.getAllByRole('combobox')[0]
+  await userEvent.click(categoryInput)
+  fireEvent.change(categoryInput, { target: { value: name } })
+  fireEvent.click(await screen.findByRole('option', { name }))
+  return screen.getAllByRole('combobox')[1]
+}
+
+const addSubject = async (input, name) => {
+  await selectOption(input, name)
+  await userEvent.click(
+    screen.getByRole('button', { name: addSubjectButtonText })
+  )
+}
+
 describe('SubjectsStep', () => {
-  beforeEach(() => {
-    mockAxiosClient.reset()
-    mockAxiosClient.onGet(URLs.categories.getNames).reply(200, categories)
-    mockAxiosClient
-      .onGet(subjectUrl(categoryIds.mathematics))
-      .reply(200, subjects[categoryIds.mathematics])
-    mockAxiosClient
-      .onGet(subjectUrl(categoryIds.science))
-      .reply(200, subjects[categoryIds.science])
-  })
-
   afterEach(() => {
-    mockAxiosClient.reset()
+    vi.restoreAllMocks()
   })
 
-  it('fetches categories and the selected category subjects on focus', async () => {
+  it('adds subjects only after clicking Add one more subject', async () => {
     renderSubjectsStep()
-    const [categoryInput, initialSubjectInput] = screen.getAllByRole('combobox')
-
-    expect(initialSubjectInput).toBeDisabled()
-    expect(mockAxiosClient.history.get).toHaveLength(0)
-
-    await selectOption(categoryInput, 'Mathematics')
-
-    expect(mockAxiosClient.history.get[0].url).toBe(URLs.categories.getNames)
-
-    const subjectInput = screen.getAllByRole('combobox')[1]
-    expect(subjectInput).toBeEnabled()
-
-    await selectOption(subjectInput, 'Algebra')
-
-    expect(mockAxiosClient.history.get[1].url).toBe(
-      subjectUrl(categoryIds.mathematics)
-    )
-    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
-      '["algebra-id"]'
-    )
-  })
-
-  it('clears the selected subject with its clear icon', async () => {
-    renderSubjectsStep()
-    const categoryInput = screen.getAllByRole('combobox')[0]
-
-    await selectOption(categoryInput, 'Mathematics')
-
-    const subjectInput = screen.getAllByRole('combobox')[1]
-    await selectOption(subjectInput, 'Algebra')
-
-    fireEvent.click(getAutocompleteClearButton(subjectInput))
-
-    expect(subjectInput).toHaveValue('')
-    expect(screen.getByTestId('selected-subjects')).toHaveTextContent('[]')
-  })
-
-  it('clears the subject and old options when the category changes', async () => {
-    renderSubjectsStep()
-    const categoryInput = screen.getAllByRole('combobox')[0]
-
-    await selectOption(categoryInput, 'Mathematics')
-
-    let subjectInput = screen.getAllByRole('combobox')[1]
-    await selectOption(subjectInput, 'Algebra')
-
-    await userEvent.click(categoryInput)
-    fireEvent.change(categoryInput, { target: { value: 'Science' } })
-    fireEvent.click(await screen.findByRole('option', { name: 'Science' }))
-
-    expect(screen.getByTestId('selected-subjects')).toHaveTextContent('[]')
-
-    subjectInput = screen.getAllByRole('combobox')[1]
-    await userEvent.click(subjectInput)
-    const physicsOption = await screen.findByRole('option', { name: 'Physics' })
-
-    expect(
-      screen.queryByRole('option', { name: 'Algebra' })
-    ).not.toBeInTheDocument()
-    expect(
-      mockAxiosClient.history.get[mockAxiosClient.history.get.length - 1].url
-    ).toBe(subjectUrl(categoryIds.science))
-    fireEvent.click(physicsOption)
-  })
-
-  it('clears the selected subject when the category is cleared', async () => {
-    renderSubjectsStep()
-    const [categoryInput] = screen.getAllByRole('combobox')
-
-    await selectOption(categoryInput, 'Mathematics')
-
-    const subjectInput = screen.getAllByRole('combobox')[1]
-    await selectOption(subjectInput, 'Algebra')
-
-    fireEvent.click(getAutocompleteClearButton(categoryInput))
-
-    expect(categoryInput).toHaveValue('')
-    expect(screen.getAllByRole('combobox')[1]).toBeDisabled()
-    expect(screen.getByTestId('selected-subjects')).toHaveTextContent('[]')
-  })
-
-  it('preserves the selected category and subject across unmount and remount', async () => {
-    renderSubjectsStepWithNavigation()
-    const categoryInput = screen.getAllByRole('combobox')[0]
-
-    await selectOption(categoryInput, 'Mathematics')
-
-    const subjectInput = screen.getAllByRole('combobox')[1]
-    await selectOption(subjectInput, 'Algebra')
-
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Leave SubjectsStep' })
-    )
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
-
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Return to SubjectsStep' })
-    )
-
-    await waitFor(() => {
-      const [restoredCategoryInput, restoredSubjectInput] =
-        screen.getAllByRole('combobox')
-
-      expect(restoredCategoryInput).toHaveValue('Mathematics')
-      expect(restoredSubjectInput).toHaveValue('Algebra')
+    const subjectInput = await chooseCategory()
+    const addButton = screen.getByRole('button', {
+      name: addSubjectButtonText
     })
+
+    expect(addButton).toBeDisabled()
+
+    await selectOption(subjectInput, 'Botany')
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent('[]')
+
+    await userEvent.click(addButton)
+
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}"]`
+    )
+    expect(screen.getByText('Botany')).toBeInTheDocument()
+    expect(subjectInput).toHaveValue('')
+  })
+
+  it('keeps multiple selected subjects in the student Interests step', async () => {
+    renderSubjectsStep({ stepLabel: 'interests' })
+    const subjectInput = await chooseCategory()
+
+    await addSubject(subjectInput, 'Botany')
+    await addSubject(subjectInput, 'Biochemistry')
+
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}","${subjectIds.biochemistry}"]`
+    )
+    expect(screen.getByText('Botany')).toBeInTheDocument()
+    expect(screen.getByText('Biochemistry')).toBeInTheDocument()
+  })
+
+  it('loads the available subjects for the selected category', async () => {
+    renderSubjectsStep()
+    const subjectInput = await chooseCategory('Mathematics')
+
+    await userEvent.click(subjectInput)
+
+    expect(await screen.findByRole('option', { name: 'Algebra' })).toBeVisible()
+    expect(screen.getByRole('option', { name: 'Geometry' })).toBeVisible()
+    expect(screen.getByRole('option', { name: 'Calculus' })).toBeVisible()
+    expect(screen.getByRole('option', { name: 'Statistics' })).toBeVisible()
+  })
+
+  it('preserves student interest chips when selecting from another category', async () => {
+    renderSubjectsStep({ stepLabel: 'interests' })
+    let subjectInput = await chooseCategory()
+    await addSubject(subjectInput, 'Botany')
+
+    subjectInput = await changeCategory('Mathematics')
+
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}"]`
+    )
+    expect(screen.getByText('Botany')).toBeInTheDocument()
+
+    await addSubject(subjectInput, 'Mathematics')
+
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}","mock-subject-mathematics"]`
+    )
+    expect(screen.getByText('Botany')).toBeInTheDocument()
+    expect(screen.getByText('Mathematics')).toBeInTheDocument()
+  })
+
+  it('shows two chips and opens all selected chips from the counter', async () => {
+    renderSubjectsStep()
+    const subjectInput = await chooseCategory()
+
+    await addSubject(subjectInput, 'Botany')
+    await addSubject(subjectInput, 'Biochemistry')
+    await addSubject(subjectInput, 'Genetics')
+
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}","${subjectIds.biochemistry}","${subjectIds.genetics}"]`
+    )
+    expect(screen.getByText('Botany')).toBeInTheDocument()
+    expect(screen.getByText('Biochemistry')).toBeInTheDocument()
+    expect(screen.getByTestId('amount-of-chips')).toHaveTextContent('+1')
+
+    await userEvent.click(screen.getByTestId('amount-of-chips'))
+
+    const chipsPopover = await screen.findByTestId('app-popover')
+    expect(within(chipsPopover).getByText('Genetics')).toBeInTheDocument()
+
+    const deleteButtons = within(chipsPopover).getAllByTestId('close-btn')
+    await userEvent.click(deleteButtons[2])
+
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}","${subjectIds.biochemistry}"]`
+    )
+    expect(screen.queryByTestId('amount-of-chips')).not.toBeInTheDocument()
+  })
+
+  it('preserves selected subjects when the category changes or is cleared', async () => {
+    renderSubjectsStep()
+    let subjectInput = await chooseCategory()
+    await addSubject(subjectInput, 'Botany')
+
+    const categoryInput = screen.getAllByRole('combobox')[0]
+    subjectInput = await changeCategory('Mathematics')
+
     expect(screen.getByTestId('selected-category')).toHaveTextContent(
       categoryIds.mathematics
     )
     expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
-      '["algebra-id"]'
+      `["${subjectIds.botany}"]`
+    )
+    expect(screen.getByText('Botany')).toBeInTheDocument()
+
+    await selectOption(subjectInput, 'Mathematics')
+    await userEvent.click(
+      screen.getByRole('button', { name: addSubjectButtonText })
+    )
+    fireEvent.click(getAutocompleteClearButton(categoryInput))
+
+    expect(screen.getByTestId('selected-category')).toHaveTextContent('')
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}","mock-subject-mathematics"]`
+    )
+    expect(screen.getByText('Botany')).toBeInTheDocument()
+    expect(screen.getByText('Mathematics')).toBeInTheDocument()
+    expect(screen.getAllByRole('combobox')[1]).toBeDisabled()
+  })
+
+  it('preserves selected subjects across step unmount and remount', async () => {
+    renderSubjectsStep({
+      stepLabel: 'interests',
+      children: <StepNavigationHarness stepLabel='interests' />
+    })
+    let subjectInput = await chooseCategory()
+    await addSubject(subjectInput, 'Botany')
+    subjectInput = await changeCategory('Mathematics')
+    await addSubject(subjectInput, 'Mathematics')
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Leave SubjectsStep' })
+    )
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Return to SubjectsStep' })
+    )
+
+    expect(await screen.findByText('Botany')).toBeInTheDocument()
+    expect(screen.getByText('Mathematics')).toBeInTheDocument()
+    expect(screen.getByTestId('selected-subjects')).toHaveTextContent(
+      `["${subjectIds.botany}","mock-subject-mathematics"]`
     )
   })
 })
