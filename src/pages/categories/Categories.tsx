@@ -13,6 +13,8 @@ import NotFoundResults from '~/components/not-found-results/NotFoundResults'
 import PageWrapper from '~/components/page-wrapper/PageWrapper'
 import SearchAutocomplete from '~/components/search-autocomplete/SearchAutocomplete'
 import TitleWithDescription from '~/components/title-with-description/TitleWithDescription'
+import CreateSubjectModal from '~/containers/find-offer/create-new-subject/CreateNewSubject'
+import { useModalContext } from '~/context/modal-context'
 import { ButtonVariantEnum, SizeEnum } from '~/types'
 import {
   categoriesPageSize,
@@ -27,6 +29,7 @@ const Categories = () => {
   const [isResultsOpen, setIsResultsOpen] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
   const { t } = useTranslation()
+  const { openModal } = useModalContext()
   const matchingCategories = mockCategoryCards.filter((category) =>
     category.name.toLowerCase().includes(submittedSearch.toLowerCase())
   )
@@ -47,6 +50,9 @@ const Categories = () => {
       setIsExpanded(false)
     }
   }
+
+  const handleOpenRequestForm = () =>
+    openModal({ component: <CreateSubjectModal /> })
 
   const visibleCategories = isExpanded
     ? matchingCategories
@@ -142,6 +148,7 @@ const Categories = () => {
           <NotFoundResults
             buttonText={t('categoriesPage.requestNewCategory')}
             description={t('categoriesPage.noResultsDescription')}
+            onClick={handleOpenRequestForm}
           />
         )}
       </Box>

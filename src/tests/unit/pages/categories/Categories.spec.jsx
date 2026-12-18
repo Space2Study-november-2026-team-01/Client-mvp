@@ -59,6 +59,11 @@ describe('Categories search', () => {
       name: 'categoriesPage.requestNewCategory'
     })
     expect(requestButton).toBeInTheDocument()
+
+    await user.click(requestButton)
+    expect(
+      await screen.findByText('categoriesPage.newSubject.title')
+    ).toBeInTheDocument()
   })
 
   it('fills the input without searching when a suggestion is selected', async () => {
