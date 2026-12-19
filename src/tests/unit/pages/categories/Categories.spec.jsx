@@ -45,13 +45,18 @@ describe('Categories search', () => {
     expect(screen.queryByText('Languages')).not.toBeInTheDocument()
   })
 
-  it('shows the shared no-results block when no categories match', async () => {
+  it('hides the request hint when search returns no categories', async () => {
     const user = userEvent.setup()
     const input = screen.getByRole('combobox')
+
+    expect(screen.getByText('categoriesPage.searchHint')).toBeInTheDocument()
 
     await user.type(input, 'unknown category')
     await user.click(screen.getByRole('button', { name: 'common.search' }))
 
+    expect(
+      screen.queryByText('categoriesPage.searchHint')
+    ).not.toBeInTheDocument()
     expect(
       screen.getByText('categoriesPage.noResultsDescription')
     ).toBeInTheDocument()
