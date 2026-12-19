@@ -22,6 +22,7 @@ import {
 } from '~/pages/categories/Categories.constants'
 import { authRoutes } from '~/router/constants/authRoutes'
 import { styles } from '~/pages/categories/Categories.styles'
+import { styles as requestFormStyles } from '~/containers/find-offer/create-new-subject/CreateNewSubject.styles'
 
 const Categories = () => {
   const [search, setSearch] = useState('')
@@ -52,7 +53,10 @@ const Categories = () => {
   }
 
   const handleOpenRequestForm = () =>
-    openModal({ component: <CreateSubjectModal /> })
+    openModal({
+      component: <CreateSubjectModal />,
+      paperProps: { sx: requestFormStyles.dialogPaper }
+    })
 
   const visibleCategories = isExpanded
     ? matchingCategories

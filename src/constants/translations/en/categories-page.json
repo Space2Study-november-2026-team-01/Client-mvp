@@ -15,6 +15,13 @@
     "description": "If you can’t find a specific category or subject that you need, you can submit a request to our team to review your request and take necessary actions.",
     "subject": "Create a new subject",
     "category": "Add subject to existing category or create a new one.",
+    "categoryOptions": {
+      "mathematics": "Mathematics",
+      "music": "Music",
+      "cooking": "Cooking",
+      "it": "IT"
+    },
+    "subjectAlreadyExists": "This subject already exists.",
     "info": "Provide a brief explanation of why you believe this subject or category should be added.",
     "labels": { "subject": "New subject" }
   }
