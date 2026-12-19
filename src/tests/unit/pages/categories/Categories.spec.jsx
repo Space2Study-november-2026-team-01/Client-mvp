@@ -45,6 +45,21 @@ describe('Categories search', () => {
     expect(screen.queryByText('Languages')).not.toBeInTheDocument()
   })
 
+  it('hides the request hint when search returns no categories', async () => {
+    const user = userEvent.setup()
+    const input = screen.getByRole('combobox')
+
+    await user.type(input, 'unknown category')
+    await user.click(screen.getByRole('button', { name: 'common.search' }))
+
+    expect(
+      screen.queryByText('categoriesPage.searchHint')
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByText('categoriesPage.noSearchResults')
+    ).toBeInTheDocument()
+  })
+
   it('fills the input without searching when a suggestion is selected', async () => {
     const user = userEvent.setup()
     const input = screen.getByRole('combobox')

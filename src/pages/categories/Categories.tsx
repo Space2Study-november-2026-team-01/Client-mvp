@@ -84,15 +84,19 @@ const Categories = () => {
             }}
           />
         </AppToolbar>
-        <Typography sx={styles.searchHint}>
-          <Trans
-            components={{
-              category: <Box component='span' sx={styles.searchHintEmphasis} />,
-              subject: <Box component='span' sx={styles.searchHintEmphasis} />
-            }}
-            i18nKey='categoriesPage.searchHint'
-          />
-        </Typography>
+        {matchingCategories.length > 0 && (
+          <Typography sx={styles.searchHint}>
+            <Trans
+              components={{
+                category: (
+                  <Box component='span' sx={styles.searchHintEmphasis} />
+                ),
+                subject: <Box component='span' sx={styles.searchHintEmphasis} />
+              }}
+              i18nKey='categoriesPage.searchHint'
+            />
+          </Typography>
+        )}
         {matchingCategories.length ? (
           <>
             <Box sx={styles.categoriesGrid}>
