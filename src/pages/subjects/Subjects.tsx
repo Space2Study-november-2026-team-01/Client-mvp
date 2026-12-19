@@ -38,6 +38,7 @@ import {
 import { itemsLoadLimit } from '~/constants'
 import { authRoutes } from '~/router/constants/authRoutes'
 import { styles } from '~/pages/subjects/Subjects.styles'
+import { styles as requestFormStyles } from '~/containers/find-offer/create-new-subject/CreateNewSubject.styles'
 
 const Subjects = () => {
   const [match, setMatch] = useState<string>('')
@@ -143,7 +144,11 @@ const Subjects = () => {
     />
   )
 
-  const handleOpenModal = () => openModal({ component: <CreateSubjectModal /> })
+  const handleOpenModal = () =>
+    openModal({
+      component: <CreateSubjectModal />,
+      paperProps: { sx: requestFormStyles.dialogPaper }
+    })
 
   return (
     <PageWrapper>

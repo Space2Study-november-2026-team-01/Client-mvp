@@ -38,6 +38,8 @@ interface SearchAutocompleteProps extends Omit<
   search: string
   setSearch: Dispatch<SetStateAction<string>>
   onSearchChange?: () => void
+  onSearchSubmit?: (value: string) => void
+  onSearchInputChange?: (value: string) => void
   textFieldProps: TextFieldProps
   renderInput?: (params: AutocompleteRenderInputParams) => ReactNode
 }
@@ -46,6 +48,8 @@ const SearchAutocomplete = ({
   search,
   setSearch,
   onSearchChange,
+  onSearchSubmit,
+  onSearchInputChange,
   textFieldProps,
   ...props
 }: SearchAutocompleteProps) => {
@@ -63,6 +67,7 @@ const SearchAutocomplete = ({
   }
 
   const onInputChange = (_: ChangeEvent<HTMLInputElement>, value: string) => {
+    onSearchInputChange?.(value)
     setSearchInput(value)
   }
 
@@ -74,10 +79,12 @@ const SearchAutocomplete = ({
   const onSearch = () => {
     if (onSearchChange && searchInput !== search) onSearchChange()
     setSearch(searchInput)
+    onSearchSubmit?.(searchInput)
   }
 
   const onClear = () => {
     if (onSearchChange && search) onSearchChange()
+    onSearchInputChange?.('')
     setSearchInput('')
     setSearch('')
   }
