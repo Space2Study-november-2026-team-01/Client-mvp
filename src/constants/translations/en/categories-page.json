@@ -3,7 +3,10 @@
   "description": "Explore categories you're passionate about.",
   "showAllOffers": "Show all offers",
   "searchLabel": "What would you like to learn?",
+  "searchHint": "Can't find what you're looking for? Request a new <category>category</category> or <subject>subject!</subject>",
   "viewMore": "View more",
+  "viewLess": "View less",
+  "noSearchResults": "No categories found",
   "offers": "offers",
   "newSubject": {
     "successMessage": "Request send successfully",
