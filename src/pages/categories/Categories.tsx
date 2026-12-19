@@ -23,6 +23,7 @@ import { styles } from '~/pages/categories/Categories.styles'
 const Categories = () => {
   const [search, setSearch] = useState('')
   const [submittedSearch, setSubmittedSearch] = useState('')
+  const [hasSubmittedSearch, setHasSubmittedSearch] = useState(false)
   const [isResultsOpen, setIsResultsOpen] = useState(false)
   const [isExpanded, setIsExpanded] = useState(false)
   const { t } = useTranslation()
@@ -33,6 +34,7 @@ const Categories = () => {
   const handleSearchSubmit = (value: string) => {
     const query = value.trim()
     setSubmittedSearch(query)
+    setHasSubmittedSearch(Boolean(query))
     setIsResultsOpen(false)
     setIsExpanded(false)
   }
@@ -43,9 +45,13 @@ const Categories = () => {
 
     if (query !== submittedSearch) {
       setSubmittedSearch('')
+      setHasSubmittedSearch(false)
       setIsExpanded(false)
     }
   }
+
+  const shouldShowSearchHint =
+    !hasSubmittedSearch || matchingCategories.length > 0
 
   const visibleCategories = isExpanded
     ? matchingCategories
@@ -84,7 +90,7 @@ const Categories = () => {
             }}
           />
         </AppToolbar>
-        {matchingCategories.length > 0 && (
+        {shouldShowSearchHint && (
           <Typography sx={styles.searchHint}>
             <Trans
               components={{

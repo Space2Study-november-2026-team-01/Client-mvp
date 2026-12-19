@@ -49,6 +49,8 @@ describe('Categories search', () => {
     const user = userEvent.setup()
     const input = screen.getByRole('combobox')
 
+    expect(screen.getByText('categoriesPage.searchHint')).toBeInTheDocument()
+
     await user.type(input, 'unknown category')
     await user.click(screen.getByRole('button', { name: 'common.search' }))
 
