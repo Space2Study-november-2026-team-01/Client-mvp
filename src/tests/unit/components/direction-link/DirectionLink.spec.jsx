@@ -30,4 +30,13 @@ describe('DirectionLink', () => {
   it('renders the link with the provided href', () => {
     expect(screen.getByRole('link')).toHaveAttribute('href', '/')
   })
+
+  it('renders as text without a destination when linkTo is omitted', () => {
+    renderWithProviders(<DirectionLink title='Show all offers' />)
+
+    expect(screen.getByText('Show all offers')).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'Show all offers' })
+    ).not.toBeInTheDocument()
+  })
 })
