@@ -8,7 +8,7 @@ import useBreakpoints from '~/hooks/use-breakpoints'
 import { TypographyVariantEnum } from '~/types'
 
 interface DirectionLinkProps {
-  linkTo: string
+  linkTo?: string
   before?: React.ReactElement
   after?: React.ReactElement
   title: string
@@ -21,18 +21,33 @@ const DirectionLink: FC<DirectionLinkProps> = ({
   after
 }) => {
   const { isMobile } = useBreakpoints()
+  const variant = isMobile
+    ? TypographyVariantEnum.Caption
+    : TypographyVariantEnum.Button
+  const content = (
+    <>
+      {before}
+      {title}
+      {after}
+    </>
+  )
+
+  if (!linkTo) {
+    return (
+      <Typography component='span' sx={styles.showAllOffers} variant={variant}>
+        {content}
+      </Typography>
+    )
+  }
+
   return (
     <Typography
       component={HashLink}
       sx={styles.showAllOffers}
       to={linkTo}
-      variant={
-        isMobile ? TypographyVariantEnum.Caption : TypographyVariantEnum.Button
-      }
+      variant={variant}
     >
-      {before}
-      {title}
-      {after}
+      {content}
     </Typography>
   )
 }
