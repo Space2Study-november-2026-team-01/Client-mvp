@@ -1,0 +1,15 @@
+{
+  "labels": {
+    "title": "Без назви",
+    "description": "Опис...",
+    "category": "Оберіть категорію",
+    "attachments": "Вкладення"
+  },
+  "errorMessages": {
+    "title": "Введіть назву уроку",
+    "description": "Введіть опис уроку"
+  },
+  "mockNotSaved": "Тестове надсилання завершено. Урок не збережено.",
+  "successAddedLesson": "Урок успішно додано",
+  "successEditedLesson": "Урок успішно відредаговано"
+}

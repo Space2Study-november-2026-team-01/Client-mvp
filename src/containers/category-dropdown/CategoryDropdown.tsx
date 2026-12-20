@@ -24,6 +24,7 @@ import { styles } from '~/containers/category-dropdown/CategoryDropdown.styles'
 
 interface CategoryDropdownInterface {
   category: string | null
+  label?: string
   onCategoryChange: (
     _: SyntheticEvent,
     value: CategoryNameInterface | null
@@ -32,6 +33,7 @@ interface CategoryDropdownInterface {
 
 const CategoryDropdown = ({
   category,
+  label,
   onCategoryChange
 }: CategoryDropdownInterface) => {
   const { t } = useTranslation()
@@ -135,7 +137,7 @@ const CategoryDropdown = ({
         }
         service={getCategories}
         textFieldProps={{
-          label: t('myResourcesPage.categories.categoryDropdown')
+          label: label ?? t('myResourcesPage.categories.categoryDropdown')
         }}
         value={category}
         valueField='_id'

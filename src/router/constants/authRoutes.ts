@@ -8,6 +8,7 @@ export const authRoutes = {
   userProfile: { route: 'user/:id', path: '/user' },
   myResources: {
     root: { route: 'my-resources', path: '/my-resources' },
+    newLesson: { route: 'new-lesson', path: '/new-lesson' },
     newQuestion: {
       route: 'my-resources/new-question',
       path: '/my-resources/new-question'

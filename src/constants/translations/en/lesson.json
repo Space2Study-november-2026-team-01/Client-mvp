@@ -1,0 +1,15 @@
+{
+  "labels": {
+    "title": "Untitled",
+    "description": "Description...",
+    "category": "Choose the category",
+    "attachments": "Attachments"
+  },
+  "errorMessages": {
+    "title": "Please enter a lesson title",
+    "description": "Please enter a lesson description"
+  },
+  "mockNotSaved": "Mock submission completed. No lesson was saved.",
+  "successAddedLesson": "Lesson was successfully added",
+  "successEditedLesson": "Lesson was successfully edited"
+}
