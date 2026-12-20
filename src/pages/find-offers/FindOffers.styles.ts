@@ -9,10 +9,10 @@ const dropdownInput = {
     borderRadius: '4px',
     padding: '12px 10px',
     '& fieldset': {
-      borderColor: '#B0BEC5' // blueGrey/200
+      borderColor: '#B0BEC5'
     },
     '&:hover fieldset': {
-      borderColor: '#607D8B' // blueGrey/500
+      borderColor: '#607D8B'
     }
   },
   '& .MuiOutlinedInput-input': {
@@ -94,6 +94,76 @@ export const styles = {
     px: { xs: 0, sm: '45px' },
     py: { xs: 0, sm: '30px' },
     mb: { xs: '20px', sm: '32px' }
+  },
+  sortContainer: {
+    display: { xs: 'none', sm: 'flex' },
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    height: '48px'
+  },
+  sortSelect: {
+    display: { xs: 'none', sm: 'flex' },
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: '8px',
+    flex: 'none',
+    width: 'fit-content',
+    '& > div, & .MuiFormControl-root': {
+      display: 'flex',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: '8px',
+      flex: 'none',
+      width: 'auto',
+      m: 0
+    },
+    '& .MuiTypography-root, & .MuiInputLabel-root, & .MuiFormLabel-root': {
+      position: 'static',
+      transform: 'none',
+      margin: 0,
+      fontFamily: 'Rubik, sans-serif',
+      fontWeight: 400,
+      fontSize: '16px',
+      lineHeight: '24px',
+      letterSpacing: '0.5px',
+      color: '#607D8B',
+      whiteSpace: 'nowrap'
+    },
+    '& .MuiOutlinedInput-root': {
+      height: '48px',
+      backgroundColor: '#FFFFFF',
+      borderRadius: '4px',
+      '& fieldset': {
+        borderColor: '#B0BEC5'
+      },
+      '&:hover fieldset': {
+        borderColor: '#607D8B'
+      },
+      '&.Mui-focused fieldset': {
+        borderColor: '#607D8B'
+      },
+      '& legend': {
+        display: 'none'
+      }
+    },
+    '& .MuiSelect-select': {
+      display: 'flex',
+      alignItems: 'center',
+      padding: '12px 36px 12px 12px !important',
+      minHeight: 'unset !important',
+      fontFamily: 'Rubik, sans-serif',
+      fontWeight: 400,
+      fontSize: '16px',
+      lineHeight: '24px',
+      letterSpacing: '0.5px',
+      color: '#263238'
+    },
+    '& .MuiSelect-icon': {
+      right: '10px',
+      width: '24px',
+      height: '24px',
+      color: '#607D8B'
+    }
   },
   dropdownsGroup: {
     display: 'flex',

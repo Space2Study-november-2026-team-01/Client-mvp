@@ -18,6 +18,7 @@
     "category": "Category",
     "subject": "Subject"
   },
+  "sortBy": "Sort by:",
   "topMenu": {
     "tutorsOffers": "Tutors’ offers",
     "studentsRequests": "Students’ requests"
@@ -43,6 +44,7 @@
   "sortTitles": {
     "newest": "Newest",
     "rating": "Rating",
+    "topRated": "Top rated",
     "priceAsc": "Price low-high",
     "priceDesc": "Price high-low",
     "name": "Name"

@@ -8,6 +8,7 @@ import { AxiosHeaders, AxiosResponse } from 'axios'
 
 import PageWrapper from '~/components/page-wrapper/PageWrapper'
 import AppToolbar from '~/components/app-toolbar/AppToolbar'
+import AppSelect from '~/components/app-select/AppSelect'
 import AsyncAutocomplete from '~/components/async-autocomlete/AsyncAutocomplete'
 import SearchAutocomplete from '~/components/search-autocomplete/SearchAutocomplete'
 import TitleWithDescription from '~/components/title-with-description/TitleWithDescription'
@@ -49,6 +50,13 @@ const mockTutorNames = [
   'Michael Brown'
 ]
 
+const sortOptions = [
+  { value: 'newest', title: 'findOffers.sortTitles.newest' },
+  { value: 'rating', title: 'findOffers.sortTitles.topRated' },
+  { value: 'priceAsc', title: 'findOffers.sortTitles.priceAsc' },
+  { value: 'priceDesc', title: 'findOffers.sortTitles.priceDesc' }
+]
+
 const mockAxiosResponse = <T,>(data: T): AxiosResponse<T> => ({
   data,
   status: 200,
@@ -70,6 +78,7 @@ const FindOffers = () => {
     searchParams.get('subjectId') ?? ''
   )
   const [search, setSearch] = useState(searchParams.get('search') ?? '')
+  const [sortBy, setSortBy] = useState('newest')
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams)
@@ -176,6 +185,16 @@ const FindOffers = () => {
           />
         </Box>
       </AppToolbar>
+
+      <Box sx={styles.sortContainer}>
+        <AppSelect
+          fields={sortOptions}
+          selectTitle='findOffers.sortBy'
+          setValue={setSortBy}
+          sx={styles.sortSelect}
+          value={sortBy}
+        />
+      </Box>
     </PageWrapper>
   )
 }
