@@ -12,9 +12,13 @@
     "description": "Discover offers in your area of interest"
   },
   "backToAllSubjects": "Back to all subjects",
+  "backToAllCategories": "Back to all categories",
   "searchToolbar": {
-    "label": "Search by tutor name"
+    "label": "Search by tutor name",
+    "category": "Category",
+    "subject": "Subject"
   },
+  "sortBy": "Sort by:",
   "topMenu": {
     "tutorsOffers": "Tutors’ offers",
     "studentsRequests": "Students’ requests"
@@ -40,6 +44,7 @@
   "sortTitles": {
     "newest": "Newest",
     "rating": "Rating",
+    "topRated": "Top rated",
     "priceAsc": "Price low-high",
     "priceDesc": "Price high-low",
     "name": "Name"
