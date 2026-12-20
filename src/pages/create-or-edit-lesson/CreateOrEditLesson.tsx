@@ -57,6 +57,10 @@ const CreateOrEditLesson = () => {
   const { openModal } = useModalContext()
   const navigate = useNavigate()
   const { id } = useParams()
+  const mockCreation =
+    !id &&
+    import.meta.env.DEV &&
+    import.meta.env.VITE_MOCK_LESSON_CREATION === 'true'
 
   const handleResponseError = (error: ErrorResponse) => {
     setAlert({
@@ -77,6 +81,15 @@ const CreateOrEditLesson = () => {
         : t('lesson.successAddedLesson')
     })
     navigate(authRoutes.myResources.root.path)
+  }
+
+  const handleMockCreation = (): Promise<void> => {
+    setAlert({
+      severity: snackbarVariants.warning,
+      message: 'lesson.mockNotSaved'
+    })
+    navigate(authRoutes.myResources.root.path)
+    return Promise.resolve()
   }
 
   const handleAddAttachments = (attachments: Attachment[]) => {
@@ -151,7 +164,11 @@ const CreateOrEditLesson = () => {
   } = useForm<LessonData>({
     initialValues,
     validations,
-    onSubmit: id ? fetchEditedLesson : fetchAddLesson,
+    onSubmit: id
+      ? fetchEditedLesson
+      : mockCreation
+        ? handleMockCreation
+        : fetchAddLesson,
     submitWithData: true
   })
 
@@ -212,7 +229,11 @@ const CreateOrEditLesson = () => {
           InputProps={styles.titleInput(!!data.title.length)}
           errorMsg={t(errors.title)}
           fullWidth
-          inputProps={styles.input}
+          inputProps={{
+            ...styles.input,
+            'aria-label': t('lesson.labels.title'),
+            'aria-required': true
+          }}
           label={data.title ? '' : t('lesson.labels.title')}
           multiline
           onChange={handleInputChange('title')}
@@ -224,7 +245,10 @@ const CreateOrEditLesson = () => {
           InputProps={styles.descriptionInput(!!data.description.length)}
           errorMsg={t(errors.description)}
           fullWidth
-          inputProps={styles.input}
+          inputProps={{
+            ...styles.input,
+            'aria-label': t('lesson.labels.description')
+          }}
           label={data.description ? '' : t('lesson.labels.description')}
           multiline
           onChange={handleInputChange('description')}
@@ -233,6 +257,7 @@ const CreateOrEditLesson = () => {
         />
         <CategoryDropdown
           category={data.category}
+          label={t('lesson.labels.category')}
           onCategoryChange={onCategoryChange}
         />
         <Divider sx={styles.divider} />
@@ -244,17 +269,22 @@ const CreateOrEditLesson = () => {
         </AppButton>
         <FileEditor onEdit={handleEdit} value={data.content} />
         {attachmentsList}
+        <Divider sx={styles.divider} />
         <Box sx={styles.buttons}>
-          <AppButton size={SizeEnum.ExtraLarge} type={ButtonTypeEnum.Submit}>
-            {t('common.save')}
-          </AppButton>
           <AppButton
             component={Link}
-            size={SizeEnum.ExtraLarge}
+            size={SizeEnum.Large}
             to={myResourcesPath}
             variant={ButtonVariantEnum.Tonal}
           >
             {t('common.cancel')}
+          </AppButton>
+          <AppButton
+            disabled={!data.title.trim() || !data.description.trim()}
+            size={SizeEnum.Large}
+            type={ButtonTypeEnum.Submit}
+          >
+            {t('common.save')}
           </AppButton>
         </Box>
       </Box>

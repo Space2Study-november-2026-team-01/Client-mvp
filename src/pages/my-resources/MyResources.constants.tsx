@@ -6,8 +6,10 @@ import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined'
 import CategoryIcon from '@mui/icons-material/Category'
 import { ButtonProps } from '@mui/material/Button'
 
+import NewLessonButton from '~/containers/my-resources/new-lesson-button/NewLessonButton'
 import QuestionsContainer from '~/containers/my-resources/questions-container/QuestionsContainer'
 import CategoriesContainer from '~/containers/my-resources/categories-container/CategoriesContainer'
+import { styles } from '~/pages/my-resources/MyResources.styles'
 
 export interface MyResoursesTabsData {
   [key: string]: {
@@ -20,7 +22,7 @@ export interface MyResoursesTabsData {
 export const tabsData: MyResoursesTabsData = {
   lessons: {
     title: 'myResourcesPage.tabs.lessons',
-    content: <h4>Lessons</h4>,
+    content: <NewLessonButton sx={styles.newLessonButton} />,
     icon: <ArticleOutlinedIcon />
   },
   quizzes: {
