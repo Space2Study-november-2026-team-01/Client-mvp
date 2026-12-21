@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly VITE_MOCK_LESSON_CREATION?: string
   readonly VITE_MOCK_LESSON_EDITING?: string
   readonly VITE_MOCK_LESSON_DELETION?: string
+  readonly VITE_MOCK_LESSON_VIEW?: string
 }
 
 interface ImportMeta {

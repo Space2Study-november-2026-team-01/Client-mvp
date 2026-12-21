@@ -1,28 +1,35 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import MuiLink from '@mui/material/Link'
 
 import MyResourcesTable from '~/containers/my-resources/my-resources-table/MyResourcesTable'
+import { mockLessons } from '~/containers/my-resources/mock-lessons/mockLessonData'
 import useSort from '~/hooks/table/use-sort'
+import { authRoutes } from '~/router/constants/authRoutes'
 import { ResourcesTabsEnum, SortEnum, TableColumn } from '~/types'
+import { createUrlPath } from '~/utils/helper-functions'
 
 interface MockLesson {
   _id: string
   title: string
 }
 
-const initialLessons: MockLesson[] = [
-  { _id: 'mock-lesson-1', title: 'Introduction to algebra' },
-  { _id: 'mock-lesson-2', title: 'Introduction to geometry' }
-]
-
 const columns: TableColumn<MockLesson>[] = [
   {
     label: 'myResourcesPage.lessons.title',
-    calculatedCellValue: (lesson) => lesson.title
+    calculatedCellValue: (lesson) => (
+      <MuiLink
+        component={Link}
+        to={createUrlPath(authRoutes.myResources.viewLesson.path, lesson._id)}
+      >
+        {lesson.title}
+      </MuiLink>
+    )
   }
 ]
 
 const MockLessons = () => {
-  const [lessons, setLessons] = useState(initialLessons)
+  const [lessons, setLessons] = useState(mockLessons)
   const sort = useSort({
     initialSort: { order: SortEnum.Asc, orderBy: 'title' }
   })

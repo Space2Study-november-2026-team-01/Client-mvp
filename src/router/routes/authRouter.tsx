@@ -10,6 +10,7 @@ import {
   userProfile,
   newLesson,
   editLesson,
+  viewLesson,
   newQuestion,
   editQuestion,
   findOffers
@@ -27,6 +28,7 @@ const MyResources = lazy(() => import('~/pages/my-resources/MyResources'))
 const CreateOrEditLesson = lazy(
   () => import('~/pages/create-or-edit-lesson/CreateOrEditLesson')
 )
+const ViewLesson = lazy(() => import('~/pages/view-lesson/ViewLesson'))
 const CreateOrEditQuestion = lazy(
   () => import('~/pages/create-or-edit-question/CreateOrEditQuestion')
 )
@@ -75,6 +77,11 @@ export const authRouter = (
       element={<CreateOrEditLesson />}
       handle={{ crumb: [myResources, editLesson] }}
       path={authRoutes.myResources.editLesson.route}
+    />
+    <Route
+      element={<ViewLesson />}
+      handle={{ crumb: [myResources, viewLesson] }}
+      path={authRoutes.myResources.viewLesson.route}
     />
     <Route
       element={<CreateOrEditQuestion />}

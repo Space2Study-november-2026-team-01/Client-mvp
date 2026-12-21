@@ -28,11 +28,10 @@ import { snackbarVariants } from '~/constants'
 import {
   initialValues,
   defaultResponse,
-  mockLesson,
-  mockLessonId,
   myResourcesPath,
   validations
 } from '~/pages/create-or-edit-lesson/CreateOrEditLesson.constants'
+import { findMockLesson } from '~/containers/my-resources/mock-lessons/mockLessonData'
 import {
   columns,
   removeColumnRules
@@ -200,7 +199,8 @@ const CreateOrEditLesson = () => {
     }
 
     const config = { headers: new AxiosHeaders() }
-    if (lessonId !== mockLessonId) {
+    const mockLesson = findMockLesson(lessonId)
+    if (!mockLesson) {
       const response: AxiosResponse<ErrorResponse> = {
         data: {
           code: 'DOCUMENT_NOT_FOUND',

@@ -51,6 +51,10 @@ export const editLesson = {
   name: t('breadCrumbs.editLesson')
 }
 
+export const viewLesson = {
+  name: t('breadCrumbs.viewLesson')
+}
+
 export const newQuestion = {
   name: t('breadCrumbs.newQuestion'),
   path: authRoutes.myResources.newQuestion.route
