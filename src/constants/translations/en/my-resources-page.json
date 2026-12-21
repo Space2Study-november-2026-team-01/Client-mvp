@@ -6,6 +6,12 @@
     "attachments": "Attachments",
     "categories": "Categories"
   },
+  "lessons": {
+    "title": "Title",
+    "emptyItems": "You have no lessons yet",
+    "confirmDeletionTitle": "Do you confirm lesson deletion?",
+    "successDeletion": "Lesson was deleted successfully"
+  },
   "questions": {
     "addBtn": "New question",
     "add": "Add Questions",

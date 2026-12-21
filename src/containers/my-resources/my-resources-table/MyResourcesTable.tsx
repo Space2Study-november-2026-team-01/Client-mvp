@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { AxiosResponse } from 'axios'
+import { isAxiosError } from 'axios'
 import { PaginationProps } from '@mui/material'
 
 import { useSnackBarContext } from '~/context/snackbar-context'
-import useAxios from '~/hooks/use-axios'
 import useConfirm from '~/hooks/use-confirm'
 import AppPagination from '~/components/app-pagination/AppPagination'
 import EnhancedTable, {
@@ -28,10 +27,11 @@ interface MyResourcesTableInterface<T> extends Omit<
   itemsPerPage: number
   data: ResourcesTableData<T>
   actions: {
-    onEdit: (id: string) => void
+    // null displays a disabled Edit action.
+    onEdit?: ((id: string) => void) | null
     onDuplicate?: (id: string) => void
   }
-  services: { deleteService: (id?: string) => Promise<AxiosResponse> }
+  services: { deleteService: (id?: string) => Promise<unknown> }
   pagination: PaginationProps
 }
 
@@ -52,32 +52,33 @@ const MyResourcesTable = <T extends TableItem>({
   const { response, getData } = data
   const { onEdit, onDuplicate } = actions
 
-  const onDeleteError = (error: ErrorResponse) => {
-    setAlert({
-      severity: snackbarVariants.error,
-      message: error ? `errors.${error.code}` : ''
-    })
-  }
+  const handleDelete = async (id: string, isConfirmed: boolean) => {
+    if (!isConfirmed) return
 
-  const onDeleteResponse = () => {
+    try {
+      await services.deleteService(id)
+    } catch (error: unknown) {
+      const code = isAxiosError<ErrorResponse>(error)
+        ? error.response?.data?.code
+        : undefined
+      setAlert({
+        severity: snackbarVariants.error,
+        message: `errors.${code || 'UNKNOWN_ERROR'}`
+      })
+      return
+    }
+
     setAlert({
       severity: snackbarVariants.success,
       message: `myResourcesPage.${resource}.successDeletion`
     })
-  }
-
-  const { error, fetchData: deleteItem } = useAxios({
-    service: services.deleteService,
-    fetchOnMount: false,
-    defaultResponse: null,
-    onResponseError: onDeleteError,
-    onResponse: onDeleteResponse
-  })
-
-  const handleDelete = async (id: string, isConfirmed: boolean) => {
-    if (isConfirmed) {
-      await deleteItem(id)
-      if (!error) await getData()
+    try {
+      await getData()
+    } catch {
+      setAlert({
+        severity: snackbarVariants.error,
+        message: 'errors.UNKNOWN_ERROR'
+      })
     }
   }
 
@@ -90,12 +91,12 @@ const MyResourcesTable = <T extends TableItem>({
   }
 
   const rowActions: TableRowAction[] = [
-    {
+    onEdit !== undefined && {
       label:
         resource === ResourcesTabsEnum.Categories
           ? t('common.rename')
           : t('common.edit'),
-      func: onEdit
+      func: onEdit ?? undefined
     },
     {
       label: t('common.delete'),
