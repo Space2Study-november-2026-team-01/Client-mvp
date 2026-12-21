@@ -81,6 +81,7 @@ Copy-Item .env.example .env
 | `VITE_APP_IMG_USER_URL`     | User photo host                           |
 | `VITE_APP_TINY_MCE_API_KEY` | TinyMCE API key                           |
 | `VITE_MOCK_LESSON_CREATION` | Simulate lesson submission in development |
+| `VITE_MOCK_LESSON_EDITING`  | Simulate lesson editing in development    |
 
 ### How to run locally
 
@@ -95,6 +96,11 @@ To test the new lesson form without its backend, set
 server. This only simulates submission: lessons are not saved and will not
 appear in a table. Set it to `false` or remove it to use the real API. The mock
 is disabled in production builds; other API requests are unaffected.
+
+To test editing without the lessons API, set `VITE_MOCK_LESSON_EDITING=true`
+in `.env.local`, restart the development server and open
+`/my-resources/edit-lesson/test-lesson`. The mock handles only this ID; it does
+not persist changes. Set the flag to `false` or remove it to use the real API.
 
 ### Docker
 

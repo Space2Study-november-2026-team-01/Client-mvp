@@ -9,6 +9,7 @@ import {
   myResources,
   userProfile,
   newLesson,
+  editLesson,
   newQuestion,
   editQuestion,
   findOffers
@@ -69,6 +70,11 @@ export const authRouter = (
       element={<CreateOrEditLesson />}
       handle={{ crumb: [myResources, newLesson] }}
       path={authRoutes.myResources.newLesson.route}
+    />
+    <Route
+      element={<CreateOrEditLesson />}
+      handle={{ crumb: [myResources, editLesson] }}
+      path={authRoutes.myResources.editLesson.route}
     />
     <Route
       element={<CreateOrEditQuestion />}

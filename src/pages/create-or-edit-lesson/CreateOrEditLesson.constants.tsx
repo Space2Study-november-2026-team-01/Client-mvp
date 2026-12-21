@@ -16,6 +16,16 @@ export const initialValues: LessonData = {
   category: null
 }
 
+export const mockLessonId = 'test-lesson'
+
+export const mockLesson: LessonData = {
+  title: 'Introduction to algebra',
+  description: 'Learn the fundamentals of algebra.',
+  content: '',
+  attachments: [],
+  category: null
+}
+
 export const defaultResponse: Lesson = {
   attachments: [],
   author: '',

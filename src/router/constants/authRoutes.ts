@@ -9,6 +9,10 @@ export const authRoutes = {
   myResources: {
     root: { route: 'my-resources', path: '/my-resources' },
     newLesson: { route: 'new-lesson', path: '/new-lesson' },
+    editLesson: {
+      route: 'my-resources/edit-lesson/:id',
+      path: '/my-resources/edit-lesson'
+    },
     newQuestion: {
       route: 'my-resources/new-question',
       path: '/my-resources/new-question'

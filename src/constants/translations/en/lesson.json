@@ -10,6 +10,7 @@
     "description": "Please enter a lesson description"
   },
   "mockNotSaved": "Mock submission completed. No lesson was saved.",
+  "loadError": "Could not load the lesson. Please return to your resources and try again.",
   "successAddedLesson": "Lesson was successfully added",
   "successEditedLesson": "Lesson was successfully edited"
 }

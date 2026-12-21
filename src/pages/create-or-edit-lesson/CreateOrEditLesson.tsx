@@ -1,7 +1,8 @@
-import { SyntheticEvent, useEffect } from 'react'
+import { SyntheticEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { AxiosResponse } from 'axios'
+import { AxiosError, AxiosHeaders, AxiosResponse } from 'axios'
+import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Divider from '@mui/material/Divider'
 import AddIcon from '@mui/icons-material/Add'
@@ -27,6 +28,8 @@ import { snackbarVariants } from '~/constants'
 import {
   initialValues,
   defaultResponse,
+  mockLesson,
+  mockLessonId,
   myResourcesPath,
   validations
 } from '~/pages/create-or-edit-lesson/CreateOrEditLesson.constants'
@@ -57,10 +60,15 @@ const CreateOrEditLesson = () => {
   const { openModal } = useModalContext()
   const navigate = useNavigate()
   const { id } = useParams()
+  const [lessonLoadFailed, setLessonLoadFailed] = useState(false)
   const mockCreation =
     !id &&
     import.meta.env.DEV &&
     import.meta.env.VITE_MOCK_LESSON_CREATION === 'true'
+  const mockEditing =
+    !!id &&
+    import.meta.env.DEV &&
+    import.meta.env.VITE_MOCK_LESSON_EDITING === 'true'
 
   const handleResponseError = (error: ErrorResponse) => {
     setAlert({
@@ -83,7 +91,7 @@ const CreateOrEditLesson = () => {
     navigate(authRoutes.myResources.root.path)
   }
 
-  const handleMockCreation = (): Promise<void> => {
+  const handleMockSubmission = (): Promise<void> => {
     setAlert({
       severity: snackbarVariants.warning,
       message: 'lesson.mockNotSaved'
@@ -137,13 +145,22 @@ const CreateOrEditLesson = () => {
   })
 
   const editLesson = (): Promise<AxiosResponse<Lesson>> => {
-    return ResourceService.editLesson(data, id)
+    return ResourceService.editLesson(data, id).catch((error: unknown) => {
+      if (!(error instanceof AxiosError) || !error.response) {
+        setAlert({
+          severity: snackbarVariants.error,
+          message: 'errors.UNKNOWN_ERROR'
+        })
+      }
+      if (error instanceof Error) throw error
+      throw new Error('Failed to update lesson')
+    })
   }
 
-  const { fetchData: fetchEditedLesson } = useAxios<null, LessonData>({
+  const { fetchData: fetchEditedLesson } = useAxios<Lesson, LessonData>({
     service: editLesson,
     fetchOnMount: false,
-    defaultResponse: null,
+    defaultResponse,
     onResponse: handleResponse,
     onResponseError: handleResponseError
   })
@@ -164,16 +181,55 @@ const CreateOrEditLesson = () => {
   } = useForm<LessonData>({
     initialValues,
     validations,
-    onSubmit: id
-      ? fetchEditedLesson
-      : mockCreation
-        ? handleMockCreation
-        : fetchAddLesson,
+    onSubmit:
+      mockCreation || mockEditing
+        ? handleMockSubmission
+        : id
+          ? fetchEditedLesson
+          : fetchAddLesson,
     submitWithData: true
   })
 
-  const getLesson = (id?: string): Promise<AxiosResponse<LessonData>> => {
-    return ResourceService.getLesson(id)
+  const getLesson = (lessonId?: string): Promise<AxiosResponse<LessonData>> => {
+    if (!mockEditing) {
+      return ResourceService.getLesson(lessonId).catch((error: unknown) => {
+        setLessonLoadFailed(true)
+        if (error instanceof Error) throw error
+        throw new Error('Failed to load lesson')
+      })
+    }
+
+    const config = { headers: new AxiosHeaders() }
+    if (lessonId !== mockLessonId) {
+      const response: AxiosResponse<ErrorResponse> = {
+        data: {
+          code: 'DOCUMENT_NOT_FOUND',
+          message: 'Lesson not found',
+          status: 404
+        },
+        status: 404,
+        statusText: 'Not Found',
+        headers: {},
+        config
+      }
+      return Promise.reject(
+        new AxiosError(
+          'Lesson not found',
+          'ERR_BAD_REQUEST',
+          config,
+          undefined,
+          response
+        )
+      )
+    }
+
+    return Promise.resolve({
+      data: mockLesson,
+      status: 200,
+      statusText: 'OK',
+      headers: {},
+      config
+    })
   }
 
   const handleResponseLesson = (lesson: LessonData) => {
@@ -183,26 +239,38 @@ const CreateOrEditLesson = () => {
     }
   }
 
-  const { loading: getLessonLoading, fetchData: fetchDataLesson } = useAxios<
-    LessonData,
-    string
-  >({
+  const {
+    loading: getLessonLoading,
+    error: getLessonError,
+    fetchData: fetchDataLesson
+  } = useAxios<LessonData, string>({
     service: getLesson,
     fetchOnMount: false,
-    defaultResponse,
+    defaultResponse: initialValues,
     onResponse: handleResponseLesson,
     onResponseError: handleResponseError
   })
 
   useEffect(() => {
     if (id) {
+      setLessonLoadFailed(false)
       void fetchDataLesson(id)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id])
 
   if (getLessonLoading) {
     return <Loader pageLoad />
+  }
+
+  if (id && (getLessonError || lessonLoadFailed)) {
+    return (
+      <PageWrapper>
+        <Alert severity='error'>{t('lesson.loadError')}</Alert>
+        <AppButton component={Link} to={myResourcesPath}>
+          {t('common.cancel')}
+        </AppButton>
+      </PageWrapper>
+    )
   }
 
   const attachmentsList = data.attachments.map((attachment) => (
