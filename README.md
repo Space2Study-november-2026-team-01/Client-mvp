@@ -73,13 +73,16 @@ Copy-Item .env.example .env
 
 `.env` is gitignored. These variables are read by Vite from `import.meta.env`:
 
-| Variable                    | Purpose                  |
-| --------------------------- | ------------------------ |
-| `VITE_API_BASE_PATH`        | Backend API base URL     |
-| `VITE_GMAIL_CLIENT_ID`      | Google sign-in client id |
-| `VITE_APP_IMG_URL`          | Public image host        |
-| `VITE_APP_IMG_USER_URL`     | User photo host          |
-| `VITE_APP_TINY_MCE_API_KEY` | TinyMCE API key          |
+| Variable                    | Purpose                                   |
+| --------------------------- | ----------------------------------------- |
+| `VITE_API_BASE_PATH`        | Backend API base URL                      |
+| `VITE_GMAIL_CLIENT_ID`      | Google sign-in client id                  |
+| `VITE_APP_IMG_URL`          | Public image host                         |
+| `VITE_APP_IMG_USER_URL`     | User photo host                           |
+| `VITE_APP_TINY_MCE_API_KEY` | TinyMCE API key                           |
+| `VITE_MOCK_LESSON_CREATION` | Simulate lesson submission in development |
+| `VITE_MOCK_LESSON_EDITING`  | Simulate lesson editing in development    |
+| `VITE_MOCK_LESSON_DELETION` | Simulate lesson deletion in development   |
 
 ### How to run locally
 
@@ -88,6 +91,22 @@ Copy-Item .env.example .env
 3. Open http://localhost:3000.
 
 The dev server is Vite. With an empty `.env` the shell still opens; API calls, Google sign-in, images, and the editor stay inactive until those values are set.
+
+To test the new lesson form without its backend, set
+`VITE_MOCK_LESSON_CREATION=true` in `.env.local` and restart the development
+server. This only simulates submission: lessons are not saved and will not
+appear in a table. Set it to `false` or remove it to use the real API. The mock
+is disabled in production builds; other API requests are unaffected.
+
+To test editing without the lessons API, set `VITE_MOCK_LESSON_EDITING=true`
+in `.env.local`, restart the development server and open
+`/my-resources/edit-lesson/test-lesson`. The mock handles only this ID; it does
+not persist changes. Set the flag to `false` or remove it to use the real API.
+
+To test deletion without the lessons API, set `VITE_MOCK_LESSON_DELETION=true`
+in `.env.local` and restart the development server. The Lessons tab will show
+temporary test lessons. Deleting one only changes the displayed list; the list
+resets when the page is reloaded or left. The mock is disabled in production.
 
 ### Docker
 

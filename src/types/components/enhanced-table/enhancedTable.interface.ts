@@ -15,7 +15,7 @@ export interface TableColumn<I> {
 
 export interface TableRowAction {
   label: string
-  func: TableActionFunc
+  func?: TableActionFunc
 }
 
 export interface TableItem {

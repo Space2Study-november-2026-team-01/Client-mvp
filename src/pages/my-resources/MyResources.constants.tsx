@@ -6,8 +6,11 @@ import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined'
 import CategoryIcon from '@mui/icons-material/Category'
 import { ButtonProps } from '@mui/material/Button'
 
+import NewLessonButton from '~/containers/my-resources/new-lesson-button/NewLessonButton'
+import MockLessons from '~/containers/my-resources/mock-lessons/MockLessons'
 import QuestionsContainer from '~/containers/my-resources/questions-container/QuestionsContainer'
 import CategoriesContainer from '~/containers/my-resources/categories-container/CategoriesContainer'
+import { styles } from '~/pages/my-resources/MyResources.styles'
 
 export interface MyResoursesTabsData {
   [key: string]: {
@@ -17,10 +20,19 @@ export interface MyResoursesTabsData {
     tabProps?: Omit<ButtonProps, 'onClick'>
   }
 }
+
+const LessonsTab = () => (
+  <>
+    <NewLessonButton sx={styles.newLessonButton} />
+    {import.meta.env.DEV &&
+      import.meta.env.VITE_MOCK_LESSON_DELETION === 'true' && <MockLessons />}
+  </>
+)
+
 export const tabsData: MyResoursesTabsData = {
   lessons: {
     title: 'myResourcesPage.tabs.lessons',
-    content: <h4>Lessons</h4>,
+    content: <LessonsTab />,
     icon: <ArticleOutlinedIcon />
   },
   quizzes: {

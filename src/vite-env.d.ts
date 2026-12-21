@@ -6,6 +6,9 @@ interface ImportMetaEnv {
   readonly VITE_APP_IMG_URL: string
   readonly VITE_APP_IMG_USER_URL: string
   readonly VITE_APP_TINY_MCE_API_KEY: string
+  readonly VITE_MOCK_LESSON_CREATION?: string
+  readonly VITE_MOCK_LESSON_EDITING?: string
+  readonly VITE_MOCK_LESSON_DELETION?: string
 }
 
 interface ImportMeta {

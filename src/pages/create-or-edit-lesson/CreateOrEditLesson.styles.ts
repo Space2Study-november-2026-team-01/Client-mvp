@@ -43,10 +43,9 @@ export const styles = {
     sx: { typography: TypographyVariantEnum.H4, top: -23 }
   },
   buttons: {
-    alignSelf: { xs: 'center', sm: 'end' },
+    alignSelf: 'flex-end',
     display: 'flex',
-    gap: { xs: '24px', sm: '30px' },
-    justifyContent: 'space-between'
+    gap: '24px'
   },
   attachmentList: {
     container: {
