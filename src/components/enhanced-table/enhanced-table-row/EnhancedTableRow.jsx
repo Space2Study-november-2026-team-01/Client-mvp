@@ -43,7 +43,11 @@ const EnhancedTableRow = ({
   })
 
   const menuItems = rowActions?.map(({ label, func }) => (
-    <MenuItem key={label} onClick={() => onAction(func)}>
+    <MenuItem
+      aria-disabled={!func || undefined}
+      key={label}
+      onClick={func ? () => onAction(func) : undefined}
+    >
       {label}
     </MenuItem>
   ))

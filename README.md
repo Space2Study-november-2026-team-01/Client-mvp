@@ -82,6 +82,7 @@ Copy-Item .env.example .env
 | `VITE_APP_TINY_MCE_API_KEY` | TinyMCE API key                           |
 | `VITE_MOCK_LESSON_CREATION` | Simulate lesson submission in development |
 | `VITE_MOCK_LESSON_EDITING`  | Simulate lesson editing in development    |
+| `VITE_MOCK_LESSON_DELETION` | Simulate lesson deletion in development   |
 
 ### How to run locally
 
@@ -101,6 +102,11 @@ To test editing without the lessons API, set `VITE_MOCK_LESSON_EDITING=true`
 in `.env.local`, restart the development server and open
 `/my-resources/edit-lesson/test-lesson`. The mock handles only this ID; it does
 not persist changes. Set the flag to `false` or remove it to use the real API.
+
+To test deletion without the lessons API, set `VITE_MOCK_LESSON_DELETION=true`
+in `.env.local` and restart the development server. The Lessons tab will show
+temporary test lessons. Deleting one only changes the displayed list; the list
+resets when the page is reloaded or left. The mock is disabled in production.
 
 ### Docker
 
