@@ -1,4 +1,6 @@
-export const accordionItems = [
+import { AccordionItem } from '~/types'
+
+export const accordionItems: AccordionItem[] = [
   {
     title: 'studentHomePage.faq.findTutor',
     description: 'studentHomePage.faq.findTutorDescription'
