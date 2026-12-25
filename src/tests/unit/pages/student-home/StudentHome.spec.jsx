@@ -11,6 +11,34 @@ const secondLoginState = {
 }
 
 describe('StudentsHome component', () => {
+  it('renders the how it works steps and links to all offers', () => {
+    renderWithProviders(<StudentHome />, {
+      preloadedState: secondLoginState
+    })
+
+    expect(
+      screen.getByText('studentHomePage.howItWorks.selectATutor.title')
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('studentHomePage.howItWorks.sendRequest.title')
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('studentHomePage.howItWorks.startLearning.title')
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('studentHomePage.howItWorks.writeFeedback.title')
+    ).toBeInTheDocument()
+    const offerLinks = screen.getAllByRole('link', {
+      name: 'studentHomePage.findTutorBlock.button'
+    })
+    expect(
+      offerLinks.some(
+        (link) =>
+          link.getAttribute('href') === '/categories/subjects/find-offers'
+      )
+    ).toBe(true)
+  })
+
   it('should not render modal when logging in for the second time', () => {
     renderWithProviders(<StudentHome />, {
       preloadedState: secondLoginState
