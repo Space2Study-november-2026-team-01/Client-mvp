@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 
 import QuestionsContainer from '~/containers/my-resources/questions-container/QuestionsContainer'
 
@@ -76,6 +76,24 @@ describe('QuestionsContainer test', () => {
 
     expect(columnLabel).toBeInTheDocument()
     expect(questionTitle).toBeInTheDocument()
+  })
+
+  it('keeps question deletion available', async () => {
+    mockAxiosClient
+      .onDelete(
+        `${URLs.resources.questions.delete}/${responseItemsMock[0]._id}`
+      )
+      .reply(200)
+    const menuButton = (await screen.findAllByTestId('menu-icon'))[0]
+    fireEvent.click(menuButton)
+    fireEvent.click(await screen.findByText('common.delete'))
+    fireEvent.click(await screen.findByText('common.yes'))
+    await waitFor(() => {
+      expect(mockAxiosClient.history.delete).toHaveLength(1)
+    })
+    expect(
+      await screen.findByText('myResourcesPage.questions.successDeletion')
+    ).toBeInTheDocument()
   })
 
   it('should render each question description in its corresponding row', async () => {

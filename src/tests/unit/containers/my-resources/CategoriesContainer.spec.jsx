@@ -75,15 +75,21 @@ describe('CategoriesContainer test', () => {
     expect(addCategoryPopover).toBeInTheDocument()
   })
 
-  it('should display category menu', () => {
-    const categoryMenuBtn = screen.getAllByTestId('menu-icon')[0]
-
-    waitFor(() => {
-      fireEvent.click(categoryMenuBtn)
+  it('keeps category deletion available', async () => {
+    mockAxiosClient
+      .onDelete(
+        `${URLs.resources.resourcesCategories.delete}/${responseCategoriesItemsMock[0]._id}`
+      )
+      .reply(200)
+    const categoryMenuBtn = (await screen.findAllByTestId('menu-icon'))[0]
+    fireEvent.click(categoryMenuBtn)
+    fireEvent.click(await screen.findByText('common.delete'))
+    fireEvent.click(await screen.findByText('common.yes'))
+    await waitFor(() => {
+      expect(mockAxiosClient.history.delete).toHaveLength(1)
     })
-
-    const categoryMenu = screen.getByRole('menu')
-
-    expect(categoryMenu).toBeInTheDocument()
+    expect(
+      await screen.findByText('myResourcesPage.categories.successDeletion')
+    ).toBeInTheDocument()
   })
 })

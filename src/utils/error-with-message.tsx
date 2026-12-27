@@ -1,3 +1,14 @@
+import { isAxiosError } from 'axios'
+import { ErrorResponse } from '~/types'
+
+export const getServiceErrorKey = (error: unknown) => {
+  const code = isAxiosError<ErrorResponse>(error)
+    ? error.response?.data?.code
+    : undefined
+
+  return `errors.${code || 'UNKNOWN_ERROR'}`
+}
+
 export const getErrorMessage = (message: string) => {
   const errorsList = message
     .slice(message.indexOf(':') + 1)

@@ -19,6 +19,15 @@
     "successEditedQuestion": "Question was successfully edited",
     "successAddedQuestion": "Question was successfully added"
   },
+  "quizzes": {
+    "mockEditUnavailable": "Editing is unavailable for demo quizzes.",
+    "attachmentName": "Attachment name",
+    "title": "Title",
+    "searchPlaceholder": "Search a quiz",
+    "action": "Action",
+    "updated": "Last updates",
+    "emptyItems": "You have no quizzes yet"
+  },
   "categories": {
     "category": "Category",
     "noCategory": "No category",

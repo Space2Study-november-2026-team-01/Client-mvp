@@ -29,6 +29,7 @@ export interface EnhancedTableProps<I, F> extends Omit<TableProps, 'style'> {
   columns: TableColumn<I>[]
   isSelection?: boolean
   rowActions?: TableRowAction[]
+  actionHeaderLabel?: string
   select?: TableSelect<I>
   filter?: TableFilter<F>
   sort: TableSort
@@ -47,6 +48,7 @@ const EnhancedTable = <I extends TableItem, F = undefined>({
   columns,
   isSelection,
   rowActions,
+  actionHeaderLabel,
   onRowClick,
   select,
   filter,
@@ -82,6 +84,7 @@ const EnhancedTable = <I extends TableItem, F = undefined>({
     >
       <Table {...props}>
         <EnhancedTableHead
+          actionHeaderLabel={actionHeaderLabel}
           columns={columns}
           data={data}
           isSelection={isSelection}

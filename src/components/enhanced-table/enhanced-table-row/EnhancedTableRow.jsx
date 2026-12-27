@@ -42,8 +42,13 @@ const EnhancedTableRow = ({
     return <TableCell key={label}>{propValue}</TableCell>
   })
 
-  const menuItems = rowActions?.map(({ label, func }) => (
-    <MenuItem key={label} onClick={() => onAction(func)}>
+  const menuItems = rowActions?.map(({ label, func, disabled }) => (
+    <MenuItem
+      disabled={disabled}
+      key={label}
+      onClick={disabled ? undefined : () => onAction(func)}
+      sx={disabled ? styles.disabledMenuItem : undefined}
+    >
       {label}
     </MenuItem>
   ))

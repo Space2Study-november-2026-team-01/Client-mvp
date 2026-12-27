@@ -14,6 +14,7 @@ const EnhancedTableHead = ({
   isSelection,
   rowsPerPage,
   rowActions,
+  actionHeaderLabel,
   select = {},
   sort
 }) => {
@@ -41,7 +42,9 @@ const EnhancedTableHead = ({
       <TableRow>
         {isSelection && checkboxCell}
         {headerCells}
-        {rowActions && <TableCell>{t('table.actions')}</TableCell>}
+        {rowActions && (
+          <TableCell>{t(actionHeaderLabel ?? 'table.actions')}</TableCell>
+        )}
       </TableRow>
     </TableHead>
   )

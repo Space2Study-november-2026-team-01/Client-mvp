@@ -3,7 +3,6 @@ import { AxiosResponse } from 'axios'
 import { PaginationProps } from '@mui/material'
 
 import { useSnackBarContext } from '~/context/snackbar-context'
-import useAxios from '~/hooks/use-axios'
 import useConfirm from '~/hooks/use-confirm'
 import AppPagination from '~/components/app-pagination/AppPagination'
 import EnhancedTable, {
@@ -12,12 +11,12 @@ import EnhancedTable, {
 
 import { snackbarVariants } from '~/constants'
 import {
-  ErrorResponse,
   TableItem,
   ResourcesTableData,
   TableRowAction,
   ResourcesTabsEnum
 } from '~/types'
+import { getServiceErrorKey } from '~/utils/error-with-message'
 // import { roundedBorderTable } from '~/containers/my-cooperations/cooperations-container/CooperationContainer.styles'
 
 interface MyResourcesTableInterface<T> extends Omit<
@@ -31,7 +30,7 @@ interface MyResourcesTableInterface<T> extends Omit<
     onEdit: (id: string) => void
     onDuplicate?: (id: string) => void
   }
-  services: { deleteService: (id?: string) => Promise<AxiosResponse> }
+  services?: { deleteService: (id?: string) => Promise<AxiosResponse> }
   pagination: PaginationProps
 }
 
@@ -51,40 +50,40 @@ const MyResourcesTable = <T extends TableItem>({
   const { page, onChange } = pagination
   const { response, getData } = data
   const { onEdit, onDuplicate } = actions
+  const deleteService = services?.deleteService
 
-  const onDeleteError = (error: ErrorResponse) => {
-    setAlert({
-      severity: snackbarVariants.error,
-      message: error ? `errors.${error.code}` : ''
-    })
-  }
+  const handleDelete = async (
+    id: string,
+    isConfirmed: boolean,
+    deleteService: (id?: string) => Promise<AxiosResponse>
+  ) => {
+    if (!isConfirmed) return
 
-  const onDeleteResponse = () => {
+    try {
+      await deleteService(id)
+    } catch (error) {
+      setAlert({
+        severity: snackbarVariants.error,
+        message: getServiceErrorKey(error)
+      })
+      return
+    }
+
     setAlert({
       severity: snackbarVariants.success,
       message: `myResourcesPage.${resource}.successDeletion`
     })
+    await getData()
   }
 
-  const { error, fetchData: deleteItem } = useAxios({
-    service: services.deleteService,
-    fetchOnMount: false,
-    defaultResponse: null,
-    onResponseError: onDeleteError,
-    onResponse: onDeleteResponse
-  })
-
-  const handleDelete = async (id: string, isConfirmed: boolean) => {
-    if (isConfirmed) {
-      await deleteItem(id)
-      if (!error) await getData()
-    }
-  }
-
-  const onDelete = (id: string) => {
+  const onDelete = (
+    id: string,
+    deleteService: (id?: string) => Promise<AxiosResponse>
+  ) => {
     openDialog({
       message: 'myResourcesPage.confirmDeletionMessage',
-      sendConfirm: (isConfirmed: boolean) => void handleDelete(id, isConfirmed),
+      sendConfirm: (isConfirmed: boolean) =>
+        void handleDelete(id, isConfirmed, deleteService),
       title: `myResourcesPage.${resource}.confirmDeletionTitle`
     })
   }
@@ -97,10 +96,12 @@ const MyResourcesTable = <T extends TableItem>({
           : t('common.edit'),
       func: onEdit
     },
-    {
-      label: t('common.delete'),
-      func: onDelete
-    },
+    deleteService
+      ? {
+          label: t('common.delete'),
+          func: (id: string) => onDelete(id, deleteService)
+        }
+      : { label: t('common.delete'), disabled: true },
     onDuplicate && {
       label: t('common.duplicate'),
       func: onDuplicate

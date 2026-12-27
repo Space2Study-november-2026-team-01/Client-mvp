@@ -19,6 +19,15 @@
     "successEditedQuestion": "Запитання було успішно відредаговано",
     "successAddedQuestion": "Запитання було успішно створено"
   },
+  "quizzes": {
+    "mockEditUnavailable": "Редагування демонстраційних тестів недоступне.",
+    "attachmentName": "Назва вкладення",
+    "title": "Назва",
+    "searchPlaceholder": "Пошук тесту",
+    "action": "Дія",
+    "updated": "Останнє оновлення",
+    "emptyItems": "У вас ще немає тестів"
+  },
   "categories": {
     "category": "Категорія",
     "noCategory": "Без категорії",
