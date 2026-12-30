@@ -28,10 +28,6 @@ const ForgotPassword = () => {
   const { setAlert } = useSnackBarContext()
   const { setNeedConfirmation } = useConfirm()
 
-  useEffect(() => {
-    setNeedConfirmation(true)
-  }, [setNeedConfirmation])
-
   const backToLogin = () => {
     openModal({ component: <LoginDialog /> })
   }
@@ -71,6 +67,10 @@ const ForgotPassword = () => {
       validations: { email }
     }
   )
+
+  useEffect(() => {
+    setNeedConfirmation(Boolean(data.email.trim()))
+  }, [data.email, setNeedConfirmation])
 
   const description = (
     <Typography component='span'>

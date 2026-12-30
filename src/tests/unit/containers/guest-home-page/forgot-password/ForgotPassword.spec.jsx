@@ -4,9 +4,11 @@ import { renderWithProviders, mockAxiosClient } from '~tests/test-utils'
 import { URLs } from '~/constants/request'
 import { vi } from 'vitest'
 
+const mockSetNeedConfirmation = vi.hoisted(() => vi.fn())
+
 vi.mock('~/hooks/use-confirm', () => {
   return {
-    default: () => ({ setNeedConfirmation: () => true })
+    default: () => ({ setNeedConfirmation: mockSetNeedConfirmation })
   }
 })
 
@@ -26,6 +28,16 @@ describe('ForgotPassword test', () => {
     const title = screen.getByText('login.forgotPassword')
 
     expect(title).toBeInTheDocument()
+  })
+
+  it('should require close confirmation after the email is entered', () => {
+    expect(mockSetNeedConfirmation).toHaveBeenCalledWith(false)
+
+    fireEvent.change(screen.getByLabelText(/common.labels.email/i), {
+      target: { value: 'test@gmail.com' }
+    })
+
+    expect(mockSetNeedConfirmation).toHaveBeenCalledWith(true)
   })
 
   it('should show error after submit with empty input', () => {
