@@ -53,6 +53,16 @@ describe('Popup dialog test', () => {
     await waitFor(() => expect(mockCheckConfirmation).toHaveBeenCalled())
     expect(closeModal).not.toHaveBeenCalled()
   })
+
+  it('should keep the popup open when clicking outside the dialog', () => {
+    const outsideDialog = screen.getByRole('dialog').parentElement
+
+    fireEvent.mouseDown(outsideDialog)
+    fireEvent.click(outsideDialog)
+
+    expect(mockCheckConfirmation).not.toHaveBeenCalled()
+    expect(closeModal).not.toHaveBeenCalled()
+  })
 })
 
 describe('Popup dialog test with timerId', () => {

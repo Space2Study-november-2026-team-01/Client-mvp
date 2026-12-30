@@ -48,6 +48,7 @@ describe('EmailConfirmModal test', () => {
     expect(
       screen.getByText('modals.emailReject.alreadyConfirmed')
     ).toBeInTheDocument()
+    expect(screen.getByText('modals.goToLogin')).toBeInTheDocument()
   })
 
   it('should render Loader when useAxios is loading', () => {
@@ -86,5 +87,6 @@ describe('EmailConfirmModal test', () => {
 
     expect(screen.getByAltText('info')).toBeInTheDocument()
     expect(screen.getByText('modals.emailConfirm')).toBeInTheDocument()
+    expect(screen.getByText('modals.goToLogin')).toBeInTheDocument()
   })
 })
