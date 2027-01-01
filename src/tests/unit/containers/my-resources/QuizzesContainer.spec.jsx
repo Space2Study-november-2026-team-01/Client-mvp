@@ -55,6 +55,37 @@ const hasVisibleArrowRule = (icon) =>
           )
     )
 
+const hasResponsiveStyle = (element, width, properties, pseudo = '') => {
+  const applicableRules = (rules) =>
+    [...rules].flatMap((rule) => {
+      if (!rule.cssRules) return [rule]
+      if (rule.media && !mediaQuery.match(rule.conditionText, { width })) {
+        return []
+      }
+      return applicableRules(rule.cssRules)
+    })
+
+  return [...document.styleSheets]
+    .flatMap((sheet) => applicableRules(sheet.cssRules))
+    .some(
+      (rule) =>
+        rule.selectorText &&
+        Object.entries(properties).every(
+          ([name, value]) => rule.style?.getPropertyValue(name) === value
+        ) &&
+        rule.selectorText.split(',').some((value) => {
+          const selector = value.trim()
+          if (pseudo && !selector.endsWith(pseudo)) return false
+          if (!pseudo && (selector.includes('::') || selector.includes(':-'))) {
+            return false
+          }
+          return element.matches(
+            pseudo ? selector.slice(0, -pseudo.length) : selector
+          )
+        })
+    )
+}
+
 describe('QuizzesContainer test', () => {
   afterEach(() => {
     vi.clearAllMocks()
@@ -106,6 +137,86 @@ describe('QuizzesContainer test', () => {
       expect(within(row).getByTestId('NoteAltOutlinedIcon')).toBeInTheDocument()
     }
     expect(screen.getAllByText('Category')).toHaveLength(mockQuizzes.length)
+  })
+
+  it('uses the desktop design dimensions for the category filter and search', async () => {
+    renderWithProviders(<QuizzesContainer />)
+    await screen.findByText(quizMock.title)
+
+    const filter = screen
+      .getByText('myResourcesPage.categories.category:')
+      .closest('#menu-filter')
+    const search = screen
+      .getByPlaceholderText('myResourcesPage.quizzes.searchPlaceholder')
+      .closest('.MuiInputBase-root').parentElement
+    const row = filter.parentElement
+
+    expect(hasResponsiveStyle(row, 1200, { 'column-gap': '24px' })).toBe(true)
+    expect(hasResponsiveStyle(row, 1200, { 'align-items': 'center' })).toBe(
+      true
+    )
+    expect(hasResponsiveStyle(filter, 1200, { height: '36px' })).toBe(true)
+    expect(
+      hasResponsiveStyle(search, 1200, {
+        width: '285px',
+        height: '48px',
+        flex: '0 0 285px'
+      })
+    ).toBe(true)
+    expect(hasResponsiveStyle(row, 899, { 'column-gap': '16px' })).toBe(true)
+    expect(hasResponsiveStyle(search, 899, { width: '230px' })).toBe(true)
+    expect(hasResponsiveStyle(search, 899, { height: '48px' })).toBe(false)
+  })
+
+  it('applies the desktop design to the category and search controls', async () => {
+    renderWithProviders(<QuizzesContainer />)
+    await screen.findByText(quizMock.title)
+
+    const label = screen.getByText('myResourcesPage.categories.category:')
+    const filter = label.closest('#menu-filter')
+    const selection = within(filter).getByText('cooperationsPage.tabs.all')
+    const arrow = within(filter).getByRole('button')
+    const input = screen.getByPlaceholderText(
+      'myResourcesPage.quizzes.searchPlaceholder'
+    )
+    const inputBase = input.closest('.MuiInputBase-root')
+    const search = inputBase.parentElement
+
+    expect(hasResponsiveStyle(label, 1200, { color: '#37474f' })).toBe(true)
+    expect(
+      hasResponsiveStyle(selection, 1200, {
+        'font-size': '14px',
+        'font-weight': '500',
+        'line-height': '20px',
+        'letter-spacing': '0.1px',
+        color: '#263238',
+        'max-width': '208px'
+      })
+    ).toBe(true)
+    expect(hasResponsiveStyle(arrow, 1200, { 'margin-left': '4px' })).toBe(true)
+    expect(
+      hasResponsiveStyle(search, 1200, {
+        'border-color': '#b0bec5',
+        'border-radius': '4px',
+        'padding-left': '12px',
+        'padding-right': '12px'
+      })
+    ).toBe(true)
+    expect(
+      hasResponsiveStyle(inputBase, 1200, { gap: '8px', 'line-height': '24px' })
+    ).toBe(true)
+    expect(hasResponsiveStyle(input, 1200, { height: '24px' })).toBe(true)
+    expect(
+      hasResponsiveStyle(
+        input,
+        1200,
+        { color: '#607d8b', opacity: '1' },
+        '::placeholder'
+      )
+    ).toBe(true)
+    expect(hasResponsiveStyle(selection, 899, { 'max-width': '208px' })).toBe(
+      false
+    )
   })
 
   it.each([600, 768, 899])(

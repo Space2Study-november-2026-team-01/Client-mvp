@@ -14,9 +14,9 @@ export const styles = {
     flexWrap: { xs: 'wrap', sm: 'nowrap' }
   },
   tabletFilters: (theme: Theme) => ({
-    columnGap: { sm: '16px', md: '25px' },
-    minWidth: { sm: 0, md: 'auto' },
-    maxWidth: { sm: '100%', md: 'none' },
+    columnGap: { sm: '16px' },
+    minWidth: { sm: 0 },
+    maxWidth: { sm: '100%' },
     '& > :last-child': {
       minWidth: { sm: 0, md: 'auto' }
     },
@@ -56,6 +56,54 @@ export const styles = {
         px: '10px',
         '& .MuiInputBase-root': { fontSize: '14px', minWidth: 0 },
         '& .MuiSvgIcon-root': { fontSize: '20px' }
+      }
+    },
+    [theme.breakpoints.up('md')]: {
+      columnGap: '24px',
+      minWidth: 0,
+      maxWidth: '100%',
+      alignItems: 'center',
+      '& > :first-of-type': {
+        height: '36px',
+        minWidth: 0,
+        maxWidth: 'none',
+        '& > .MuiTypography-root:first-of-type': {
+          color: 'primary.800',
+          flexShrink: 0,
+          whiteSpace: 'nowrap'
+        },
+        '& > .MuiTypography-root:nth-of-type(2)': {
+          typography: TypographyVariantEnum.Subtitle2,
+          color: 'primary.900',
+          maxWidth: '208px',
+          minWidth: 0
+        },
+        '& > .MuiIconButton-root': {
+          marginLeft: '4px',
+          flexShrink: 0
+        }
+      },
+      '& > :last-child': {
+        boxSizing: 'border-box',
+        flex: '0 0 285px',
+        width: '285px',
+        height: '48px',
+        px: '12px',
+        borderColor: 'primary.200',
+        borderRadius: '4px',
+        '& .MuiInputBase-root': {
+          gap: '8px',
+          minWidth: 0,
+          lineHeight: '24px'
+        },
+        '& .MuiInputBase-input': {
+          height: '24px',
+          padding: 0,
+          '&::placeholder': {
+            color: 'primary.500',
+            opacity: 1
+          }
+        }
       }
     }
   }),
