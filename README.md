@@ -109,6 +109,12 @@ docker compose up --build
 
 ## Usage
 
+### Quizzes demo data
+
+The quizzes list uses an in-memory mock service by default. The quiz deletion
+action is disabled for now. Once the backend is available, `ResourceService` can be
+passed to `QuizzesContainer`; its integration is tested using mocked HTTP responses.
+
 ### How to run tests
 
 ```shell

@@ -7,8 +7,6 @@ import {
   UserRole,
   UserRoleEnum,
   GroupedByDateItems,
-  Question,
-  Categories,
   ScreenBasedLimits,
   RemoveColumnRules
 } from '~/types'
@@ -116,7 +114,7 @@ export const getScreenBasedLimit = (
   }
 }
 
-export const ajustColumns = <T extends Question | Categories>(
+export const ajustColumns = <T,>(
   breakpoints: Breakpoints,
   columns: TableColumn<T>[],
   rules: RemoveColumnRules<T>

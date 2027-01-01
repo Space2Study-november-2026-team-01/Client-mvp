@@ -16,5 +16,8 @@ export const styles = {
   filterWithInput: {
     display: 'flex',
     columnGap: '25px'
+  },
+  filterWithInputOnly: {
+    ml: 'auto'
   }
 }

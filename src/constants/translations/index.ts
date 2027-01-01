@@ -3,7 +3,7 @@ import ua from './ua'
 
 const resources = {
   en,
-  ua
+  uk: ua
 }
 
 export default resources

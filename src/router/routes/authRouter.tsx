@@ -10,7 +10,9 @@ import {
   userProfile,
   newQuestion,
   editQuestion,
-  findOffers
+  editQuiz,
+  findOffers,
+  quizzes
 } from '~/router/constants/crumbs'
 import PrivateRoute from '~/router/helpers/PrivateRoute'
 import { UserRoleEnum } from '~/types'
@@ -21,7 +23,12 @@ const Subjects = lazy(() => import('~/pages/subjects/Subjects'))
 const FindOffers = lazy(() => import('~/pages/find-offers/FindOffers'))
 const TutorProfile = lazy(() => import('~/pages/tutor-profile/TutorProfile'))
 const MyResources = lazy(() => import('~/pages/my-resources/MyResources'))
-
+const QuizzesContainer = lazy(
+  () => import('~/containers/my-resources/quizzes-container/QuizzesContainer')
+)
+const CreateOrEditQuiz = lazy(
+  () => import('~/pages/create-or-edit-quiz/CreateOrEditQuiz')
+)
 const CreateOrEditQuestion = lazy(
   () => import('~/pages/create-or-edit-question/CreateOrEditQuestion')
 )
@@ -60,6 +67,16 @@ export const authRouter = (
       element={<MyResources />}
       handle={{ crumb: myResources }}
       path={authRoutes.myResources.root.route}
+    />
+    <Route
+      element={<QuizzesContainer />}
+      handle={{ crumb: [myResources, quizzes] }}
+      path={authRoutes.myResources.quizzes.route}
+    />
+    <Route
+      element={<CreateOrEditQuiz />}
+      handle={{ crumb: [myResources, editQuiz] }}
+      path={authRoutes.myResources.editQuiz.route}
     />
     <Route
       element={<CreateOrEditQuestion />}

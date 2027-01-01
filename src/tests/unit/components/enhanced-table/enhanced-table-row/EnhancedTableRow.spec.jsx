@@ -102,6 +102,35 @@ describe('EnhancedTableRow', () => {
     expect(deleteAction).not.toHaveBeenCalled()
   })
 
+  it('keeps a hoverable disabled action from triggering the row or refetch', () => {
+    const onRowClick = vi.fn()
+    const refetchData = vi.fn()
+    renderRow({
+      onRowClick,
+      refetchData,
+      selectedRows: [],
+      rowActions: [{ label: 'Delete', disabled: true, hoverWhenDisabled: true }]
+    })
+
+    fireEvent.click(screen.getByTestId('menu-icon'))
+    onRowClick.mockClear()
+    const action = screen.getByRole('menuitem', { name: 'Delete' })
+    expect(action).toHaveAttribute('aria-disabled', 'true')
+
+    fireEvent.click(action)
+    expect(onRowClick).not.toHaveBeenCalled()
+    expect(refetchData).not.toHaveBeenCalled()
+  })
+
+  it('keeps other disabled actions non-interactive', () => {
+    renderRow({ rowActions: [{ label: 'Delete', disabled: true }] })
+    fireEvent.click(screen.getByTestId('menu-icon'))
+
+    expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveStyle({
+      pointerEvents: 'none'
+    })
+  })
+
   it('should close the action menu when Escape is pressed', async () => {
     renderRow({
       rowActions: [

@@ -75,6 +75,10 @@ export const ResourceService = {
     axiosClient.patch(createUrlPath(URLs.resources.lessons.patch, id), data),
   getQuiz: (id?: string): Promise<AxiosResponse<Quiz>> =>
     axiosClient.get(createUrlPath(URLs.resources.quizzes.get, id)),
+  getQuizzes: (
+    params?: GetResourcesParams
+  ): Promise<AxiosResponse<ItemsWithCount<Quiz>>> =>
+    axiosClient.get(URLs.resources.quizzes.get, { params }),
   addQuiz: (data?: CreateQuizParams): Promise<AxiosResponse<Quiz>> =>
     axiosClient.post(URLs.resources.quizzes.post, data),
   editQuiz: (params?: UpdateQuizParams): Promise<AxiosResponse<Quiz>> =>

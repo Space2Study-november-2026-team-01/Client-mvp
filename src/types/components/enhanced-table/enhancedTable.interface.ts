@@ -7,16 +7,19 @@ import { TableActionFunc } from './enhancedTable.types'
 export interface TableColumn<I> {
   field?: string
   label: string
+  sortDirection?: Sort['order']
   calculatedCellValue: (
     item: I,
     additionalProps: AdditionalPropsInterface
   ) => string | ReactElement
 }
 
-export interface TableRowAction {
+export type TableRowAction = {
   label: string
-  func: TableActionFunc
-}
+} & (
+  | { func: TableActionFunc; disabled?: false }
+  | { func?: never; disabled: true; hoverWhenDisabled?: boolean }
+)
 
 export interface TableItem {
   _id: string

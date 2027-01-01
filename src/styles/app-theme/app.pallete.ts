@@ -9,6 +9,7 @@ const palette = {
     gray: '#B0BEC5',
     blue: '#0B8AF8',
     white: '#FFFFFF',
+    offWhite: '#FCFCFC',
     grey: '#ECEFF1',
     yellow: '#FFB000',
     carmenRed: '#B91F1B',

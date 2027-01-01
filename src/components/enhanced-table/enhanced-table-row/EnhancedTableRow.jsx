@@ -42,11 +42,27 @@ const EnhancedTableRow = ({
     return <TableCell key={label}>{propValue}</TableCell>
   })
 
-  const menuItems = rowActions?.map(({ label, func }) => (
-    <MenuItem key={label} onClick={() => onAction(func)}>
-      {label}
-    </MenuItem>
-  ))
+  const menuItems = rowActions?.map(
+    ({ label, func, disabled, hoverWhenDisabled }) => (
+      <MenuItem
+        disabled={disabled}
+        key={label}
+        onClick={
+          disabled ? (event) => event.stopPropagation() : () => onAction(func)
+        }
+        sx={
+          disabled
+            ? [
+                styles.disabledMenuItem,
+                hoverWhenDisabled && styles.hoverableDisabledMenuItem
+              ]
+            : undefined
+        }
+      >
+        {label}
+      </MenuItem>
+    )
+  )
 
   const handleRowClick = () => (onRowClick ? onRowClick(item) : null)
 

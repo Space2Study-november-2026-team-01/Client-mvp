@@ -8,6 +8,16 @@ import { styles } from '~/components/enhanced-table/enhanced-table-header-cell/E
 const EnhancedTableHeaderCell = ({ column, sort }) => {
   const { t } = useTranslation()
   const { sort: sortParams, onRequestSort } = sort
+  const isActive = sortParams.orderBy === column.field
+  const direction = isActive
+    ? sortParams.order
+    : (column.sortDirection ?? 'asc')
+  const sortLabelStyles = column.sortDirection
+    ? {
+        ...styles.sortLabel,
+        '& .MuiTableSortLabel-icon': { opacity: 1 }
+      }
+    : styles.sortLabel
 
   const createSortHandler = () => {
     onRequestSort(column.field)
@@ -16,14 +26,12 @@ const EnhancedTableHeaderCell = ({ column, sort }) => {
   return (
     <TableCell sx={styles.root}>
       <TableSortLabel
-        active={sortParams.orderBy === column.field}
+        active={isActive}
         data-testid='tableSortLabel'
-        direction={
-          sortParams.orderBy === column.field ? sortParams.order : 'asc'
-        }
+        direction={direction}
         disabled={!column.field}
-        onClick={createSortHandler}
-        sx={styles.sortLabel}
+        onClick={column.field ? createSortHandler : undefined}
+        sx={sortLabelStyles}
       >
         {t(column.label)}
       </TableSortLabel>
