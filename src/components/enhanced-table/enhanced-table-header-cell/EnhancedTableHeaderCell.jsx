@@ -30,7 +30,7 @@ const EnhancedTableHeaderCell = ({ column, sort }) => {
         data-testid='tableSortLabel'
         direction={direction}
         disabled={!column.field}
-        onClick={createSortHandler}
+        onClick={column.field ? createSortHandler : undefined}
         sx={sortLabelStyles}
       >
         {t(column.label)}

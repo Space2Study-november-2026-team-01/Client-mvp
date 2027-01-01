@@ -17,7 +17,6 @@ import { styles } from '~/containers/my-resources/quizzes-container/QuizzesConta
 export const columns: TableColumn<Quiz>[] = [
   {
     label: 'myResourcesPage.quizzes.title',
-    field: 'title',
     calculatedCellValue: (quiz: Quiz) => (
       <Box sx={styles.titleWrapper}>
         <IconExtensionWithTitle
@@ -39,7 +38,6 @@ export const columns: TableColumn<Quiz>[] = [
   },
   {
     label: 'myResourcesPage.categories.category',
-    field: 'category',
     calculatedCellValue: (quiz: Quiz, { t }: AdditionalPropsInterface) =>
       quiz.category ? (
         <AppChip labelSx={styles.categoryChipLabel} sx={styles.categoryChip}>

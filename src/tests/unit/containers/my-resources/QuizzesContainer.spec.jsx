@@ -2,7 +2,10 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import mediaQuery from 'css-mediaquery'
 
 import QuizzesContainer from '~/containers/my-resources/quizzes-container/QuizzesContainer'
-import { mockQuizzes } from '~/containers/my-resources/quizzes-container/quizzes.mock'
+import {
+  createMockQuizzesService,
+  mockQuizzes
+} from '~/containers/my-resources/quizzes-container/quizzes.mock'
 
 import i18n from '~/plugins/i18n'
 import { URLs } from '~/constants/request'
@@ -24,6 +27,33 @@ vi.mock('simplebar-react', () => ({
 }))
 
 const quizMock = mockQuizzes[0]
+
+const hasHiddenArrowRule = (icon) =>
+  [...document.styleSheets]
+    .flatMap((sheet) => [...sheet.cssRules])
+    .some(
+      (rule) =>
+        rule.selectorText?.includes('.Mui-disabled') &&
+        rule.style?.getPropertyValue('display') === 'none' &&
+        icon.matches(rule.selectorText)
+    )
+
+const hasVisibleArrowRule = (icon) =>
+  [...document.styleSheets]
+    .flatMap((sheet) => [...sheet.cssRules])
+    .some(
+      (rule) =>
+        rule.selectorText?.includes('.MuiTableSortLabel-icon') &&
+        rule.style?.getPropertyValue('opacity') === '1' &&
+        rule.selectorText
+          .split(',')
+          .some(
+            (selector) =>
+              !selector.includes(':hover') &&
+              !selector.includes('.Mui-active') &&
+              icon.matches(selector)
+          )
+    )
 
 describe('QuizzesContainer test', () => {
   afterEach(() => {
@@ -100,6 +130,13 @@ describe('QuizzesContainer test', () => {
         screen.queryByText('myResourcesPage.quizzes.updated')
       ).not.toBeInTheDocument()
       expect(screen.getByText(quizMock.title)).toBeInTheDocument()
+      expect(
+        hasHiddenArrowRule(
+          screen
+            .getByText('myResourcesPage.categories.category')
+            .querySelector('.MuiTableSortLabel-icon')
+        )
+      ).toBe(true)
       const filter = screen
         .getByText('myResourcesPage.categories.category:')
         .closest('#menu-filter')
@@ -131,6 +168,13 @@ describe('QuizzesContainer test', () => {
       expect(
         screen.getByText('myResourcesPage.quizzes.action')
       ).toBeInTheDocument()
+      expect(
+        hasHiddenArrowRule(
+          screen
+            .getByText('myResourcesPage.quizzes.title')
+            .querySelector('.MuiTableSortLabel-icon')
+        )
+      ).toBe(true)
       expect(screen.getAllByTestId('menu-icon')).toHaveLength(
         mockQuizzes.length
       )
@@ -180,19 +224,58 @@ describe('QuizzesContainer test', () => {
     )
   })
 
-  it('keeps title sorting available when selected', async () => {
-    renderWithProviders(<QuizzesContainer />)
+  it('only allows sorting by last updates and shows its arrow', async () => {
+    const service = createMockQuizzesService()
+    const getQuizzes = vi.spyOn(service, 'getQuizzes')
+    renderWithProviders(<QuizzesContainer service={service} />)
     await screen.findByText(quizMock.title)
 
-    const titleHeader = screen.getByText('myResourcesPage.quizzes.title')
-    fireEvent.click(titleHeader)
+    const getIcon = (label) =>
+      screen.getByText(label).querySelector('.MuiTableSortLabel-icon')
 
-    await waitFor(() => {
-      expect(titleHeader).toHaveClass('Mui-active')
-      expect(titleHeader.querySelector('.MuiTableSortLabel-icon')).toHaveClass(
-        'MuiTableSortLabel-iconDirectionAsc'
+    expect(hasHiddenArrowRule(getIcon('myResourcesPage.quizzes.title'))).toBe(
+      true
+    )
+    expect(
+      hasHiddenArrowRule(getIcon('myResourcesPage.categories.category'))
+    ).toBe(true)
+    const updatedHeader = screen.getByText('myResourcesPage.quizzes.updated')
+    expect(updatedHeader).toHaveClass('Mui-active')
+    expect(getIcon('myResourcesPage.quizzes.updated')).toHaveClass(
+      'MuiTableSortLabel-iconDirectionDesc'
+    )
+    expect(
+      hasVisibleArrowRule(getIcon('myResourcesPage.quizzes.updated'))
+    ).toBe(true)
+
+    getQuizzes.mockClear()
+    for (const label of [
+      'myResourcesPage.quizzes.title',
+      'myResourcesPage.categories.category'
+    ]) {
+      const header = screen.getByText(label)
+      expect(header).toHaveAttribute('aria-disabled', 'true')
+      fireEvent.click(header)
+    }
+    expect(getQuizzes).not.toHaveBeenCalled()
+    expect(updatedHeader).toHaveClass('Mui-active')
+
+    fireEvent.click(updatedHeader)
+    await waitFor(() =>
+      expect(getQuizzes).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          sort: { orderBy: 'updatedAt', order: 'asc' }
+        })
       )
-    })
+    )
+    expect(
+      (
+        await screen.findByText('myResourcesPage.quizzes.updated')
+      ).querySelector('.MuiTableSortLabel-icon')
+    ).toHaveClass('MuiTableSortLabel-iconDirectionAsc')
+    expect(
+      hasVisibleArrowRule(getIcon('myResourcesPage.quizzes.updated'))
+    ).toBe(true)
   })
 
   it('applies the quiz-specific header styling', async () => {

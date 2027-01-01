@@ -241,7 +241,10 @@ export const styles = {
       gap: { xs: '8px', sm: '16px' },
       color: 'primary.700',
       '&.Mui-disabled': {
-        opacity: 1
+        opacity: 1,
+        '& .MuiTableSortLabel-icon': {
+          display: 'none'
+        }
       },
       '&:hover, &.Mui-active': {
         color: 'primary.700',
@@ -253,7 +256,8 @@ export const styles = {
       '& .MuiTableSortLabel-icon': {
         width: '16px',
         height: '16px',
-        color: 'primary.700'
+        color: 'primary.700',
+        opacity: 1
       }
     }
   },
