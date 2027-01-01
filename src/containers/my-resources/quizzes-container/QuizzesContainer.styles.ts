@@ -66,8 +66,8 @@ export const styles = {
     height: '36px',
     padding: '6px 12px',
     borderRadius: '100px',
-    backgroundColor: '#ECEFF1',
-    color: '#263238',
+    backgroundColor: 'primary.50',
+    color: 'primary.900',
     '& .MuiSelect-select.MuiSelect-select': {
       display: 'flex',
       alignItems: 'center',
@@ -75,17 +75,17 @@ export const styles = {
       paddingRight: '24px',
       typography: TypographyVariantEnum.Subtitle2,
       fontWeight: 500,
-      color: '#263238'
+      color: 'primary.900'
     },
     '& .MuiSvgIcon-root': {
       width: '24px',
       height: '24px',
-      color: '#263238'
+      color: 'primary.900'
     }
   },
   categorySelectorLabel: {
     typography: TypographyVariantEnum.Subtitle1,
-    color: '#37474F',
+    color: 'primary.800',
     whiteSpace: 'nowrap'
   },
   searchInput: {
@@ -97,17 +97,17 @@ export const styles = {
       gap: '8px',
       typography: TypographyVariantEnum.Body1,
       letterSpacing: '0.5px',
-      color: '#263238',
+      color: 'primary.900',
       '& fieldset': {
-        borderColor: '#B0BEC5'
+        borderColor: 'primary.200'
       },
       '&:hover fieldset': {
-        borderColor: '#607D8B'
+        borderColor: 'primary.500'
       },
       '& input': {
         padding: 0,
         '&::placeholder': {
-          color: '#607D8B',
+          color: 'primary.500',
           opacity: 1
         }
       }
@@ -115,36 +115,42 @@ export const styles = {
     '& .MuiInputAdornment-root .MuiSvgIcon-root': {
       width: '24px',
       height: '24px',
-      color: '#455A64'
+      color: 'primary.700'
     }
   },
   titleWrapper: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: '24px',
-    minWidth: 0
+    minWidth: 0,
+    paddingRight: { md: '12px' },
+    '& > .MuiBox-root': {
+      minWidth: 0,
+      '& > .MuiBox-root:first-of-type': {
+        flexShrink: 0
+      },
+      '& > .MuiBox-root:last-of-type': {
+        minWidth: 0,
+        '& > .MuiTypography-root:first-of-type': {
+          color: 'primary.900',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap'
+        }
+      }
+    }
   },
   titleIcon: {
     width: '24px',
     height: '24px',
     flexShrink: 0,
-    color: '#263238'
-  },
-  title: {
-    typography: TypographyVariantEnum.Subtitle2,
-    color: '#263238',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap'
+    color: 'primary.900'
   },
   date: {
-    color: '#78909C',
+    color: 'primary.400',
     typography: TypographyVariantEnum.Caption,
     letterSpacing: '0.4px'
   },
   categoryChip: {
     backgroundColor: 'inherit',
-    border: `1.5px solid ${palette.basic?.turquoiseDark ?? '#3B8587'}`,
+    border: `1.5px solid ${palette.basic.turquoiseDark}`,
     borderRadius: '50px',
     '&.MuiChip-root.MuiChip-sizeMedium': {
       height: '20px',
@@ -162,7 +168,7 @@ export const styles = {
     fontSize: '12px',
     lineHeight: '20px',
     letterSpacing: '0.4px',
-    color: '#3B8587'
+    color: 'basic.turquoiseDark'
   },
   actionMenu: {
     display: 'inline-flex',
@@ -177,7 +183,7 @@ export const styles = {
     height: '40px',
     padding: '8px',
     borderRadius: '6px',
-    color: '#37474F',
+    color: 'primary.800',
     '& .MuiSvgIcon-root': {
       width: '24px',
       height: '24px'
@@ -185,12 +191,15 @@ export const styles = {
   },
   tableRow: {
     height: '72px',
-    backgroundColor: '#FCFCFC',
+    backgroundColor: 'basic.offWhite',
     '& .MuiTableCell-root': {
       borderBottom: 'none',
       paddingTop: '16px',
       paddingBottom: '16px',
-      backgroundColor: '#FCFCFC'
+      backgroundColor: 'basic.offWhite'
+    },
+    '&:hover .MuiTableCell-root': {
+      backgroundColor: 'basic.grey'
     },
     '& .MuiTableCell-body:first-of-type': {
       paddingLeft: '24px',
@@ -207,7 +216,7 @@ export const styles = {
     height: { xs: '72px', sm: '56px', md: '72px' },
     backgroundColor: 'transparent',
     '& .MuiTableCell-root': {
-      backgroundColor: '#CFD8DC',
+      backgroundColor: 'primary.100',
       borderBottom: 'none',
       paddingTop: { xs: '16px', sm: '12px', md: '16px' },
       paddingBottom: { xs: '16px', sm: '12px', md: '16px' },
@@ -216,10 +225,10 @@ export const styles = {
       fontSize: { xs: '14px', sm: '14px', md: '16px' },
       lineHeight: '24px',
       letterSpacing: '0.15px',
-      color: '#455A64'
+      color: 'primary.700'
     },
     '& .MuiTableCell-head:first-of-type': {
-      paddingLeft: { xs: '12px', sm: '24px', md: '80px' },
+      paddingLeft: { xs: '12px', sm: '24px', md: '16px' },
       borderTopLeftRadius: '8px',
       borderBottomLeftRadius: '8px'
     },
@@ -230,41 +239,48 @@ export const styles = {
     },
     '& .MuiTableSortLabel-root': {
       gap: { xs: '8px', sm: '16px' },
-      color: '#455A64',
+      color: 'primary.700',
+      '&.Mui-disabled': {
+        opacity: 1
+      },
       '&:hover, &.Mui-active': {
-        color: '#455A64',
+        color: 'primary.700',
         '& .MuiTableSortLabel-icon': {
-          color: '#455A64',
+          color: 'primary.700',
           opacity: 1
         }
       },
       '& .MuiTableSortLabel-icon': {
         width: '16px',
         height: '16px',
-        color: '#455A64'
+        color: 'primary.700'
       }
     }
   },
   table: {
     width: '100%',
-    tableLayout: { xs: 'fixed', md: 'auto' },
+    tableLayout: 'fixed',
     borderCollapse: 'separate',
     borderSpacing: 0,
     '& td,th': {
       '&:first-of-type': {
-        width: { xs: 'auto', md: '100%' }
+        width: { xs: 'auto', md: '22%' }
       },
       '&:nth-of-type(2)': {
-        width: { sm: '152px', md: '224px' },
-        minWidth: { sm: 0, md: '224px' }
+        width: { sm: '152px', md: '21%' },
+        minWidth: 0
       },
       '&:nth-of-type(3)': {
-        width: { sm: '64px', md: '160px' },
-        minWidth: { sm: 0, md: '160px' }
+        width: { sm: '64px', md: '20%' },
+        minWidth: 0
+      },
+      '&:nth-of-type(4)': {
+        width: { md: '24%' },
+        minWidth: 0
       },
       '&:last-of-type': {
-        width: { xs: '80px', sm: '64px', md: '76px' },
-        minWidth: { xs: 0, md: '76px' },
+        width: { xs: '80px', sm: '64px', md: '13%' },
+        minWidth: 0,
         paddingLeft: { xs: '8px', sm: '16px' },
         textAlign: 'left'
       }

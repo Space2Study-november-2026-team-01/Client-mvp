@@ -118,7 +118,8 @@ const QuizzesContainer = ({ service }: QuizzesContainerProps) => {
       styles.table,
       {
         '& .MuiTableHead-root': { backgroundColor: 'transparent' },
-        '& .MuiTableHead-root > .MuiTableRow-root': styles.tableHeaderRow
+        '& .MuiTableHead-root > .MuiTableRow-root': styles.tableHeaderRow,
+        '& .MuiTableBody-root > .MuiTableRow-hover': styles.tableRow
       }
     ],
     itemsPerPage,

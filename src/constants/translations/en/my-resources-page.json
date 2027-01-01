@@ -21,10 +21,12 @@
   },
   "quizzes": {
     "mockEditUnavailable": "Editing is unavailable for demo quizzes.",
-    "attachmentName": "Attachment name",
     "title": "Title",
+    "questions": "Questions",
+    "questionCount_one": "{{count}} Question",
+    "questionCount_other": "{{count}} Questions",
     "searchPlaceholder": "Search a quiz",
-    "action": "Action",
+    "action": "Actions",
     "updated": "Last updates",
     "emptyItems": "You have no quizzes yet"
   },

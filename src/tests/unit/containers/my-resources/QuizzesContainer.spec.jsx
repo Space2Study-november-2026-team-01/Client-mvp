@@ -1,12 +1,22 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import mediaQuery from 'css-mediaquery'
+import { createInstance } from 'i18next'
 
 import QuizzesContainer from '~/containers/my-resources/quizzes-container/QuizzesContainer'
 import { mockQuizzes } from '~/containers/my-resources/quizzes-container/quizzes.mock'
 
+import english from '~/constants/translations/en/my-resources-page.json'
+import ukrainian from '~/constants/translations/ua/my-resources-page.json'
 import { URLs } from '~/constants/request'
 import { ResourceService } from '~/services/resource-service'
 import { mockAxiosClient, renderWithProviders } from '~tests/test-utils'
+
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key, options) =>
+      typeof options?.count === 'number' ? `${options.count} ${key}` : key
+  })
+}))
 
 vi.mock('simplebar-react', () => ({
   default: function MockedSimpleBar({ children }) {
@@ -27,7 +37,7 @@ describe('QuizzesContainer test', () => {
     renderWithProviders(<QuizzesContainer />)
 
     expect(
-      await screen.findByText('myResourcesPage.quizzes.attachmentName')
+      await screen.findByText('myResourcesPage.quizzes.title')
     ).toBeInTheDocument()
     expect(
       await screen.findByText('myResourcesPage.quizzes.action')
@@ -36,16 +46,36 @@ describe('QuizzesContainer test', () => {
       await screen.findByText('myResourcesPage.categories.category:')
     ).toBeInTheDocument()
     const sortLabels = screen.getAllByTestId('tableSortLabel')
-    expect(sortLabels[0].querySelector('.MuiTableSortLabel-icon')).toHaveClass(
+    expect(sortLabels[0]).not.toHaveClass('Mui-active')
+    expect(sortLabels[0].querySelector('.MuiTableSortLabel-icon')).toHaveStyle({
+      opacity: '0'
+    })
+    expect(sortLabels[3]).toHaveClass('Mui-active')
+    expect(sortLabels[3].querySelector('.MuiTableSortLabel-icon')).toHaveClass(
       'MuiTableSortLabel-iconDirectionDesc'
-    )
-    expect(sortLabels[2].querySelector('.MuiTableSortLabel-icon')).toHaveClass(
-      'MuiTableSortLabel-iconDirectionAsc'
     )
     expect(
       screen.queryByText('myResourcesPage.quizzes.addBtn')
     ).not.toBeInTheDocument()
     expect(await screen.findByText(quizMock.title)).toBeInTheDocument()
+    expect(
+      screen.getAllByRole('columnheader').map((header) => header.textContent)
+    ).toEqual([
+      'myResourcesPage.quizzes.title',
+      'myResourcesPage.quizzes.questions',
+      'myResourcesPage.categories.category',
+      'myResourcesPage.quizzes.updated',
+      'myResourcesPage.quizzes.action'
+    ])
+    expect(
+      within(screen.getByText(quizMock.title).closest('tr')).getByText(
+        '0 myResourcesPage.quizzes.questionCount'
+      )
+    ).toBeInTheDocument()
+    for (const quiz of mockQuizzes) {
+      const row = screen.getByText(quiz.title).closest('tr')
+      expect(within(row).getByTestId('NoteAltOutlinedIcon')).toBeInTheDocument()
+    }
     expect(screen.getAllByText('Category')).toHaveLength(mockQuizzes.length)
   })
 
@@ -62,8 +92,11 @@ describe('QuizzesContainer test', () => {
 
       expect(screen.getAllByRole('columnheader')).toHaveLength(3)
       expect(
-        screen.getByText('myResourcesPage.quizzes.attachmentName')
+        screen.getByText('myResourcesPage.quizzes.title')
       ).toBeInTheDocument()
+      expect(
+        screen.queryByText('myResourcesPage.quizzes.questions')
+      ).not.toBeInTheDocument()
       expect(
         screen.queryByText('myResourcesPage.quizzes.updated')
       ).not.toBeInTheDocument()
@@ -94,7 +127,7 @@ describe('QuizzesContainer test', () => {
 
       expect(screen.getAllByRole('columnheader')).toHaveLength(2)
       expect(
-        screen.getByText('myResourcesPage.quizzes.attachmentName')
+        screen.getByText('myResourcesPage.quizzes.title')
       ).toBeInTheDocument()
       expect(
         screen.getByText('myResourcesPage.quizzes.action')
@@ -102,7 +135,13 @@ describe('QuizzesContainer test', () => {
       expect(screen.getAllByTestId('menu-icon')).toHaveLength(
         mockQuizzes.length
       )
+      expect(screen.getAllByTestId('NoteAltOutlinedIcon')).toHaveLength(
+        mockQuizzes.length
+      )
       expect(screen.queryByText('Category')).not.toBeInTheDocument()
+      expect(
+        screen.queryByText('myResourcesPage.quizzes.questions')
+      ).not.toBeInTheDocument()
       expect(
         screen.queryByText('myResourcesPage.quizzes.updated')
       ).not.toBeInTheDocument()
@@ -142,17 +181,65 @@ describe('QuizzesContainer test', () => {
     )
   })
 
+  it('keeps title sorting available when selected', async () => {
+    renderWithProviders(<QuizzesContainer />)
+    await screen.findByText(quizMock.title)
+
+    const titleHeader = screen.getByText('myResourcesPage.quizzes.title')
+    fireEvent.click(titleHeader)
+
+    await waitFor(() => {
+      expect(titleHeader).toHaveClass('Mui-active')
+      expect(titleHeader.querySelector('.MuiTableSortLabel-icon')).toHaveClass(
+        'MuiTableSortLabel-iconDirectionAsc'
+      )
+    })
+  })
+
   it('applies the quiz-specific header styling', async () => {
     renderWithProviders(<QuizzesContainer />)
 
     const header = (
-      await screen.findByText('myResourcesPage.quizzes.attachmentName')
+      await screen.findByText('myResourcesPage.quizzes.title')
     ).closest('th')
 
     expect(header).toHaveStyle({
       backgroundColor: '#CFD8DC',
       borderTopLeftRadius: '8px'
     })
+  })
+
+  it('applies the quiz row styling to data rows, not the table header', async () => {
+    renderWithProviders(<QuizzesContainer />)
+
+    const row = (await screen.findByText(quizMock.title)).closest('tr')
+    const header = screen
+      .getByText('myResourcesPage.quizzes.title')
+      .closest('th')
+
+    const rowColor = row.matches(':hover') ? '#ECEFF1' : '#FCFCFC'
+
+    const offWhiteRules = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .filter(
+        (rule) =>
+          rule.selectorText &&
+          !rule.selectorText.includes(':hover') &&
+          rule.style?.getPropertyValue('background-color').toLowerCase() ===
+            '#fcfcfc'
+      )
+    expect(offWhiteRules.some((rule) => row.matches(rule.selectorText))).toBe(
+      true
+    )
+    expect(
+      offWhiteRules.some((rule) => row.cells[0].matches(rule.selectorText))
+    ).toBe(true)
+
+    expect(row).toHaveStyle({ height: '72px', backgroundColor: rowColor })
+    for (const cell of within(row).getAllByRole('cell')) {
+      expect(cell).toHaveStyle({ backgroundColor: rowColor })
+    }
+    expect(header).toHaveStyle({ backgroundColor: '#CFD8DC' })
   })
 
   it('shows deletion as disabled in the quiz actions menu', async () => {
@@ -184,6 +271,26 @@ describe('QuizzesContainer service integration', () => {
     mockAxiosClient.reset()
   })
 
+  it('displays the number of questions returned for each quiz', async () => {
+    mockAxiosClient.onGet(URLs.resources.quizzes.get).reply(200, {
+      count: 2,
+      items: [
+        quizMock,
+        {
+          ...mockQuizzes[1],
+          items: [{ _id: 'question-1' }, { _id: 'question-2' }]
+        }
+      ]
+    })
+
+    renderWithProviders(<QuizzesContainer service={ResourceService} />)
+
+    const row = (await screen.findByText(mockQuizzes[1].title)).closest('tr')
+    expect(
+      within(row).getByText('2 myResourcesPage.quizzes.questionCount')
+    ).toBeInTheDocument()
+  })
+
   it('loads and searches quizzes through ResourceService', async () => {
     mockAxiosClient.onGet(URLs.resources.quizzes.get).reply((config) => {
       const items = mockQuizzes.filter((quiz) =>
@@ -207,7 +314,8 @@ describe('QuizzesContainer service integration', () => {
             url === URLs.resources.quizzes.get &&
             params.title === 'Basic Knowledge' &&
             params.skip === 0 &&
-            params.sort.orderBy === 'title'
+            params.sort.orderBy === 'updatedAt' &&
+            params.sort.order === 'desc'
         )
       ).toBe(true)
     })
@@ -301,4 +409,28 @@ describe('QuizzesContainer service integration', () => {
 
     expect(await screen.findByText('errors.UNKNOWN_ERROR')).toBeInTheDocument()
   })
+})
+
+it('formats question counts in English and Ukrainian', async () => {
+  const i18n = createInstance()
+  await i18n.init({
+    lng: 'en',
+    resources: {
+      en: { translation: { myResourcesPage: english } },
+      ua: { translation: { myResourcesPage: ukrainian } }
+    }
+  })
+
+  expect(i18n.t('myResourcesPage.quizzes.questionCount', { count: 0 })).toBe(
+    '0 Questions'
+  )
+  expect(i18n.t('myResourcesPage.quizzes.questionCount', { count: 1 })).toBe(
+    '1 Question'
+  )
+  expect(
+    i18n.t('myResourcesPage.quizzes.questionCount', { count: 2, lng: 'ua' })
+  ).toBe('2 запитання')
+  expect(
+    i18n.t('myResourcesPage.quizzes.questionCount', { count: 5, lng: 'ua' })
+  ).toBe('5 запитань')
 })

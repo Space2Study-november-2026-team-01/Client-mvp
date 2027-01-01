@@ -1,5 +1,8 @@
+import NoteAltOutlinedIcon from '@mui/icons-material/NoteAltOutlined'
+import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import AppChip from '~/components/app-chip/AppChip'
+import IconExtensionWithTitle from '~/components/icon-extension-with-title/IconExtensionWithTitle'
 
 import {
   AdditionalPropsInterface,
@@ -13,10 +16,25 @@ import { styles } from '~/containers/my-resources/quizzes-container/QuizzesConta
 
 export const columns: TableColumn<Quiz>[] = [
   {
-    label: 'myResourcesPage.quizzes.attachmentName',
+    label: 'myResourcesPage.quizzes.title',
     field: 'title',
     calculatedCellValue: (quiz: Quiz) => (
-      <Typography sx={styles.title}>{quiz.title}</Typography>
+      <Box sx={styles.titleWrapper}>
+        <IconExtensionWithTitle
+          icon={<NoteAltOutlinedIcon sx={styles.titleIcon} />}
+          title={quiz.title}
+        />
+      </Box>
+    )
+  },
+  {
+    label: 'myResourcesPage.quizzes.questions',
+    calculatedCellValue: (quiz: Quiz, { t }: AdditionalPropsInterface) => (
+      <Typography sx={styles.date}>
+        {t('myResourcesPage.quizzes.questionCount', {
+          count: quiz.items.length
+        })}
+      </Typography>
     )
   },
   {
@@ -36,7 +54,6 @@ export const columns: TableColumn<Quiz>[] = [
   {
     label: 'myResourcesPage.quizzes.updated',
     field: 'updatedAt',
-    sortDirection: SortEnum.Asc,
     calculatedCellValue: (quiz: Quiz) => (
       <Typography sx={styles.date}>
         {getFormattedDate({ date: quiz.updatedAt })}
@@ -46,14 +63,18 @@ export const columns: TableColumn<Quiz>[] = [
 ]
 
 export const removeColumnRules: RemoveColumnRules<Quiz> = {
-  tablet: ['myResourcesPage.quizzes.updated'],
+  tablet: [
+    'myResourcesPage.quizzes.questions',
+    'myResourcesPage.quizzes.updated'
+  ],
   mobile: [
+    'myResourcesPage.quizzes.questions',
     'myResourcesPage.categories.category',
     'myResourcesPage.quizzes.updated'
   ]
 }
 
-export const initialSort = { order: SortEnum.Desc, orderBy: 'title' }
+export const initialSort = { order: SortEnum.Desc, orderBy: 'updatedAt' }
 
 export const itemsLoadLimit = {
   default: 10,

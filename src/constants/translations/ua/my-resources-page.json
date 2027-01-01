@@ -21,10 +21,14 @@
   },
   "quizzes": {
     "mockEditUnavailable": "Редагування демонстраційних тестів недоступне.",
-    "attachmentName": "Назва вкладення",
     "title": "Назва",
+    "questions": "Запитання",
+    "questionCount_one": "{{count}} запитання",
+    "questionCount_few": "{{count}} запитання",
+    "questionCount_many": "{{count}} запитань",
+    "questionCount_other": "{{count}} запитання",
     "searchPlaceholder": "Пошук тесту",
-    "action": "Дія",
+    "action": "Дії",
     "updated": "Останнє оновлення",
     "emptyItems": "У вас ще немає тестів"
   },
