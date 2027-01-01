@@ -7,6 +7,15 @@ export const styles = {
       opacity: 1
     }
   },
+  hoverableDisabledMenuItem: {
+    '&.Mui-disabled': {
+      pointerEvents: 'auto',
+      cursor: 'pointer',
+      '&:hover': {
+        backgroundColor: 'primary.50'
+      }
+    }
+  },
   row: (isSelected: boolean, isRowOnClick = false) => ({
     ...(isRowOnClick && { cursor: 'pointer' }),
     ...(isSelected && { background: palette.basic.grey }),

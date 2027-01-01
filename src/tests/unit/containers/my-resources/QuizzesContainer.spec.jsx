@@ -1,17 +1,16 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import mediaQuery from 'css-mediaquery'
-import { createInstance } from 'i18next'
 
 import QuizzesContainer from '~/containers/my-resources/quizzes-container/QuizzesContainer'
 import { mockQuizzes } from '~/containers/my-resources/quizzes-container/quizzes.mock'
 
-import english from '~/constants/translations/en/my-resources-page.json'
-import ukrainian from '~/constants/translations/ua/my-resources-page.json'
+import i18n from '~/plugins/i18n'
 import { URLs } from '~/constants/request'
 import { ResourceService } from '~/services/resource-service'
 import { mockAxiosClient, renderWithProviders } from '~tests/test-utils'
 
 vi.mock('react-i18next', () => ({
+  initReactI18next: { type: '3rdParty', init: vi.fn() },
   useTranslation: () => ({
     t: (key, options) =>
       typeof options?.count === 'number' ? `${options.count} ${key}` : key
@@ -242,7 +241,7 @@ describe('QuizzesContainer test', () => {
     expect(header).toHaveStyle({ backgroundColor: '#CFD8DC' })
   })
 
-  it('shows deletion as disabled in the quiz actions menu', async () => {
+  it('highlights the disabled delete action without deleting a quiz', async () => {
     renderWithProviders(<QuizzesContainer />)
 
     const row = (await screen.findByText(quizMock.title)).closest('tr')
@@ -251,7 +250,22 @@ describe('QuizzesContainer test', () => {
     expect(await screen.findByText('common.edit')).toBeInTheDocument()
     const deleteAction = screen.getByRole('menuitem', { name: 'common.delete' })
     expect(deleteAction).toHaveAttribute('aria-disabled', 'true')
-    expect(deleteAction).toHaveStyle({ color: '#000000', opacity: '1' })
+    expect(deleteAction).toHaveStyle({
+      color: '#000000',
+      opacity: '1',
+      cursor: 'pointer',
+      pointerEvents: 'auto'
+    })
+    const hoverRules = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .filter(
+        (rule) =>
+          rule.selectorText?.includes('.Mui-disabled:hover') &&
+          deleteAction.matches(rule.selectorText.replace(':hover', '')) &&
+          rule.style?.getPropertyValue('background-color').toLowerCase() ===
+            '#eceff1'
+      )
+    expect(hoverRules.length).toBeGreaterThan(0)
     fireEvent.click(deleteAction)
     expect(screen.queryByText('common.yes')).not.toBeInTheDocument()
     expect(screen.getByText(quizMock.title)).toBeInTheDocument()
@@ -412,25 +426,45 @@ describe('QuizzesContainer service integration', () => {
 })
 
 it('formats question counts in English and Ukrainian', async () => {
-  const i18n = createInstance()
-  await i18n.init({
-    lng: 'en',
-    resources: {
-      en: { translation: { myResourcesPage: english } },
-      ua: { translation: { myResourcesPage: ukrainian } }
-    }
-  })
+  const NativePluralRules = Intl.PluralRules
+  const pluralRules = vi
+    .spyOn(Intl, 'PluralRules')
+    .mockImplementation(
+      (locale, options) =>
+        new NativePluralRules(locale === 'ua' ? 'en' : locale, options)
+    )
 
-  expect(i18n.t('myResourcesPage.quizzes.questionCount', { count: 0 })).toBe(
-    '0 Questions'
-  )
-  expect(i18n.t('myResourcesPage.quizzes.questionCount', { count: 1 })).toBe(
-    '1 Question'
-  )
-  expect(
-    i18n.t('myResourcesPage.quizzes.questionCount', { count: 2, lng: 'ua' })
-  ).toBe('2 запитання')
-  expect(
-    i18n.t('myResourcesPage.quizzes.questionCount', { count: 5, lng: 'ua' })
-  ).toBe('5 запитань')
+  try {
+    await i18n.changeLanguage('en')
+    expect(i18n.t('myResourcesPage.quizzes.questionCount', { count: 0 })).toBe(
+      '0 Questions'
+    )
+    expect(i18n.t('myResourcesPage.quizzes.questionCount', { count: 1 })).toBe(
+      '1 Question'
+    )
+    expect(
+      i18n.t('myResourcesPage.quizzes.questionCount', { count: 5, lng: 'ua' })
+    ).toBe('5 запитань')
+
+    await i18n.changeLanguage('ua')
+    expect(i18n.language).toBe('ua')
+    expect(i18n.t('myResourcesPage.quizzes.title')).toBe('Назва')
+    for (const [count, expected] of [
+      [0, '0 запитань'],
+      [1, '1 запитання'],
+      [2, '2 запитання'],
+      [5, '5 запитань'],
+      [11, '11 запитань'],
+      [21, '21 запитання'],
+      [22, '22 запитання'],
+      [25, '25 запитань']
+    ]) {
+      expect(i18n.t('myResourcesPage.quizzes.questionCount', { count })).toBe(
+        expected
+      )
+    }
+  } finally {
+    pluralRules.mockRestore()
+    await i18n.changeLanguage('en')
+  }
 })

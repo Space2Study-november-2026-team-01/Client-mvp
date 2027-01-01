@@ -101,7 +101,11 @@ const MyResourcesTable = <T extends TableItem>({
           label: t('common.delete'),
           func: (id: string) => onDelete(id, deleteService)
         }
-      : { label: t('common.delete'), disabled: true },
+      : {
+          label: t('common.delete'),
+          disabled: true,
+          hoverWhenDisabled: resource === ResourcesTabsEnum.Quizzes
+        },
     onDuplicate && {
       label: t('common.duplicate'),
       func: onDuplicate

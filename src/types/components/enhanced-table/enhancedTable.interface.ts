@@ -17,7 +17,8 @@ export interface TableColumn<I> {
 export type TableRowAction = {
   label: string
 } & (
-  { func: TableActionFunc; disabled?: false } | { func?: never; disabled: true }
+  | { func: TableActionFunc; disabled?: false }
+  | { func?: never; disabled: true; hoverWhenDisabled?: boolean }
 )
 
 export interface TableItem {
